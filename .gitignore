@@ -15,8 +15,9 @@ Thumbs.db
 .vscode/
 .idea/
 
-# local screenshots (dev artifacts, not for repo)
+# local screenshots & temp api dumps (dev artifacts)
 shots/
+_tmp/
 
 # astro
 *.log
