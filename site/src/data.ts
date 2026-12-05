@@ -19,15 +19,33 @@ export const url = (path = '/') => {
   return `${base}${p}`;
 };
 
+// 主导航：5 个一级项，把「入门期 / 培养体系 / 规则」收进一个下拉
 export const nav = [
   { label: '首页', href: '/', key: '/' },
-  { label: '入门期', href: '/foundation/', key: '/foundation' },
+  {
+    label: '培养',
+    key: 'group:培养',
+    children: [
+      { label: '入门期', href: '/foundation/', key: '/foundation', desc: '10 周，做什么、读什么' },
+      { label: '培养体系', href: '/program/', key: '/program', desc: '四阶段、能力模型、组会' },
+      { label: '规则', href: '/rules/', key: '/rules', desc: '周志、清退、答辩、转方向' },
+    ],
+  },
   { label: '科研', href: '/research/', key: '/research' },
   { label: '就业', href: '/career/', key: '/career' },
-  { label: '培养体系', href: '/program/', key: '/program' },
   { label: '知识库', href: '/wiki/', key: '/wiki' },
-  { label: '规则', href: '/rules/', key: '/rules' },
-  { label: '加入', href: '/join/', key: '/join' },
+];
+
+// 页脚保留完整平铺
+export const navFlat = [
+  { label: '首页', href: '/' },
+  { label: '入门期', href: '/foundation/' },
+  { label: '培养体系', href: '/program/' },
+  { label: '规则', href: '/rules/' },
+  { label: '科研', href: '/research/' },
+  { label: '就业', href: '/career/' },
+  { label: '知识库', href: '/wiki/' },
+  { label: '加入', href: '/join/' },
 ];
 
 // 30 周五个阶段（入门期与固本期已合并）

@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import { site, nav, url } from '../data';
+import { site, nav, navFlat, url } from '../data';
 
 const { title = `${site.name} · ${site.nameEn}`, desc = site.desc } = Astro.props;
 const path = Astro.url.pathname;
@@ -55,14 +55,41 @@ const isActive = (key) => (key === '/' ? rel === '/' : rel.startsWith(key));
         </a>
 
         <nav class="nav" aria-label="主导航">
-          {nav.map((item) => (
-            <a
-              href={item.href === '/wiki/' ? url('/wiki/') : url(item.href)}
-              class:list={['nav-link', { 'nav-link--active': isActive(item.key) }]}
-            >
-              {item.label}
-            </a>
-          ))}
+          {nav.map((item) =>
+            item.children ? (
+              <details class="nav-group" data-nav-group>
+                <summary
+                  class:list={[
+                    'nav-link nav-summary',
+                    { 'nav-link--active': item.children.some((c) => isActive(c.key)) },
+                  ]}
+                >
+                  {item.label}
+                  <svg class="nav-caret" width="8" height="5" viewBox="0 0 8 5" aria-hidden="true">
+                    <path d="M1 1l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" />
+                  </svg>
+                </summary>
+                <div class="nav-panel">
+                  {item.children.map((c) => (
+                    <a
+                      href={url(c.href)}
+                      class:list={['nav-item', { 'nav-item--active': isActive(c.key) }]}
+                    >
+                      <span class="nav-item-label">{c.label}</span>
+                      {c.desc && <span class="nav-item-desc">{c.desc}</span>}
+                    </a>
+                  ))}
+                </div>
+              </details>
+            ) : (
+              <a
+                href={url(item.href)}
+                class:list={['nav-link', { 'nav-link--active': isActive(item.key) }]}
+              >
+                {item.label}
+              </a>
+            )
+          )}
         </nav>
 
         <a href={url('/join/')} class="btn btn--primary btn--sm header-cta">加入我们</a>
@@ -80,7 +107,7 @@ const isActive = (key) => (key === '/' ? rel === '/' : rel.startsWith(key));
           <p class="footer-tagline">{site.tagline} <span class="mono">{site.taglineEn}</span></p>
         </div>
         <div class="footer-links">
-          {nav.map((item) => <a href={url(item.href)}>{item.label}</a>)}
+          {navFlat.map((item) => <a href={url(item.href)}>{item.label}</a>)}
           <a href={site.github} rel="noopener">GitHub</a>
         </div>
       </div>
@@ -89,6 +116,21 @@ const isActive = (key) => (key === '/' ? rel === '/' : rel.startsWith(key));
         <span class="mono">© {new Date().getFullYear()} {site.nameEn}</span>
       </div>
     </footer>
+    <script>
+      const groups = () => Array.from(document.querySelectorAll('[data-nav-group]'));
+      document.addEventListener('click', (e) => {
+        groups().forEach((g) => { if (!g.contains(e.target)) g.open = false; });
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') groups().forEach((g) => { g.open = false; });
+      });
+      groups().forEach((g) => {
+        g.addEventListener('toggle', () => {
+          if (!g.open) return;
+          groups().forEach((o) => { if (o !== g) o.open = false; });
+        });
+      });
+    </script>
   </body>
 </html>
 
@@ -172,6 +214,85 @@ const isActive = (key) => (key === '/' ? rel === '/' : rel.startsWith(key));
     margin-left: auto;
   }
 
+
+  /* ---------- 下拉分组 ---------- */
+  .nav-group {
+    position: relative;
+  }
+
+  .nav-summary {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    list-style: none;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .nav-summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .nav-caret {
+    opacity: 0.5;
+    transition: transform 0.15s var(--ease);
+  }
+
+  .nav-group[open] .nav-caret {
+    transform: rotate(180deg);
+  }
+
+  .nav-group[open] .nav-summary {
+    color: var(--text);
+    background: var(--bg-layer-02);
+  }
+
+  .nav-panel {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 50%;
+    transform: translateX(-50%);
+    min-width: 232px;
+    padding: 6px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12), 0 2px 6px rgba(0, 0, 0, 0.06);
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    z-index: 60;
+  }
+
+  .nav-item {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 8px 11px;
+    border-radius: var(--radius);
+    transition: background 0.12s var(--ease);
+  }
+
+  .nav-item:hover {
+    background: var(--bg-layer-01);
+  }
+
+  .nav-item--active {
+    background: var(--bg-layer-02);
+  }
+
+  .nav-item-label {
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--text);
+  }
+
+  .nav-item-desc {
+    font-size: 0.6875rem;
+    line-height: 1.5;
+    color: var(--text-muted);
+  }
+
   .site-footer {
     border-top: 1px solid var(--border-muted);
     padding: 44px 0 28px;
@@ -225,6 +346,17 @@ const isActive = (key) => (key === '/' ? rel === '/' : rel.startsWith(key));
   }
 
   @media (max-width: 860px) {
+    .nav-group {
+      position: static;
+    }
+    .nav-panel {
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      transform: none;
+      min-width: 0;
+      top: 52px;
+    }
     .brand-en {
       display: none;
     }
