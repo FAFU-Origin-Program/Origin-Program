@@ -55,6 +55,7 @@ const lvClass = (t) => {
       <a href="#jd">岗位要求</a>
       <a href="#stack">技术栈</a>
       <a href="#reading">读什么</a>
+      <a href="#ai">AI</a>
       <a href="#stages">三阶段</a>
       <a href="#portfolio">作品</a>
       <a href="#pitfalls">坑</a>
@@ -150,6 +151,21 @@ const lvClass = (t) => {
           </div>
         )}
       </section>
+
+      <!-- AI 结合 -->
+      {d.aiUsage && (
+        <section id="ai" class="block">
+          <h3>{d.aiUsage.title}</h3>
+          <div class="ai-list">
+            {d.aiUsage.items.map(([k, v]) => (
+              <div class:list={['ai-item', k === '注意' ? 'ai-item--warn' : '']}>
+                <div class="ai-k">{k}</div>
+                <p>{v}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
 
       <!-- 三阶段 -->
       <section id="stages" class="block">
@@ -283,6 +299,14 @@ const lvClass = (t) => {
   .ex-k { font-size: 0.625rem; color: var(--text-faint); letter-spacing: 0.03em; }
   .explore ol { margin: 9px 0 0; padding-left: 1.25em; }
   .explore li { font-size: 0.8125rem; line-height: 1.8; color: var(--text-secondary); margin: 0.35em 0; }
+
+  /* ai */
+  .ai-list { display: flex; flex-direction: column; gap: 1px; border: 1px solid var(--border-muted); border-radius: var(--radius-lg); overflow: hidden; background: var(--border-muted); }
+  .ai-item { padding: 13px 17px; background: var(--bg); }
+  .ai-item--warn { background: #fdf6f4; }
+  .ai-k { font-size: 0.8125rem; font-weight: 600; color: var(--text); }
+  .ai-item--warn .ai-k { color: #b4553b; }
+  .ai-item p { margin: 5px 0 0 !important; font-size: 0.8125rem !important; line-height: 1.75 !important; color: var(--text-secondary) !important; }
 
   /* stages */
   .stages { display: flex; flex-direction: column; border: 1px solid var(--border-muted); border-radius: var(--radius-lg); overflow: hidden; }

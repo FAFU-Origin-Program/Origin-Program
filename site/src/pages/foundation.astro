@@ -69,10 +69,12 @@ const lv = (t) => {
           <article class:list={['must', m.level.includes('否决') ? 'must--gate' : '']}>
             <div class="must-side">
               <span class="mono must-n">{m.n}</span>
-              <span class:list={['tag', m.level.includes('否决') ? 'tag--ink' : 'tag--jade']}>{m.level}</span>
             </div>
             <div class="must-body">
-              <h3>{m.title}</h3>
+              <div class="must-head">
+                <h3>{m.title}</h3>
+                <span class:list={['tag', m.level.includes('否决') ? 'tag--ink' : 'tag--jade']}>{m.level}</span>
+              </div>
               <div class="must-sub mono">{m.sub}</div>
 
               <div class="must-meta">
@@ -82,15 +84,33 @@ const lv = (t) => {
 
               <p class="must-why">{m.why}</p>
 
-              <div class="must-how">
-                <div class="mono how-k">怎么走</div>
-                <ul>{m.how.map((h) => <li>{h}</li>)}</ul>
-              </div>
+              {m.how && (
+                <div class="must-how">
+                  <div class="mono how-k">怎么走</div>
+                  <ul>{m.how.map((h) => <li>{h}</li>)}</ul>
+                </div>
+              )}
 
               {m.note && <p class="must-note">{m.note}</p>}
             </div>
           </article>
         ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 方向只是粗分 ========== -->
+  <section class="section section--tight">
+    <div class="container">
+      <div class="openness">
+        <div class="op-head">
+          <span class="mono op-k">Open</span>
+          <h2>{f.openness.title}</h2>
+        </div>
+        <p class="op-body">{f.openness.body}</p>
+        <ul class="op-rules">
+          {f.openness.rules.map((r) => <li>{r}</li>)}
+        </ul>
       </div>
     </div>
   </section>
@@ -362,13 +382,15 @@ const lv = (t) => {
 
   /* must do */
   .must-list { display: flex; flex-direction: column; gap: 14px; }
-  .must { display: grid; grid-template-columns: 76px 1fr; gap: 0; border: 1px solid var(--border-muted); border-radius: var(--radius-lg); overflow: hidden; background: var(--bg); }
+  .must { display: grid; grid-template-columns: 56px 1fr; gap: 0; border: 1px solid var(--border-muted); border-radius: var(--radius-lg); overflow: hidden; background: var(--bg); }
   .must--gate { border-color: #e8c9c0; }
-  .must-side { padding: 20px 16px; background: var(--bg-layer-01); border-right: 1px solid var(--border-muted); display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+  .must-side { padding: 20px 12px; background: var(--bg-layer-01); border-right: 1px solid var(--border-muted); display: flex; flex-direction: column; align-items: center; }
   .must--gate .must-side { background: #fdf6f4; }
   .must-n { font-size: 0.75rem; color: var(--text-faint); }
   .must-body { padding: 20px 22px; }
   .must-body h3 { font-size: 1.125rem; }
+  .must-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .must-head .tag { flex-shrink: 0; }
   .must-sub { margin-top: 4px; font-size: 0.6875rem; color: var(--text-faint); }
   .must-meta { display: flex; gap: 20px; flex-wrap: wrap; margin-top: 12px; font-size: 0.75rem; color: var(--text-secondary); }
   .mk { font-size: 0.625rem; color: var(--text-faint); margin-right: 5px; }
@@ -378,6 +400,16 @@ const lv = (t) => {
   .must-how ul { margin: 8px 0 0; padding-left: 1.15em; }
   .must-how li { font-size: 0.8125rem; line-height: 1.8; color: var(--text-secondary); margin: 0.25em 0; }
   .must-note { margin-top: 12px; font-size: 0.75rem; line-height: 1.7; color: var(--text-muted); }
+
+  /* openness */
+  .openness { padding: 22px 24px; border: 1px solid var(--border-muted); border-left: 2px solid var(--jade); border-radius: 0 var(--radius-lg) var(--radius-lg) 0; background: var(--bg-layer-01); max-width: 62em; }
+  .op-head { display: flex; align-items: baseline; gap: 12px; }
+  .op-k { font-size: 0.625rem; color: var(--jade); letter-spacing: 0.05em; }
+  .op-head h2 { font-size: 1.05rem; }
+  .op-body { margin-top: 10px; font-size: 0.875rem; line-height: 1.85; color: var(--text-secondary); }
+  .op-rules { margin: 14px 0 0; padding-left: 1.15em; }
+  .op-rules li { font-size: 0.8125rem; line-height: 1.8; color: var(--text); margin: 0.3em 0; }
+  .op-rules li::marker { color: var(--jade); }
 
   /* env */
   .env-groups { display: flex; flex-direction: column; gap: 26px; }
@@ -481,8 +513,8 @@ const lv = (t) => {
 
   @media (max-width: 900px) {
     .checkpoints, .ai-rules, .opt-items { grid-template-columns: 1fr; }
-    .must { grid-template-columns: 56px 1fr; }
-    .must-side { padding: 16px 10px; }
+    .must { grid-template-columns: 44px 1fr; }
+    .must-side { padding: 16px 8px; }
   }
   @media (max-width: 600px) {
     .wr-row { grid-template-columns: 84px 1fr; gap: 8px; }
