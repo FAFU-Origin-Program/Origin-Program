@@ -21,3 +21,6 @@ _tmp/
 
 # astro
 *.log
+
+# 组织内部文档，不上传
+site/docs/

@@ -11,7 +11,9 @@ const kindNote = {
   sec4AI: 'AI 是对象 —— 研究 AI 本身的安全',
 };
 
+// difficulty: 1 = 最容易入门, 5 = 最难
 const meters = (n) => '★'.repeat(n) + '☆'.repeat(5 - n);
+const easeText = (n) => (n <= 1 ? '最容易入门' : n === 2 ? '较易入门' : n === 3 ? '需要基础' : n === 4 ? '较难' : '很难');
 ---
 
 <Layout
@@ -75,7 +77,7 @@ const meters = (n) => '★'.repeat(n) + '☆'.repeat(5 - n);
               </span>
               <span class="r-meta-item">
                 <span class="mono">难度</span>
-                <span class="r-diff" title={`${r.difficulty}/5`}>{meters(r.difficulty)}</span>
+                <span class="r-diff" title={`${r.difficulty}/5`}>{meters(r.difficulty)} {easeText(r.difficulty)}</span>
               </span>
             </div>
 
@@ -94,7 +96,7 @@ const meters = (n) => '★'.repeat(n) + '☆'.repeat(5 - n);
         <p class="muted">需要 GPU 额度（Colab / Kaggle）、API 成本，或二进制基础。可以放到第二轮，或等 P1 打完之后再选。</p>
       </div>
 
-      <div class="cards">
+      <div class="cards cards--two">
         {needResource.map((r) => (
           <a href={url(`/research/${r.slug}/`)} class="r-card">
             <div class="r-card-top">
@@ -114,7 +116,7 @@ const meters = (n) => '★'.repeat(n) + '☆'.repeat(5 - n);
               </span>
               <span class="r-meta-item">
                 <span class="mono">难度</span>
-                <span class="r-diff" title={`${r.difficulty}/5`}>{meters(r.difficulty)}</span>
+                <span class="r-diff" title={`${r.difficulty}/5`}>{meters(r.difficulty)} {easeText(r.difficulty)}</span>
               </span>
             </div>
 
@@ -130,57 +132,30 @@ const meters = (n) => '★'.repeat(n) + '☆'.repeat(5 - n);
     <div class="container">
       <div class="section-head">
         <span class="eyebrow">How to choose</span>
-        <h2>怎么选</h2>
+        <h2>怎么挑？先问自己三个问题</h2>
       </div>
 
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>你的情况</th>
-              <th>推荐</th>
-              <th>理由</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>没有 GPU，只有笔记本</strong></td>
-              <td>O4 / O5 / O7</td>
-              <td>三个全部 CPU 或 API 可完成</td>
-            </tr>
-            <tr>
-              <td>想第 3 周就出第一张图</td>
-              <td>O4</td>
-              <td>EMBER 数据现成，baseline 现成</td>
-            </tr>
-            <tr>
-              <td>追新、想定义问题</td>
-              <td>O5 / O7</td>
-              <td>领域年轻，教学材料还没成型</td>
-            </tr>
-            <tr>
-              <td>有 Colab / Kaggle 时间</td>
-              <td>O3 / O6</td>
-              <td>需要训练，但方法学成熟</td>
-            </tr>
-            <tr>
-              <td>擅长写作、严谨</td>
-              <td>O4 / O7</td>
-              <td>靠测量与方法，不靠设备</td>
-            </tr>
-            <tr>
-              <td>想直接对接安全运营岗位</td>
-              <td>O4</td>
-              <td>与就业路径的 C 方向互通</td>
-            </tr>
-            <tr>
-              <td>想直接对接安全开发岗位</td>
-              <td>O1 / O7</td>
-              <td>与就业路径的 D 方向互通</td>
-            </tr>
-          </tbody>
-        </table>
+      <div class="pick">
+        <div class="pk">
+          <span class="mono pk-n">Q1</span>
+          <h3>你更想「搞清楚为什么」，还是「做出一个能用的东西」？</h3>
+          <p>前者偏 O1–O4（科研味重），后者偏 O5–O7（工程味重）。但其实七个都能两边走，只是比重不同。</p>
+        </div>
+        <div class="pk">
+          <span class="mono pk-n">Q2</span>
+          <h3>你手上有多少算力？</h3>
+          <p>只有笔记本 → 看「零算力」那三个。能用 Colab/Kaggle → 都可以。真要做大规模训练 → 只能自费，先想清楚。</p>
+        </div>
+        <div class="pk">
+          <span class="mono pk-n">Q3</span>
+          <h3>你愿意花多少时间在「读」上？</h3>
+          <p>七个专题都得读，但 O1/O6 读论文的比例更高，O2/O4/O7 动手的比例更高。诚实评估自己。</p>
+        </div>
       </div>
+      <p class="pick-note">
+        没有「哪个更适合你」的标准答案。上面三个问题只是帮你想清楚，选哪个仍然是你自己的判断——
+        而且允许转一次，所以不用怕选错。
+      </p>
 
       <div class="rules-note">
         <div class="rule-item">
@@ -298,6 +273,11 @@ const meters = (n) => '★'.repeat(n) + '☆'.repeat(5 - n);
     gap: 14px;
   }
 
+  /* 第二组 4 张 → 2 列，避免 3+1 的孤行 */
+  .cards--two {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
   .r-card {
     display: flex;
     flex-direction: column;
@@ -386,6 +366,13 @@ const meters = (n) => '★'.repeat(n) + '☆'.repeat(5 - n);
   }
 
   /* ---------- rules note ---------- */
+  .pick { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .pk { padding: 17px 19px; border: 1px solid var(--border-muted); border-radius: var(--radius-lg); background: var(--bg); }
+  .pk-n { font-size: 0.625rem; color: var(--jade); letter-spacing: 0.05em; }
+  .pk h3 { margin-top: 8px; font-size: 0.875rem; line-height: 1.5; font-weight: 600; }
+  .pk p { margin-top: 8px; font-size: 0.75rem; line-height: 1.75; color: var(--text-secondary); }
+  .pick-note { margin-top: 16px; font-size: 0.75rem; line-height: 1.8; color: var(--text-muted); max-width: 52em; }
+
   .rules-note {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -476,6 +463,8 @@ const meters = (n) => '★'.repeat(n) + '☆'.repeat(5 - n);
 
   @media (max-width: 900px) {
     .cards,
+    .cards--two,
+    .pick,
     .rules-note,
     .compute-grid {
       grid-template-columns: 1fr;

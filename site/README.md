@@ -20,7 +20,7 @@
 | `/program/` | 培养体系：六阶段、五力+底线、六条管理规则、组会制度、5 个管理指标 |
 | `/join/` | 加入：不需要准备什么、预科期 5 步、三条底线、FAQ |
 
-共 18 个静态页面（7 个科研专题 + 6 个就业方向 + 5 个主页面）。
+共 20 个静态页面（7 个科研专题 + 6 个就业方向 + 7 个主页面）。
 
 ---
 
@@ -74,11 +74,15 @@ npx gh-pages -d dist      # 或手动把 dist/ 推到 gh-pages 分支
 │   │   ├── data.ts                # 导航、阶段、专题与方向的基础数据
 │   │   ├── data/
 │   │   │   ├── research.json      # 7 个科研专题的完整内容
-│   │   │   └── career.json        # 6 个就业方向的完整内容
+│   │   │   ├── career.json        # 6 个就业方向的完整内容
+│   │   │   ├── foundation.json    # 入门期完整内容
+│   │   │   └── rules.json         # 规则（清退/答辩/转方向/AI）
 │   │   ├── layouts/Layout.astro   # 全站布局（header / footer）
 │   │   ├── styles/global.css      # 设计令牌与基础样式
 │   │   └── pages/
 │   │       ├── index.astro
+│   │       ├── foundation.astro
+│   │       ├── rules.astro
 │   │       ├── program.astro
 │   │       ├── join.astro
 │   │       ├── research/index.astro
@@ -98,7 +102,7 @@ npx gh-pages -d dist      # 或手动把 dist/ 推到 gh-pages 分支
 
 ## 改内容的方式
 
-**所有文案都在 `src/data/` 下的两个 JSON 里**，不需要改 `.astro` 文件。
+**所有文案都在 `src/data/` 下的四个 JSON 里**，不需要改 `.astro` 文件。
 
 ### 改一个科研专题
 

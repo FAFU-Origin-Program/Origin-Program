@@ -1,0 +1,398 @@
+---
+import Layout from '../layouts/Layout.astro';
+import f from '../data/foundation.json';
+import { url, site } from '../data';
+
+const { goal, goalItems, mustDo, recommend, environment, rhythm, toolkit, aiUsage, deliverables, exitNote } = f;
+// 难度语义：level 越高越推荐
+
+// 层级 → 视觉类名
+const lv = (t) => {
+  if (t.includes('必') || t.includes('否决')) return 'lv-must';
+  if (t.includes('强烈') || t.includes('推荐')) return 'lv-rec';
+  return 'lv-opt';
+};
+---
+
+<Layout
+  title={`入门期 · ${site.name}`}
+  desc="14 周入门期：环境工具清单、两门必读课、小工具、安全边界。只给方向，允许探索。"
+>
+  <!-- ========== 页头 ========== -->
+  <section class="page-head">
+    <div class="container">
+      <nav class="crumb mono"><a href={url('/')}>首页</a><span>/</span><span>入门期</span></nav>
+      <span class="eyebrow">入门期 · W1–W14</span>
+      <h1>14 周，<br />从能开机到能交付。</h1>
+      <p class="lead">
+        这是原点计划唯一一段「有人告诉你该做什么」的时期。之后就是你自己选方向、自己找路。
+        所以这里把该打的地基写清楚——但只给到清单，具体怎么走由你定。
+      </p>
+      <div class="philosophy">
+        <span class="mono ph-k">我们怎么想的</span>
+        <p>{f.philosophy}</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 14 周后能做什么 ========== -->
+  <section class="section section--tight">
+    <div class="container">
+      <div class="group-head">
+        <span class="eyebrow">Outcome</span>
+        <h2>{goal}</h2>
+      </div>
+      <div class="goals">
+        {goalItems.map((g, i) => (
+          <div class="goal">
+            <span class="mono goal-n">{String(i + 1).padStart(2, '0')}</span>
+            <p>{g}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 必读 ========== -->
+  <section class="section section--bordered">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Must do</span>
+        <h2>三项必做</h2>
+        <p class="lead">
+          只有这三项我们会认真验收。其余都是建议——你可以自己判断哪些对你有用。
+        </p>
+      </div>
+
+      <div class="must-list">
+        {mustDo.map((m) => (
+          <article class:list={['must', m.level.includes('否决') ? 'must--gate' : '']}>
+            <div class="must-side">
+              <span class="mono must-n">{m.n}</span>
+              <span class:list={['tag', m.level.includes('否决') ? 'tag--ink' : 'tag--jade']}>{m.level}</span>
+            </div>
+            <div class="must-body">
+              <h3>{m.title}</h3>
+              <div class="must-sub mono">{m.sub}</div>
+
+              <div class="must-meta">
+                <span><span class="mono mk">来源</span> {m.source}</span>
+                <span><span class="mono mk">投入</span> {m.time}</span>
+              </div>
+
+              <p class="must-why">{m.why}</p>
+
+              <div class="must-how">
+                <div class="mono how-k">怎么走</div>
+                <ul>{m.how.map((h) => <li>{h}</li>)}</ul>
+              </div>
+
+              {m.note && <p class="must-note">{m.note}</p>}
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 环境与工具 ========== -->
+  <section class="section section--bordered">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Setup</span>
+        <h2>环境与工具</h2>
+        <p class="lead">{environment.note}</p>
+      </div>
+
+      <div class="env-groups">
+        {environment.groups.map((g) => (
+          <div class="env-group">
+            <div class="env-head">
+              <h3>{g.name}</h3>
+              <span class:list={['mono', 'env-lv', lv(g.level)]}>{g.level}</span>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>工具</th><th>为什么</th><th>怎么装 / 命令</th></tr></thead>
+                <tbody>
+                  {g.items.map(([name, why, cmd]) => (
+                    <tr>
+                      <td><strong>{name}</strong></td>
+                      <td>{why}</td>
+                      <td><code>{cmd}</code></td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 建议读的 ========== -->
+  <section class="section section--bordered">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Recommended</span>
+        <h2>建议读的</h2>
+        <p class="lead">
+          不是必须，但读了会明显不一样。每项都标了「读哪部分」——不要通读，按需打断。
+        </p>
+      </div>
+
+      <div class="rec-list">
+        {recommend.map((r) => (
+          <article class="rec">
+            <div class="rec-top">
+              <h3>{r.title}</h3>
+              <span class="mono rec-time">{r.time}</span>
+            </div>
+            <div class="mono rec-sub">{r.sub} · {r.source}</div>
+            <p class="rec-why">{r.why}</p>
+            <div class="rec-which"><span class="mono">读哪部分 ·</span> {r.which}</div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 节奏 ========== -->
+  <section class="section section--bordered">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Rhythm</span>
+        <h2>节奏与检查点</h2>
+        <p class="lead">{rhythm.note}</p>
+      </div>
+
+      <div class="week-rhythm">
+        <div class="mono wr-k">一周的样子</div>
+        <div class="wr-rows">
+          {rhythm.weekly.map(([d, t]) => (
+            <div class="wr-row"><span class="wr-d">{d}</span><span class="wr-t">{t}</span></div>
+          ))}
+        </div>
+        <div class="deadline">
+          <span class="mono dl-k">周志截止</span>
+          <strong>每周六 20:00</strong>
+          <span class="dl-note">过点不催；连续两周不交会有人来找你聊一次</span>
+        </div>
+      </div>
+
+      <div class="checkpoints">
+        {rhythm.checkpoints.map((cp) => (
+          <div class="cp">
+            <div class="cp-head">
+              <span class="mono cp-at">{cp.at}</span>
+              <h3>{cp.title}</h3>
+            </div>
+            <ul class="cp-must">{cp.must.map((m) => <li>{m}</li>)}</ul>
+            <div class="cp-pass">
+              <span class="mono pass-k">算过线的标准</span>
+              <p>{cp.pass}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 工具熟练度 ========== -->
+  <section class="section section--bordered">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Toolkit</span>
+        <h2>要练熟的八个动作</h2>
+        <p class="lead">{toolkit.note}</p>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>动作</th><th>练到什么程度算会</th><th>怎么练</th></tr></thead>
+          <tbody>
+            {toolkit.items.map(([n, how, practice]) => (
+              <tr>
+                <td><strong>{n}</strong></td>
+                <td>{how}</td>
+                <td class="practice">{practice}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 用 AI ========== -->
+  <section class="section section--tight section--bordered">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">AI</span>
+        <h2>{aiUsage.title}</h2>
+        <p class="lead">完整边界见 <a href={url('/rules/')}>规则</a>。这里只列入门期最常用的四条。</p>
+      </div>
+
+      <div class="ai-rules">
+        {aiUsage.rules.map(([k, v]) => (
+          <div class:list={['ai-rule', k === '可以用' ? 'ai-rule--ok' : k === '不能用' ? 'ai-rule--no' : '']}>
+            <span class="mono ai-k">{k}</span>
+            <p>{v}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 交付 ========== -->
+  <section class="section section--tight section--bordered">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Deliverables</span>
+        <h2>结束时交这五样</h2>
+      </div>
+
+      <div class="deliverables">
+        {deliverables.map(([n, d]) => (
+          <div class="dl-item">
+            <span class="mono dl-n">✓</span>
+            <div><strong>{n}</strong><p>{d}</p></div>
+          </div>
+        ))}
+      </div>
+
+      <div class="exit">
+        <span class="mono exit-k">之后</span>
+        <p>{exitNote}</p>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .page-head {
+    padding: 52px 0 44px;
+    border-bottom: 1px solid var(--border-muted);
+  }
+  .crumb { display: flex; gap: 8px; font-size: 0.6875rem; color: var(--text-faint); margin-bottom: 20px; }
+  .crumb a { color: var(--text-muted); }
+  .crumb a:hover { color: var(--text); }
+  .page-head h1 { margin-top: 14px; font-size: clamp(1.9rem, 3.8vw, 2.7rem); line-height: 1.18; }
+  .page-head .lead { margin-top: 18px; max-width: 46em; }
+
+  .philosophy {
+    margin-top: 26px; padding: 16px 20px;
+    border: 1px solid var(--border-muted); border-left: 2px solid var(--jade);
+    border-radius: 0 var(--radius-lg) var(--radius-lg) 0; background: var(--bg-layer-01);
+    max-width: 56em;
+  }
+  .ph-k { font-size: 0.625rem; color: var(--jade); letter-spacing: 0.05em; }
+  .philosophy p { margin-top: 7px; font-size: 0.875rem; line-height: 1.8; color: var(--text); }
+
+  .group-head { margin-bottom: 20px; }
+  .group-head h2 { margin-top: 10px; font-size: 1.2rem; }
+  .section-head { margin-bottom: 28px; }
+  .section-head h2 { margin-top: 12px; }
+  .section-head .lead { margin-top: 13px; max-width: 52em; }
+
+  /* goals */
+  .goals { display: flex; flex-direction: column; gap: 1px; background: var(--border-muted); border: 1px solid var(--border-muted); border-radius: var(--radius-lg); overflow: hidden; max-width: 56em; }
+  .goal { display: flex; gap: 14px; padding: 14px 18px; background: var(--bg); }
+  .goal-n { font-size: 0.625rem; color: var(--jade); padding-top: 3px; }
+  .goal p { font-size: 0.875rem; line-height: 1.7; color: var(--text); }
+
+  /* must do */
+  .must-list { display: flex; flex-direction: column; gap: 14px; }
+  .must { display: grid; grid-template-columns: 76px 1fr; gap: 0; border: 1px solid var(--border-muted); border-radius: var(--radius-lg); overflow: hidden; background: var(--bg); }
+  .must--gate { border-color: #e8c9c0; }
+  .must-side { padding: 20px 16px; background: var(--bg-layer-01); border-right: 1px solid var(--border-muted); display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+  .must--gate .must-side { background: #fdf6f4; }
+  .must-n { font-size: 0.75rem; color: var(--text-faint); }
+  .must-body { padding: 20px 22px; }
+  .must-body h3 { font-size: 1.125rem; }
+  .must-sub { margin-top: 4px; font-size: 0.6875rem; color: var(--text-faint); }
+  .must-meta { display: flex; gap: 20px; flex-wrap: wrap; margin-top: 12px; font-size: 0.75rem; color: var(--text-secondary); }
+  .mk { font-size: 0.625rem; color: var(--text-faint); margin-right: 5px; }
+  .must-why { margin-top: 14px; font-size: 0.875rem; line-height: 1.85; color: var(--text-secondary); }
+  .must-how { margin-top: 16px; padding: 14px 16px; border-radius: var(--radius); background: var(--bg-layer-01); }
+  .how-k { font-size: 0.625rem; color: var(--text-faint); letter-spacing: 0.04em; }
+  .must-how ul { margin: 8px 0 0; padding-left: 1.15em; }
+  .must-how li { font-size: 0.8125rem; line-height: 1.8; color: var(--text-secondary); margin: 0.25em 0; }
+  .must-note { margin-top: 12px; font-size: 0.75rem; line-height: 1.7; color: var(--text-muted); }
+
+  /* env */
+  .env-groups { display: flex; flex-direction: column; gap: 26px; }
+  .env-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 10px; }
+  .env-head h3 { font-size: 1rem; }
+  .env-lv { font-size: 0.625rem; }
+  .lv-must { color: #b4553b; }
+  .lv-rec { color: var(--accent); }
+  .lv-opt { color: var(--text-faint); }
+  .env-group table td code { font-size: 0.75rem; }
+
+  /* recommend */
+  .rec-list { display: flex; flex-direction: column; gap: 12px; }
+  .rec { padding: 18px 20px; border: 1px solid var(--border-muted); border-radius: var(--radius-lg); background: var(--bg); }
+  .rec-top { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; }
+  .rec h3 { font-size: 1rem; }
+  .rec-time { font-size: 0.625rem; color: var(--text-faint); white-space: nowrap; }
+  .rec-sub { margin-top: 4px; font-size: 0.625rem; color: var(--text-faint); }
+  .rec-why { margin-top: 10px; font-size: 0.8125rem; line-height: 1.8; color: var(--text-secondary); }
+  .rec-which { margin-top: 11px; padding-top: 11px; border-top: 1px solid var(--border-muted); font-size: 0.75rem; color: var(--text-secondary); }
+  .rec-which .mono { font-size: 0.625rem; color: var(--text-faint); }
+
+  /* rhythm */
+  .week-rhythm { padding: 20px 22px; border: 1px solid var(--border-muted); border-radius: var(--radius-lg); background: var(--bg-layer-01); }
+  .wr-k { font-size: 0.625rem; color: var(--text-faint); letter-spacing: 0.04em; }
+  .wr-rows { margin-top: 12px; display: flex; flex-direction: column; }
+  .wr-row { display: grid; grid-template-columns: 110px 1fr; gap: 14px; padding: 8px 0; border-bottom: 1px solid var(--border-muted); }
+  .wr-row:last-child { border-bottom: none; }
+  .wr-d { font-size: 0.75rem; font-weight: 600; color: var(--text); }
+  .wr-t { font-size: 0.8125rem; color: var(--text-secondary); }
+  .deadline { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border); display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  .dl-k { font-size: 0.625rem; color: var(--text-faint); }
+  .deadline strong { font-size: 0.9375rem; color: var(--ink); }
+  .dl-note { font-size: 0.6875rem; color: var(--text-muted); }
+
+  .checkpoints { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 20px; }
+  .cp { padding: 18px 20px; border: 1px solid var(--border-muted); border-radius: var(--radius-lg); }
+  .cp-head { display: flex; align-items: baseline; gap: 10px; }
+  .cp-at { font-size: 0.625rem; color: var(--jade); }
+  .cp-head h3 { font-size: 0.9375rem; }
+  .cp-must { margin: 12px 0 0; padding-left: 1.1em; }
+  .cp-must li { font-size: 0.75rem; line-height: 1.75; color: var(--text-secondary); margin: 0.3em 0; }
+  .cp-pass { margin-top: 12px; padding: 11px 13px; border-radius: var(--radius); background: var(--bg-layer-01); }
+  .pass-k { font-size: 0.5625rem; color: var(--text-faint); letter-spacing: 0.04em; }
+  .cp-pass p { margin-top: 4px; font-size: 0.75rem; line-height: 1.7; color: var(--text); }
+
+  .practice { color: var(--text-muted) !important; font-size: 0.75rem; }
+
+  /* ai */
+  .ai-rules { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .ai-rule { padding: 16px 18px; border: 1px solid var(--border-muted); border-radius: var(--radius-lg); }
+  .ai-rule--ok { border-color: #cfe3d9; background: #f6faf8; }
+  .ai-rule--no { border-color: #e8c9c0; background: #fdf6f4; }
+  .ai-k { font-size: 0.625rem; color: var(--text-faint); letter-spacing: 0.04em; }
+  .ai-rule p { margin-top: 7px; font-size: 0.8125rem; line-height: 1.8; color: var(--text-secondary); }
+
+  /* deliverables */
+  .deliverables { display: flex; flex-direction: column; gap: 1px; background: var(--border-muted); border: 1px solid var(--border-muted); border-radius: var(--radius-lg); overflow: hidden; }
+  .dl-item { display: flex; gap: 14px; padding: 14px 18px; background: var(--bg); }
+  .dl-n { color: #1d7a6d; font-size: 0.6875rem; padding-top: 3px; }
+  .dl-item strong { font-size: 0.875rem; font-weight: 600; }
+  .dl-item p { margin-top: 3px; font-size: 0.75rem; color: var(--text-muted); }
+
+  .exit { margin-top: 20px; padding: 16px 18px; border: 1px solid var(--accent-border); border-radius: var(--radius-lg); background: var(--accent-soft); }
+  .exit-k { font-size: 0.625rem; color: var(--accent); letter-spacing: 0.04em; }
+  .exit p { margin-top: 6px; font-size: 0.8125rem; line-height: 1.8; color: var(--text); }
+
+  @media (max-width: 900px) {
+    .checkpoints, .ai-rules { grid-template-columns: 1fr; }
+    .must { grid-template-columns: 56px 1fr; }
+    .must-side { padding: 16px 10px; }
+  }
+  @media (max-width: 600px) {
+    .wr-row { grid-template-columns: 84px 1fr; gap: 8px; }
+  }
+</style>

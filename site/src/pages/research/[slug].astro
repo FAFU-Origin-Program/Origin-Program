@@ -17,7 +17,15 @@ const idx = all.findIndex((t) => t.slug === r.slug);
 const prev = idx > 0 ? all[idx - 1] : null;
 const next = idx < all.length - 1 ? all[idx + 1] : null;
 
+// difficulty: 1 = 最容易入门, 5 = 最难
 const meters = (n) => '★'.repeat(n) + '☆'.repeat(5 - n);
+// 把 @@L@@url@@text@@/L@@ 标记渲染成链接
+const renderSrc = (s) => {
+  if (!s || typeof s !== 'string') return '';
+  return s.replace(/@@L@@(.*?)@@(.*?)@@\/L@@/g, '<a href="$1" target="_blank" rel="noopener">$2</a>');
+};
+
+const easeText = (n) => (n <= 1 ? '最容易入门' : n === 2 ? '较易入门' : n === 3 ? '需要基础' : n === 4 ? '较难' : '很难');
 
 // 极简 md 内联：**bold** 与 `code`
 const inline = (s) =>
@@ -38,7 +46,7 @@ const inline = (s) =>
 
       <div class="dh-meta">
         <span class:list={['tag', r.kind === 'AI4Sec' ? 'tag--jade' : 'tag--accent']}>{r.kind}</span>
-        <span class="mono dh-diff">难度 {meters(r.difficulty)}</span>
+        <span class="mono dh-diff">难度 {meters(r.difficulty)} · {easeText(r.difficulty)}</span>
         <span class:list={['mono dh-compute', { 'dh-compute--zero': r.computeLevel === 'zero' }]}>
           算力 {r.compute}
         </span>
@@ -117,7 +125,7 @@ const inline = (s) =>
           {r.materials.intro.map(([name, src, why]) => (
             <div class="paper">
               <div class="paper-name" set:html={inline(name)} />
-              <div class="mono paper-src">{src}</div>
+              <div class="mono paper-src" set:html={renderSrc(src)}></div>
               <p class="paper-why" set:html={inline(why)} />
             </div>
           ))}
@@ -128,7 +136,7 @@ const inline = (s) =>
           {r.materials.advanced.map(([name, src, why]) => (
             <div class="paper">
               <div class="paper-name" set:html={inline(name)} />
-              <div class="mono paper-src">{src}</div>
+              <div class="mono paper-src" set:html={renderSrc(src)}></div>
               <p class="paper-why" set:html={inline(why)} />
             </div>
           ))}
@@ -549,6 +557,7 @@ const inline = (s) =>
     letter-spacing: 0.02em;
   }
 
+  .paper-src a { color: var(--accent); border-bottom: 1px solid var(--accent-border); }
   .paper-why {
     margin: 7px 0 0 !important;
     font-size: 0.8125rem !important;

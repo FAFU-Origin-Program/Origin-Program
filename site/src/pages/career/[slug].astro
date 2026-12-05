@@ -17,25 +17,33 @@ const idx = all.findIndex((x) => x.slug === d.slug);
 const prev = idx > 0 ? all[idx - 1] : null;
 const next = idx < all.length - 1 ? all[idx + 1] : null;
 
+// level: 5 = 最容易入门, 1 = 最难
 const meters = (n) => '★'.repeat(n);
-const levelClass = (n) => (n >= 5 ? 'lv5' : n >= 4 ? 'lv4' : n >= 3 ? 'lv3' : 'lv2');
-const levelText = (n) => (n >= 5 ? '最匹配' : n >= 4 ? '强' : n >= 3 ? '一般' : '弱');
+
+// 资料层级 → 样式
+// 把 @@L@@url@@text@@/L@@ 标记渲染成链接
+const renderSrc = (s) => {
+  if (!s || typeof s !== 'string') return '';
+  return s.replace(/@@L@@(.*?)@@(.*?)@@\/L@@/g, '<a href="$1" target="_blank" rel="noopener">$2</a>');
+};
+
+const lvClass = (t) => {
+  if (t.includes('必做') || t.includes('必读')) return 'lv-must';
+  if (t.includes('推荐')) return 'lv-rec';
+  return 'lv-opt';
+};
 ---
 
 <Layout title={`${d.id} ${d.title} · 就业方向`} desc={d.tagline}>
   <section class="detail-head">
     <div class="container">
       <nav class="crumb mono">
-        <a href={url('/career/')}>就业方向</a>
-        <span>/</span>
-        <span>{d.id}</span>
+        <a href={url('/career/')}>就业方向</a><span>/</span><span>{d.id}</span>
       </nav>
-
       <div class="dh-meta">
-        <span class="mono dh-level">{meters(d.level)} 本科可入门</span>
+        <span class="mono dh-level">{meters(d.level)} 本科可入门度</span>
         <span class="mono dh-en">{d.enTitle}</span>
       </div>
-
       <h1>{d.title}</h1>
       <p class="dh-tagline">{d.tagline}</p>
     </div>
@@ -46,10 +54,9 @@ const levelText = (n) => (n >= 5 ? '最匹配' : n >= 4 ? '强' : n >= 3 ? '一�
       <a href="#daily">日常</a>
       <a href="#jd">岗位要求</a>
       <a href="#stack">技术栈</a>
-      <a href="#books">书与课</a>
+      <a href="#reading">读什么</a>
       <a href="#stages">三阶段</a>
       <a href="#portfolio">作品</a>
-      <a href="#cities">城市</a>
       <a href="#pitfalls">坑</a>
     </div>
   </nav>
@@ -59,12 +66,10 @@ const levelText = (n) => (n >= 5 ? '最匹配' : n >= 4 ? '强' : n >= 3 ? '一�
       <!-- 日常 -->
       <section id="daily" class="block first">
         <h3>日常在做什么</h3>
-        <ul class="daily">
-          {d.daily.map((x) => <li>{x}</li>)}
-        </ul>
+        <ul class="daily">{d.daily.map((x) => <li>{x}</li>)}</ul>
       </section>
 
-      <!-- 岗位要求 -->
+      <!-- JD -->
       <section id="jd" class="block">
         <h3>真实岗位要求</h3>
         <div class="jds">
@@ -75,7 +80,6 @@ const levelText = (n) => (n >= 5 ? '最匹配' : n >= 4 ? '强' : n >= 3 ? '一�
             </div>
           ))}
         </div>
-
         <div class="obs">
           <span class="mono obs-k">观察</span>
           <p>{d.observation}</p>
@@ -87,9 +91,7 @@ const levelText = (n) => (n >= 5 ? '最匹配' : n >= 4 ? '强' : n >= 3 ? '一�
         <h3>技术栈</h3>
         <div class="table-wrap">
           <table>
-            <thead>
-              <tr><th>优先级</th><th>要会的东西</th><th>说明</th></tr>
-            </thead>
+            <thead><tr><th>优先级</th><th>要会的东西</th><th>说明</th></tr></thead>
             <tbody>
               {d.stack.map(([p, item, note]) => (
                 <tr>
@@ -103,14 +105,31 @@ const levelText = (n) => (n >= 5 ? '最匹配' : n >= 4 ? '强' : n >= 3 ? '一�
         </div>
       </section>
 
-      <!-- 书与课 -->
-      <section id="books" class="block">
-        <h3>书目</h3>
+      <!-- 读什么 -->
+      <section id="reading" class="block">
+        <h3>建议读的资料</h3>
+        <p class="hint">
+          不用全读。<span class="mono">必做 / 必读</span> 的做完就够立住，
+          <span class="mono">推荐</span> 按兴趣挑，<span class="mono">选看</span> 当字典查。
+        </p>
+
+        <div class="reading-list">
+          {d.reading.map(([name, sub, level, free, which]) => (
+            <div class="rd">
+              <div class="rd-top">
+                <h4>{name}</h4>
+                <span class:list={['mono', 'rd-lv', lvClass(level)]}>{level}</span>
+              </div>
+              <div class="rd-sub mono"><span set:html={renderSrc(sub)} /> · <span class:list={[{ 'rd-free': free === '免费' }]}>{free}</span></div>
+              <div class="rd-which"><span class="mono">读哪部分 ·</span> {which}</div>
+            </div>
+          ))}
+        </div>
+
+        <h3 class="mt">书目与课程（速查）</h3>
         <div class="table-wrap">
           <table>
-            <thead>
-              <tr><th>书</th><th>获取</th><th>读哪部分</th></tr>
-            </thead>
+            <thead><tr><th>书 / 课程</th><th>获取</th><th>读哪部分</th></tr></thead>
             <tbody>
               {d.books.map(([name, free, part]) => (
                 <tr>
@@ -122,11 +141,14 @@ const levelText = (n) => (n >= 5 ? '最匹配' : n >= 4 ? '强' : n >= 3 ? '一�
             </tbody>
           </table>
         </div>
+        <ul class="courses">{d.courses.map((c) => <li>{c}</li>)}</ul>
 
-        <h3 class="mt">课程 / 材料</h3>
-        <ul class="courses">
-          {d.courses.map((c) => <li>{c}</li>)}
-        </ul>
+        {d.explore && d.explore.length > 0 && (
+          <div class="explore">
+            <div class="mono ex-k">上面只是清单，这三件事留给你自己探索</div>
+            <ol>{d.explore.map((e) => <li>{e}</li>)}</ol>
+          </div>
+        )}
       </section>
 
       <!-- 三阶段 -->
@@ -150,7 +172,7 @@ const levelText = (n) => (n >= 5 ? '最匹配' : n >= 4 ? '强' : n >= 3 ? '一�
 
         {d.stage3Options.length > 0 && (
           <div class="options">
-            <div class="mono options-k">阶段 3 的四条可选路径（按二线/初创市场排序）</div>
+            <div class="mono options-k">阶段 3 的可选路径</div>
             <ol>{d.stage3Options.map((o) => <li>{o}</li>)}</ol>
           </div>
         )}
@@ -159,39 +181,15 @@ const levelText = (n) => (n >= 5 ? '最匹配' : n >= 4 ? '强' : n >= 3 ? '一�
       <!-- 作品 -->
       <section id="portfolio" class="block">
         <h3>最小可投递作品</h3>
-        <ul class="portfolio">
-          {d.portfolio.map((p) => <li>{p}</li>)}
-        </ul>
-      </section>
-
-      <!-- 城市 -->
-      <section id="cities" class="block">
-        <h3>四城市匹配度</h3>
-        <div class="cities">
-          {careerData.cities.map((city) => (
-            <div class="city">
-              <div class="city-top">
-                <span class="city-name">{city}</span>
-                <span class:list={['mono city-lv', levelClass(d.cities[city])]}>{levelText(d.cities[city])}</span>
-              </div>
-              <div class="city-track">
-                <div class:list={['city-fill', levelClass(d.cities[city])]} style={`width:${d.cities[city] * 20}%`}></div>
-              </div>
-            </div>
-          ))}
-        </div>
-        <p class="city-note">{d.cityNote}</p>
+        <ul class="portfolio">{d.portfolio.map((p) => <li>{p}</li>)}</ul>
       </section>
 
       <!-- 坑 -->
       <section id="pitfalls" class="block">
         <h3>坑</h3>
-        <ul class="pitfalls">
-          {d.pitfalls.map((p) => <li>{p}</li>)}
-        </ul>
+        <ul class="pitfalls">{d.pitfalls.map((p) => <li>{p}</li>)}</ul>
       </section>
 
-      <!-- 路线 -->
       <div class="route">
         <span class="mono route-k">路线定位</span>
         <p>{d.routeNote}</p>
@@ -216,524 +214,117 @@ const levelText = (n) => (n >= 5 ? '最匹配' : n >= 4 ? '强' : n >= 3 ? '一�
 </Layout>
 
 <style>
-  .detail-head {
-    padding: 44px 0 34px;
-    border-bottom: 1px solid var(--border-muted);
-  }
-
-  .crumb {
-    display: flex;
-    gap: 8px;
-    font-size: 0.6875rem;
-    color: var(--text-faint);
-    margin-bottom: 22px;
-  }
-
+  .detail-head { padding: 44px 0 34px; border-bottom: 1px solid var(--border-muted); }
+  .crumb { display: flex; gap: 8px; font-size: 0.6875rem; color: var(--text-faint); margin-bottom: 22px; }
   .crumb a { color: var(--text-muted); }
   .crumb a:hover { color: var(--text); }
+  .dh-meta { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 14px; }
+  .dh-level { font-size: 0.6875rem; color: var(--text-muted); letter-spacing: 0.04em; }
+  .dh-en { font-size: 0.625rem; color: var(--text-faint); letter-spacing: 0.06em; text-transform: uppercase; }
+  .detail-head h1 { font-size: clamp(1.7rem, 3.2vw, 2.35rem); }
+  .dh-tagline { margin-top: 14px; font-size: clamp(0.9375rem, 1.4vw, 1.0625rem); line-height: 1.7; color: var(--text-secondary); max-width: 36em; }
 
-  .dh-meta {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    flex-wrap: wrap;
-    margin-bottom: 14px;
-  }
-
-  .dh-level {
-    font-size: 0.6875rem;
-    color: var(--text-muted);
-    letter-spacing: 0.04em;
-  }
-
-  .dh-en {
-    font-size: 0.625rem;
-    color: var(--text-faint);
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-  }
-
-  .detail-head h1 {
-    font-size: clamp(1.7rem, 3.2vw, 2.35rem);
-  }
-
-  .dh-tagline {
-    margin-top: 14px;
-    font-size: clamp(0.9375rem, 1.4vw, 1.0625rem);
-    line-height: 1.7;
-    color: var(--text-secondary);
-    max-width: 36em;
-  }
-
-  .toc-bar {
-    position: sticky;
-    top: 56px;
-    z-index: 40;
-    background: rgba(255, 255, 255, 0.9);
-    backdrop-filter: saturate(180%) blur(10px);
-    border-bottom: 1px solid var(--border-muted);
-  }
-
-  .toc-inner {
-    display: flex;
-    gap: 4px;
-    height: 42px;
-    align-items: center;
-    overflow-x: auto;
-    scrollbar-width: none;
-  }
-
+  .toc-bar { position: sticky; top: 56px; z-index: 40; background: rgba(255,255,255,.9); backdrop-filter: saturate(180%) blur(10px); border-bottom: 1px solid var(--border-muted); }
+  .toc-inner { display: flex; gap: 4px; height: 42px; align-items: center; overflow-x: auto; scrollbar-width: none; }
   .toc-inner::-webkit-scrollbar { display: none; }
+  .toc-inner a { padding: 5px 10px; border-radius: var(--radius-sm); font-size: 0.8125rem; color: var(--text-muted); white-space: nowrap; }
+  .toc-inner a:hover { background: var(--bg-layer-02); color: var(--text); }
 
-  .toc-inner a {
-    padding: 5px 10px;
-    border-radius: var(--radius-sm);
-    font-size: 0.8125rem;
-    color: var(--text-muted);
-    white-space: nowrap;
-  }
-
-  .toc-inner a:hover {
-    background: var(--bg-layer-02);
-    color: var(--text);
-  }
-
-  .body {
-    max-width: 860px;
-    padding-top: 8px;
-  }
-
+  .body { max-width: 880px; padding-top: 8px; }
   .article { padding-top: 24px; }
-
-  .block {
-    margin-top: 38px;
-    scroll-margin-top: 110px;
-  }
-
+  .block { margin-top: 38px; scroll-margin-top: 110px; }
   .block.first { margin-top: 20px; }
+  .block h3 { font-size: 1.0625rem; margin-bottom: 13px; }
+  .block h3.mt { margin-top: 30px; }
+  .block h4 { margin: 0; font-size: 0.9375rem; }
+  .article p { font-size: 0.9375rem; line-height: 1.85; color: var(--text-secondary); margin: 0.8em 0; max-width: 44em; }
+  .hint { font-size: 0.8125rem !important; color: var(--text-muted) !important; margin-bottom: 16px !important; }
 
-  .block h3 {
-    font-size: 1.0625rem;
-    margin-bottom: 13px;
-  }
+  .daily { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; border: 1px solid var(--border-muted); border-radius: var(--radius-lg); overflow: hidden; background: var(--border-muted); }
+  .daily li { padding: 12px 16px; background: var(--bg); font-size: 0.8125rem; color: var(--text-secondary); }
 
-  .block h3.mt {
-    margin-top: 30px;
-  }
+  .jds { display: flex; flex-direction: column; gap: 10px; }
+  .jd { padding: 15px 18px; border: 1px solid var(--border-muted); border-radius: var(--radius-lg); background: var(--bg); }
+  .jd-src { font-size: 0.625rem; color: var(--text-faint); letter-spacing: 0.03em; }
+  .jd-text { margin: 8px 0 0 !important; font-size: 0.8125rem !important; line-height: 1.85 !important; }
 
-  .article p {
-    font-size: 0.9375rem;
-    line-height: 1.85;
-    color: var(--text-secondary);
-    margin: 0.8em 0;
-    max-width: 44em;
-  }
+  .obs { margin-top: 14px; padding: 15px 18px; border: 1px solid var(--border-muted); border-left: 2px solid var(--jade); border-radius: 0 var(--radius-lg) var(--radius-lg) 0; background: var(--bg-layer-01); }
+  .obs-k { font-size: 0.625rem; color: var(--jade); letter-spacing: 0.05em; }
+  .obs p { margin: 7px 0 0 !important; font-size: 0.875rem !important; line-height: 1.8 !important; color: var(--text) !important; }
 
-  /* 日常 */
-  .daily {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1px;
-    border: 1px solid var(--border-muted);
-    border-radius: var(--radius-lg);
-    overflow: hidden;
-    background: var(--border-muted);
-  }
-
-  .daily li {
-    padding: 12px 16px;
-    background: var(--bg);
-    font-size: 0.8125rem;
-    color: var(--text-secondary);
-  }
-
-  /* JD */
-  .jds {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
-
-  .jd {
-    padding: 15px 18px;
-    border: 1px solid var(--border-muted);
-    border-radius: var(--radius-lg);
-    background: var(--bg);
-  }
-
-  .jd-src {
-    font-size: 0.625rem;
-    color: var(--text-faint);
-    letter-spacing: 0.03em;
-  }
-
-  .jd-text {
-    margin: 8px 0 0 !important;
-    font-size: 0.8125rem !important;
-    line-height: 1.85 !important;
-    color: var(--text-secondary) !important;
-  }
-
-  .obs {
-    margin-top: 14px;
-    padding: 15px 18px;
-    border: 1px solid var(--border-muted);
-    border-left: 2px solid var(--jade);
-    border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
-    background: var(--bg-layer-01);
-  }
-
-  .obs-k {
-    font-size: 0.625rem;
-    color: var(--jade);
-    letter-spacing: 0.05em;
-  }
-
-  .obs p {
-    margin: 7px 0 0 !important;
-    font-size: 0.875rem !important;
-    line-height: 1.8 !important;
-    color: var(--text) !important;
-  }
-
-  /* 优先级 */
-  .prio {
-    display: inline-block;
-    padding: 1px 7px;
-    border-radius: var(--radius-sm);
-    font-family: var(--font-mono);
-    font-size: 0.625rem;
-    white-space: nowrap;
-  }
-
+  .prio { display: inline-block; padding: 1px 7px; border-radius: var(--radius-sm); font-family: var(--font-mono); font-size: 0.625rem; white-space: nowrap; }
   .prio--p0 { background: #fdf0ec; color: #b4553b; }
   .prio--p1 { background: var(--accent-soft); color: var(--accent); }
   .prio--p2 { background: var(--bg-layer-02); color: var(--text-muted); }
 
-  /* 免费标记 */
-  .free {
-    font-family: var(--font-mono);
-    font-size: 0.6875rem;
-    color: var(--text-muted);
-    white-space: nowrap;
-  }
+  /* reading */
+  .reading-list { display: flex; flex-direction: column; gap: 1px; border: 1px solid var(--border-muted); border-radius: var(--radius-lg); overflow: hidden; background: var(--border-muted); }
+  .rd { padding: 15px 18px; background: var(--bg); }
+  .rd:hover { background: var(--bg-layer-01); }
+  .rd-top { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; }
+  .rd-lv { font-size: 0.625rem; white-space: nowrap; }
+  .lv-must { color: #b4553b; }
+  .lv-rec { color: var(--accent); }
+  .lv-opt { color: var(--text-faint); }
+  .rd-sub { margin-top: 4px; font-size: 0.625rem; color: var(--text-faint); }
+  .rd-free { color: #1d7a6d; }
+  .rd-sub a { color: var(--accent); border-bottom: 1px solid var(--accent-border); }
+  .rd-which { margin-top: 9px; font-size: 0.75rem; line-height: 1.7; color: var(--text-secondary); }
+  .rd-which .mono { font-size: 0.625rem; color: var(--text-faint); }
 
+  .free { font-family: var(--font-mono); font-size: 0.6875rem; color: var(--text-muted); white-space: nowrap; }
   .free--yes { color: #1d7a6d; }
 
-  /* 课程 */
-  .courses {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 7px;
-  }
+  .courses { margin: 12px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 7px; }
+  .courses li { position: relative; padding-left: 15px; font-size: 0.8125rem; line-height: 1.75; color: var(--text-secondary); }
+  .courses li::before { content: ""; position: absolute; left: 1px; top: .68em; width: 4px; height: 4px; border-radius: 1px; background: var(--border-strong); }
 
-  .courses li {
-    position: relative;
-    padding-left: 15px;
-    font-size: 0.8125rem;
-    line-height: 1.75;
-    color: var(--text-secondary);
-  }
+  .explore { margin-top: 20px; padding: 16px 18px; border: 1px dashed var(--border); border-radius: var(--radius-lg); }
+  .ex-k { font-size: 0.625rem; color: var(--text-faint); letter-spacing: 0.03em; }
+  .explore ol { margin: 9px 0 0; padding-left: 1.25em; }
+  .explore li { font-size: 0.8125rem; line-height: 1.8; color: var(--text-secondary); margin: 0.35em 0; }
 
-  .courses li::before {
-    content: "";
-    position: absolute;
-    left: 1px;
-    top: 0.68em;
-    width: 4px;
-    height: 4px;
-    border-radius: 1px;
-    background: var(--border-strong);
-  }
-
-  /* 阶段 */
-  .stages {
-    display: flex;
-    flex-direction: column;
-    border: 1px solid var(--border-muted);
-    border-radius: var(--radius-lg);
-    overflow: hidden;
-  }
-
-  .stage {
-    display: grid;
-    grid-template-columns: 130px 1fr;
-    border-bottom: 1px solid var(--border-muted);
-  }
-
+  /* stages */
+  .stages { display: flex; flex-direction: column; border: 1px solid var(--border-muted); border-radius: var(--radius-lg); overflow: hidden; }
+  .stage { display: grid; grid-template-columns: 130px 1fr; border-bottom: 1px solid var(--border-muted); }
   .stage:last-child { border-bottom: none; }
+  .stage-left { padding: 16px; border-right: 1px solid var(--border-muted); background: var(--bg-layer-01); }
+  .stage-s { font-size: 0.625rem; color: var(--text-faint); }
+  .stage-name { margin-top: 4px; font-size: 0.875rem; font-weight: 600; }
+  .stage-d { margin-top: 3px; font-size: 0.625rem; color: var(--text-muted); }
+  .stage-body { padding: 16px 18px; }
+  .stage-task { margin: 0 !important; font-size: 0.875rem !important; line-height: 1.75 !important; color: var(--text) !important; }
+  .stage-out { margin: 6px 0 0 !important; font-size: 0.75rem !important; line-height: 1.7 !important; color: var(--text-muted) !important; }
+  .stage-out .mono { font-size: 0.625rem; color: var(--text-faint); }
 
-  .stage-left {
-    padding: 16px;
-    border-right: 1px solid var(--border-muted);
-    background: var(--bg-layer-01);
-  }
+  .options { margin-top: 14px; padding: 15px 18px; border: 1px solid var(--border-muted); border-radius: var(--radius-lg); background: var(--bg-layer-01); }
+  .options-k { font-size: 0.625rem; color: var(--text-faint); letter-spacing: 0.03em; }
+  .options ol { margin: 8px 0 0; padding-left: 1.2em; }
+  .options li { font-size: 0.8125rem; line-height: 1.8; color: var(--text-secondary); margin: 0.3em 0; }
 
-  .stage-s {
-    font-size: 0.625rem;
-    color: var(--text-faint);
-  }
+  .portfolio { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .portfolio li { position: relative; padding: 12px 16px 12px 34px; border: 1px solid var(--border-muted); border-radius: var(--radius); background: var(--bg); font-size: 0.8125rem; line-height: 1.75; color: var(--text-secondary); }
+  .portfolio li::before { content: "✓"; position: absolute; left: 14px; top: 11px; font-size: 0.6875rem; color: #1d7a6d; }
 
-  .stage-name {
-    margin-top: 4px;
-    font-size: 0.875rem;
-    font-weight: 600;
-  }
+  .pitfalls { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .pitfalls li { position: relative; padding: 11px 14px 11px 34px; border: 1px solid var(--border-muted); border-radius: var(--radius); background: var(--bg); font-size: 0.8125rem; line-height: 1.8; color: var(--text-secondary); }
+  .pitfalls li::before { content: "!"; position: absolute; left: 13px; top: 12px; font-family: var(--font-mono); font-size: 0.6875rem; color: #b4553b; }
 
-  .stage-d {
-    margin-top: 3px;
-    font-size: 0.625rem;
-    color: var(--text-muted);
-  }
+  .route { margin-top: 34px; padding: 17px 19px; border: 1px solid var(--accent-border); border-radius: var(--radius-lg); background: var(--accent-soft); }
+  .route-k { font-size: 0.625rem; color: var(--accent); letter-spacing: 0.04em; }
+  .route p { margin: 7px 0 0 !important; font-size: 0.875rem !important; line-height: 1.8 !important; color: var(--text) !important; }
 
-  .stage-body {
-    padding: 16px 18px;
-  }
-
-  .stage-task {
-    margin: 0 !important;
-    font-size: 0.875rem !important;
-    line-height: 1.75 !important;
-    color: var(--text) !important;
-  }
-
-  .stage-out {
-    margin: 6px 0 0 !important;
-    font-size: 0.75rem !important;
-    line-height: 1.7 !important;
-    color: var(--text-muted) !important;
-  }
-
-  .stage-out .mono {
-    font-size: 0.625rem;
-    color: var(--text-faint);
-  }
-
-  .options {
-    margin-top: 14px;
-    padding: 15px 18px;
-    border: 1px solid var(--border-muted);
-    border-radius: var(--radius-lg);
-    background: var(--bg-layer-01);
-  }
-
-  .options-k {
-    font-size: 0.625rem;
-    color: var(--text-faint);
-    letter-spacing: 0.03em;
-  }
-
-  .options ol {
-    margin: 8px 0 0;
-    padding-left: 1.2em;
-  }
-
-  .options li {
-    font-size: 0.8125rem;
-    line-height: 1.8;
-    color: var(--text-secondary);
-    margin: 0.3em 0;
-  }
-
-  /* 作品 */
-  .portfolio {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-
-  .portfolio li {
-    position: relative;
-    padding: 12px 16px 12px 34px;
-    border: 1px solid var(--border-muted);
-    border-radius: var(--radius);
-    background: var(--bg);
-    font-size: 0.8125rem;
-    line-height: 1.75;
-    color: var(--text-secondary);
-  }
-
-  .portfolio li::before {
-    content: "✓";
-    position: absolute;
-    left: 14px;
-    top: 11px;
-    font-size: 0.6875rem;
-    color: #1d7a6d;
-  }
-
-  /* 城市 */
-  .cities {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 10px;
-  }
-
-  .city {
-    padding: 13px 15px;
-    border: 1px solid var(--border-muted);
-    border-radius: var(--radius-lg);
-    background: var(--bg);
-  }
-
-  .city-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 6px;
-  }
-
-  .city-name {
-    font-size: 0.875rem;
-    font-weight: 600;
-  }
-
-  .city-lv {
-    font-size: 0.625rem;
-    color: var(--text-faint);
-  }
-
-  .city-lv.lv5 { color: #1d7a6d; }
-  .city-lv.lv4 { color: #4aa89a; }
-
-  .city-track {
-    margin-top: 9px;
-    height: 3px;
-    border-radius: 2px;
-    background: var(--bg-layer-02);
-    overflow: hidden;
-  }
-
-  .city-fill {
-    height: 100%;
-    border-radius: 2px;
-  }
-
-  .city-fill.lv5 { background: #1d7a6d; }
-  .city-fill.lv4 { background: #5cc0b0; }
-  .city-fill.lv3 { background: #c9d6d3; }
-  .city-fill.lv2 { background: #e2e2e2; }
-
-  .city-note {
-    margin-top: 12px !important;
-    font-size: 0.75rem !important;
-    line-height: 1.7 !important;
-    color: var(--text-muted) !important;
-  }
-
-  /* 坑 */
-  .pitfalls {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-
-  .pitfalls li {
-    position: relative;
-    padding: 11px 14px 11px 34px;
-    border: 1px solid var(--border-muted);
-    border-radius: var(--radius);
-    background: var(--bg);
-    font-size: 0.8125rem;
-    line-height: 1.8;
-    color: var(--text-secondary);
-  }
-
-  .pitfalls li::before {
-    content: "!";
-    position: absolute;
-    left: 13px;
-    top: 12px;
-    font-family: var(--font-mono);
-    font-size: 0.6875rem;
-    color: #b4553b;
-  }
-
-  /* 路线 */
-  .route {
-    margin-top: 34px;
-    padding: 17px 19px;
-    border: 1px solid var(--accent-border);
-    border-radius: var(--radius-lg);
-    background: var(--accent-soft);
-  }
-
-  .route-k {
-    font-size: 0.625rem;
-    color: var(--accent);
-    letter-spacing: 0.04em;
-  }
-
-  .route p {
-    margin: 7px 0 0 !important;
-    font-size: 0.875rem !important;
-    line-height: 1.8 !important;
-    color: var(--text) !important;
-  }
-
-  /* pager */
-  .pager {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-    margin: 48px 0 20px;
-    padding-top: 24px;
-    border-top: 1px solid var(--border-muted);
-  }
-
-  .pager-item {
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-    padding: 14px 16px;
-    border: 1px solid var(--border-muted);
-    border-radius: var(--radius-lg);
-    transition: background 0.15s var(--ease), border-color 0.15s var(--ease);
-  }
-
-  .pager-item:hover {
-    background: var(--bg-layer-01);
-    border-color: var(--border-strong);
-  }
-
-  .pager-item--right {
-    text-align: right;
-    align-items: flex-end;
-  }
-
-  .pager-k {
-    font-size: 0.625rem;
-    color: var(--text-faint);
-  }
-
-  .pager-t {
-    font-size: 0.8125rem;
-    font-weight: 500;
-    color: var(--text);
-  }
+  .pager { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 48px 0 20px; padding-top: 24px; border-top: 1px solid var(--border-muted); }
+  .pager-item { display: flex; flex-direction: column; gap: 5px; padding: 14px 16px; border: 1px solid var(--border-muted); border-radius: var(--radius-lg); transition: background .15s var(--ease), border-color .15s var(--ease); }
+  .pager-item:hover { background: var(--bg-layer-01); border-color: var(--border-strong); }
+  .pager-item--right { text-align: right; align-items: flex-end; }
+  .pager-k { font-size: 0.625rem; color: var(--text-faint); }
+  .pager-t { font-size: 0.8125rem; font-weight: 500; color: var(--text); }
 
   @media (max-width: 820px) {
-    .daily,
-    .cities {
-      grid-template-columns: repeat(2, 1fr);
-    }
-    .stage {
-      grid-template-columns: 100px 1fr;
-    }
+    .daily { grid-template-columns: 1fr; }
+    .stage { grid-template-columns: 100px 1fr; }
   }
-
   @media (max-width: 560px) {
     .pager { grid-template-columns: 1fr; }
     .stage { grid-template-columns: 84px 1fr; }
