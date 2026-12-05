@@ -1,0 +1,484 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { research, url } from '../../data';
+
+// 按算力分组：zero = 零算力（笔记本/API 即可），其余需要 GPU 或额外资源
+const zeroCompute = research.filter((r) => r.computeLevel === 'zero');
+const needResource = research.filter((r) => r.computeLevel !== 'zero');
+
+const kindNote = {
+  AI4Sec: 'AI 是手段 —— 用 AI 去做安全',
+  sec4AI: 'AI 是对象 —— 研究 AI 本身的安全',
+};
+
+const meters = (n) => '★'.repeat(n) + '☆'.repeat(5 - n);
+---
+
+<Layout
+  title={`科研专题 · 原点计划`}
+  desc="7 个科研专题：4 个 AI4Sec + 3 个 sec4AI。每个专题含研究背景、主要挑战、分层文献、10 周落地路径。"
+>
+  <!-- ================= 页头 ================= -->
+  <section class="page-head">
+    <div class="container">
+      <span class="eyebrow">Research · 科研路径</span>
+      <h1>七个专题</h1>
+      <p class="lead">
+        读论文 → 复现 → 改进。P3 的 10 周里，前 3 周读、中间 5 周复现、最后 2 周改进。
+        <strong>改进是加分项，复现是及格线。</strong>
+      </p>
+
+      <div class="head-notes">
+        <div class="note">
+          <span class="mono note-key">A 类 4 个</span>
+          <span>AI 是手段（AI4Sec）</span>
+        </div>
+        <div class="note">
+          <span class="mono note-key">B 类 3 个</span>
+          <span>AI 是对象（sec4AI）</span>
+        </div>
+        <div class="note">
+          <span class="mono note-key">零算力 3 个</span>
+          <span>O4 / O5 / O7，笔记本或 API 即可</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 能直接开 ================= -->
+  <section class="section section--tight">
+    <div class="container">
+      <div class="group-head">
+        <h2>零算力 · 现在就能开</h2>
+        <p class="muted">
+          {zeroCompute.length} 个专题，笔记本或 API 额度即可完成。都靠"数据与评测"的能力，方向负责人的知识可以互相支援。
+        </p>
+      </div>
+
+      <div class="cards">
+        {zeroCompute.map((r) => (
+          <a href={url(`/research/${r.slug}/`)} class="r-card">
+            <div class="r-card-top">
+              <span class="mono r-id">{r.id}</span>
+              <span class:list={['tag', r.kind === 'AI4Sec' ? 'tag--jade' : 'tag--accent']}>
+                {r.kind}
+              </span>
+            </div>
+
+            <h3 class="r-title">{r.title}</h3>
+            <p class="r-oneline">{r.oneLine}</p>
+
+            <div class="r-meta">
+              <span class="r-meta-item">
+                <span class="mono">算力</span>
+                <span class:list={['r-compute', `r-compute--${r.computeLevel}`]}>{r.compute}</span>
+              </span>
+              <span class="r-meta-item">
+                <span class="mono">难度</span>
+                <span class="r-diff" title={`${r.difficulty}/5`}>{meters(r.difficulty)}</span>
+              </span>
+            </div>
+
+            <span class="r-open">读导论 →</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 需要基础 ================= -->
+  <section class="section section--tight section--bordered">
+    <div class="container">
+      <div class="group-head">
+        <h2>需要一点资源 · {needResource.length} 个</h2>
+        <p class="muted">需要 GPU 额度（Colab / Kaggle）、API 成本，或二进制基础。可以放到第二轮，或等 P1 打完之后再选。</p>
+      </div>
+
+      <div class="cards">
+        {needResource.map((r) => (
+          <a href={url(`/research/${r.slug}/`)} class="r-card">
+            <div class="r-card-top">
+              <span class="mono r-id">{r.id}</span>
+              <span class:list={['tag', r.kind === 'AI4Sec' ? 'tag--jade' : 'tag--accent']}>
+                {r.kind}
+              </span>
+            </div>
+
+            <h3 class="r-title">{r.title}</h3>
+            <p class="r-oneline">{r.oneLine}</p>
+
+            <div class="r-meta">
+              <span class="r-meta-item">
+                <span class="mono">算力</span>
+                <span class:list={['r-compute', `r-compute--${r.computeLevel}`]}>{r.compute}</span>
+              </span>
+              <span class="r-meta-item">
+                <span class="mono">难度</span>
+                <span class="r-diff" title={`${r.difficulty}/5`}>{meters(r.difficulty)}</span>
+              </span>
+            </div>
+
+            <span class="r-open">读导论 →</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 怎么选 ================= -->
+  <section class="section section--bordered">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">How to choose</span>
+        <h2>怎么选</h2>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>你的情况</th>
+              <th>推荐</th>
+              <th>理由</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>没有 GPU，只有笔记本</strong></td>
+              <td>O4 / O5 / O7</td>
+              <td>三个全部 CPU 或 API 可完成</td>
+            </tr>
+            <tr>
+              <td>想第 3 周就出第一张图</td>
+              <td>O4</td>
+              <td>EMBER 数据现成，baseline 现成</td>
+            </tr>
+            <tr>
+              <td>追新、想定义问题</td>
+              <td>O5 / O7</td>
+              <td>领域年轻，教学材料还没成型</td>
+            </tr>
+            <tr>
+              <td>有 Colab / Kaggle 时间</td>
+              <td>O3 / O6</td>
+              <td>需要训练，但方法学成熟</td>
+            </tr>
+            <tr>
+              <td>擅长写作、严谨</td>
+              <td>O4 / O7</td>
+              <td>靠测量与方法，不靠设备</td>
+            </tr>
+            <tr>
+              <td>想直接对接安全运营岗位</td>
+              <td>O4</td>
+              <td>与就业路径的 C 方向互通</td>
+            </tr>
+            <tr>
+              <td>想直接对接安全开发岗位</td>
+              <td>O1 / O7</td>
+              <td>与就业路径的 D 方向互通</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="rules-note">
+        <div class="rule-item">
+          <span class="mono rule-key">A 类硬要求</span>
+          <p>必须有"不用 AI 的 baseline" —— 否则会做成调 API 的 demo。你得先证明传统方法做不到或太贵。</p>
+        </div>
+        <div class="rule-item">
+          <span class="mono rule-key">B 类硬要求</span>
+          <p>必须有防御侧评估 —— 否则会做成"复现别人的攻击然后说确实能打"。</p>
+        </div>
+        <div class="rule-item">
+          <span class="mono rule-key">共同的</span>
+          <p>必须报代价：误报率 / 效用损失 / 误拒率 / 算力成本。只报成功率的结论没有可信度。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 算力 ================= -->
+  <section class="section section--tight section--bordered">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Compute</span>
+        <h2>算力现实</h2>
+        <p class="lead">老师不提供 GPU。免费额度是唯一资源，真做大规模训练需要自费。</p>
+      </div>
+
+      <div class="compute-grid">
+        <div class="compute-card compute-card--best">
+          <div class="compute-name">Kaggle Notebooks</div>
+          <div class="compute-quota mono">30 h / 周</div>
+          <p>额度可预期，不被随机回收。<strong>周期性实验首选。</strong></p>
+        </div>
+        <div class="compute-card">
+          <div class="compute-name">Google Colab</div>
+          <div class="compute-quota mono">T4 · 12 h 会话</div>
+          <p>实例可能被回收，适合"临时试一下"。</p>
+        </div>
+        <div class="compute-card">
+          <div class="compute-name">本地 CPU</div>
+          <div class="compute-quota mono">免费</div>
+          <p>O2 / O4 / O5 / O7 的全部工作都在这里完成。</p>
+        </div>
+      </div>
+
+      <div class="compute-rules">
+        <p><span class="mono">01</span> 实验拆成 ≤12 小时单次，checkpoint 存 Google Drive / Kaggle Dataset，断了能续。</p>
+        <p><span class="mono">02</span> Kaggle 优先于 Colab（额度可预期）。</p>
+        <p><span class="mono">03</span> 不选"训练大模型"的题目。选 O6 就做 MNIST / CIFAR 级。</p>
+        <p><span class="mono">04</span> 真需要更大算力时，明确告知：只能自费。</p>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .page-head {
+    padding: 60px 0 44px;
+    border-bottom: 1px solid var(--border-muted);
+  }
+
+  .page-head h1 {
+    margin-top: 14px;
+    font-size: clamp(1.9rem, 3.6vw, 2.6rem);
+  }
+
+  .page-head .lead {
+    margin-top: 16px;
+    max-width: 40em;
+    font-weight: 400;
+  }
+
+  .page-head .lead strong {
+    color: var(--text);
+  }
+
+  .head-notes {
+    display: flex;
+    gap: 28px;
+    margin-top: 26px;
+    flex-wrap: wrap;
+  }
+
+  .note {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    font-size: 0.8125rem;
+    color: var(--text-secondary);
+  }
+
+  .note-key {
+    font-size: 0.6875rem;
+    color: var(--text-faint);
+    letter-spacing: 0.04em;
+  }
+
+  .group-head {
+    margin-bottom: 24px;
+  }
+
+  .group-head h2 {
+    font-size: 1.15rem;
+  }
+
+  .group-head .muted {
+    margin-top: 6px;
+    font-size: 0.8125rem;
+  }
+
+  /* ---------- cards ---------- */
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+
+  .r-card {
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    border: 1px solid var(--border-muted);
+    border-radius: var(--radius-lg);
+    background: var(--bg);
+    transition: border-color 0.16s var(--ease), background 0.16s var(--ease),
+      transform 0.16s var(--ease);
+  }
+
+  .r-card:hover {
+    border-color: var(--border-strong);
+    background: var(--bg-layer-01);
+    transform: translateY(-2px);
+  }
+
+  .r-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+  }
+
+  .r-id {
+    font-size: 0.6875rem;
+    letter-spacing: 0.08em;
+    color: var(--text-faint);
+  }
+
+  .r-title {
+    font-size: 1rem;
+    line-height: 1.4;
+  }
+
+  .r-oneline {
+    margin-top: 8px;
+    font-size: 0.8125rem;
+    line-height: 1.7;
+    color: var(--text-secondary);
+    flex: 1;
+  }
+
+  .r-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border-muted);
+  }
+
+  .r-meta-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+  }
+
+  .r-meta-item .mono {
+    font-size: 0.6875rem;
+    color: var(--text-faint);
+  }
+
+  .r-compute {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    text-align: right;
+  }
+
+  .r-compute--zero {
+    color: #1d7a6d;
+    font-weight: 500;
+  }
+
+  .r-diff {
+    font-size: 0.6875rem;
+    color: var(--text-muted);
+    letter-spacing: 0.06em;
+  }
+
+  .r-open {
+    margin-top: 14px;
+    font-size: 0.75rem;
+    color: var(--accent);
+  }
+
+  /* ---------- rules note ---------- */
+  .rules-note {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-top: 20px;
+  }
+
+  .rule-item {
+    padding: 16px 18px;
+    border: 1px solid var(--border-muted);
+    border-radius: var(--radius-lg);
+    background: var(--bg-layer-01);
+  }
+
+  .rule-key {
+    font-size: 0.6875rem;
+    color: var(--text-faint);
+    letter-spacing: 0.04em;
+  }
+
+  .rule-item p {
+    margin-top: 7px;
+    font-size: 0.8125rem;
+    line-height: 1.7;
+    color: var(--text-secondary);
+  }
+
+  /* ---------- compute ---------- */
+  .compute-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+
+  .compute-card {
+    padding: 18px;
+    border: 1px solid var(--border-muted);
+    border-radius: var(--radius-lg);
+  }
+
+  .compute-card--best {
+    border-color: var(--accent-border);
+    background: var(--accent-soft);
+  }
+
+  .compute-name {
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
+  .compute-quota {
+    margin-top: 6px;
+    font-size: 0.8125rem;
+    color: var(--text-secondary);
+  }
+
+  .compute-card--best .compute-quota {
+    color: var(--accent);
+  }
+
+  .compute-card p {
+    margin-top: 10px;
+    font-size: 0.75rem;
+    line-height: 1.65;
+    color: var(--text-secondary);
+  }
+
+  .compute-rules {
+    margin-top: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .compute-rules p {
+    font-size: 0.8125rem;
+    color: var(--text-secondary);
+    display: flex;
+    gap: 12px;
+  }
+
+  .compute-rules .mono {
+    font-size: 0.6875rem;
+    color: var(--jade);
+    flex-shrink: 0;
+    padding-top: 2px;
+  }
+
+  @media (max-width: 900px) {
+    .cards,
+    .rules-note,
+    .compute-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

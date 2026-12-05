@@ -1,0 +1,241 @@
+---
+import '../styles/global.css';
+import { site, nav, url } from '../data';
+
+const { title = `${site.name} · ${site.nameEn}`, desc = site.desc } = Astro.props;
+const path = Astro.url.pathname;
+
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const rel = path.startsWith(base) ? path.slice(base.length) || '/' : path;
+const isActive = (key) => (key === '/' ? rel === '/' : rel.startsWith(key));
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={desc} />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="icon" type="image/png" href={url('/assets/origin-mark-primary-transparent.png')} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={desc} />
+    <meta property="og:type" content="website" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href={url('/')} class="brand" aria-label={`${site.name} 首页`}>
+          <img
+            src={url('/assets/origin-mark-primary-transparent.png')}
+            alt=""
+            width="26"
+            height="26"
+            class="brand-mark"
+          />
+          <span class="brand-text">
+            <span class="brand-cn">{site.name}</span>
+            <span class="brand-en">{site.nameEn}</span>
+          </span>
+        </a>
+
+        <nav class="nav" aria-label="主导航">
+          {nav.map((item) => (
+            <a
+              href={url(item.href)}
+              class:list={['nav-link', { 'nav-link--active': isActive(item.key) }]}
+            >
+              {item.label}
+            </a>
+          ))}
+        </nav>
+
+        <a href={url('/join/')} class="btn btn--primary btn--sm header-cta">加入我们</a>
+      </div>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-left">
+          <div class="footer-brand">{site.name} · {site.nameEn}</div>
+          <p class="footer-tagline">{site.tagline} <span class="mono">{site.taglineEn}</span></p>
+        </div>
+        <div class="footer-links">
+          {nav.map((item) => <a href={url(item.href)}>{item.label}</a>)}
+          <a href={site.github} rel="noopener">GitHub</a>
+        </div>
+      </div>
+      <div class="container footer-bottom">
+        <span class="mono">由 {site.org} 发起 · 面向全校开放</span>
+        <span class="mono">© {new Date().getFullYear()} {site.nameEn}</span>
+      </div>
+    </footer>
+  </body>
+</html>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(255, 255, 255, 0.82);
+    backdrop-filter: saturate(180%) blur(12px);
+    border-bottom: 1px solid var(--border-muted);
+  }
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    height: 56px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    flex-shrink: 0;
+  }
+
+  .brand-mark {
+    width: 26px;
+    height: 26px;
+    object-fit: contain;
+    mix-blend-mode: multiply;
+  }
+
+  .brand-text {
+    display: flex;
+    align-items: baseline;
+    gap: 7px;
+  }
+
+  .brand-cn {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+  }
+
+  .brand-en {
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    letter-spacing: 0.1em;
+    color: var(--text-faint);
+  }
+
+  .nav {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    margin-left: 8px;
+  }
+
+  .nav-link {
+    padding: 6px 11px;
+    border-radius: var(--radius);
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    transition: color 0.15s var(--ease), background 0.15s var(--ease);
+  }
+
+  .nav-link:hover {
+    color: var(--text);
+    background: var(--bg-layer-02);
+  }
+
+  .nav-link--active {
+    color: var(--text);
+    background: var(--bg-layer-02);
+    font-weight: 500;
+  }
+
+  .header-cta {
+    margin-left: auto;
+  }
+
+  .site-footer {
+    border-top: 1px solid var(--border-muted);
+    padding: 44px 0 28px;
+    margin-top: 24px;
+  }
+
+  .footer-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 32px;
+    flex-wrap: wrap;
+  }
+
+  .footer-brand {
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
+  .footer-tagline {
+    margin-top: 6px;
+    font-size: 0.8125rem;
+    color: var(--text-muted);
+  }
+
+  .footer-links {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  .footer-links a {
+    font-size: 0.8125rem;
+    color: var(--text-secondary);
+  }
+
+  .footer-links a:hover {
+    color: var(--text);
+  }
+
+  .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-top: 32px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border-muted);
+    color: var(--text-faint);
+    font-size: 0.6875rem;
+  }
+
+  @media (max-width: 860px) {
+    .brand-en {
+      display: none;
+    }
+    .header-inner {
+      gap: 14px;
+    }
+    .nav {
+      margin-left: 0;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .nav::-webkit-scrollbar {
+      display: none;
+    }
+    .nav-link {
+      padding: 6px 8px;
+      font-size: 0.8125rem;
+      white-space: nowrap;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .header-cta {
+      display: none;
+    }
+  }
+</style>

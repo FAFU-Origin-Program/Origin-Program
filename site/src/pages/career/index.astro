@@ -1,0 +1,579 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { career, cityNames, url } from '../../data';
+
+const meters = (n) => '★'.repeat(n);
+
+// 城市匹配度 → 视觉等级
+const levelClass = (n) => (n >= 5 ? 'lv5' : n >= 4 ? 'lv4' : n >= 3 ? 'lv3' : 'lv2');
+const levelText = (n) => (n >= 5 ? '最匹配' : n >= 4 ? '强' : n >= 3 ? '一般' : '弱');
+---
+
+<Layout
+  title={`就业方向 · 原点计划`}
+  desc="6 个就业方向，面向南京、杭州、福州、厦门。含真实岗位要求、技术栈、最小可投递作品。"
+>
+  <!-- ================= 页头 ================= -->
+  <section class="page-head">
+    <div class="container">
+      <span class="eyebrow">Engineering · 就业路径</span>
+      <h1>六个方向</h1>
+      <p class="lead">
+        练技能 → 做工具 → 攒作品。在二线市场，<strong>可验证的作品比学校牌子更重要</strong>。
+        这里给的不是"要学什么"，是"面试时你能拿出什么"。
+      </p>
+
+      <div class="head-notes">
+        <div class="note">
+          <span class="mono note-key">城市锁定</span>
+          <span>南京 · 杭州 · 福州 · 厦门</span>
+        </div>
+        <div class="note">
+          <span class="mono note-key">不要求</span>
+          <span>不卡硕士 · 不要求会打 CTF（除 A/B）</span>
+        </div>
+        <div class="note">
+          <span class="mono note-key">最小作品</span>
+          <span>每个方向 1–2 件，能点开验证</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 四城市地图 ================= -->
+  <section class="section section--tight">
+    <div class="container">
+      <div class="group-head">
+        <h2>先看城市</h2>
+        <p class="muted">在二线市场，同城比同岗重要。四座城市的产业结构差异很大，选错城市等于选错方向。</p>
+      </div>
+
+      <div class="city-grid">
+        <div class="city-card">
+          <div class="city-head">
+            <h3>南京</h3>
+            <span class="mono city-tag">通信 · 软件 · 军工院所</span>
+          </div>
+          <p class="city-firms">亚信安全（雨花台区）· 中新赛克 · 浩鲸科技 · 中电科系院所</p>
+          <p class="city-best">→ C 安全运营 / E 合规 —— 政企与国企盘子大，稳定</p>
+        </div>
+        <div class="city-card">
+          <div class="city-head">
+            <h3>杭州</h3>
+            <span class="mono city-tag">电商 · 云 · 安防</span>
+          </div>
+          <p class="city-firms">安恒信息（总部）· 阿里云安全 · 海康威视 · 安全创业公司</p>
+          <p class="city-best">→ D 应用安全 —— 需求最旺，但竞争也最激烈</p>
+        </div>
+        <div class="city-card">
+          <div class="city-head">
+            <h3>福州</h3>
+            <span class="mono city-tag">网络设备 · 政务信息化</span>
+          </div>
+          <p class="city-firms">锐捷网络（总部）· 星网锐捷系 · 政务云 · 系统集成商</p>
+          <p class="city-best">→ A 攻防 / 网络安全产品 —— 更看重网络基础</p>
+        </div>
+        <div class="city-card">
+          <div class="city-head">
+            <h3>厦门</h3>
+            <span class="mono city-tag">电子取证 · 安防</span>
+          </div>
+          <p class="city-firms">美亚柏科（总部）· 厦大系创业公司 · 等保与服务商</p>
+          <p class="city-best">→ F 取证 —— 全国最集中，且几乎没有学校在教</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 六个方向 ================= -->
+  <section class="section section--bordered">
+    <div class="container">
+      <div class="group-head">
+        <h2>六个方向</h2>
+        <p class="muted">按"本科可入门"排序，不是按薪资。B 研究门槛最高，建议当差异化能力而不是就业主路径。</p>
+      </div>
+
+      <div class="dir-list">
+        {career.map((c) => (
+          <a href={url(`/career/${c.slug}/`)} class="dir">
+            <div class="dir-left">
+              <div class="dir-top">
+                <span class="mono dir-id">{c.id}</span>
+                <span class="dir-level mono">{meters(c.level)} 可入门</span>
+              </div>
+              <h3 class="dir-title">{c.title}</h3>
+              <p class="dir-oneline">{c.oneLine}</p>
+              <p class="dir-note">{c.note}</p>
+            </div>
+
+            <div class="dir-right">
+              <div class="dir-portfolio">
+                <span class="mono dir-key">最小作品</span>
+                <p>{c.portfolio}</p>
+              </div>
+
+              <div class="dir-cities">
+                <span class="mono dir-key">城市</span>
+                <div class="city-dots">
+                  {cityNames.map((city) => (
+                    <span class:list={['city-dot', levelClass(c.cities[city])]} title={`${city}：${levelText(c.cities[city])}`}>
+                      <span class="city-name">{city}</span>
+                      <span class="city-bar"></span>
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 路线建议 ================= -->
+  <section class="section section--bordered">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Route</span>
+        <h2>路线建议</h2>
+        <p class="lead">面向二线厂与初创，最该投资的是"可验证作品 + 上手能力"，不是刷题和绩点。</p>
+      </div>
+
+      <div class="route-grid">
+        <div class="route route--first">
+          <span class="mono route-rank">第一选择</span>
+          <h3>C 运营 → D 应用安全</h3>
+          <p>C 岗位最多、最容易拿第一份实习。练出"写检测规则"的能力后转 D，是最稳的路径。</p>
+        </div>
+        <div class="route">
+          <span class="mono route-rank">第二选择</span>
+          <h3>A 攻防 → 安全服务公司 → 甲方</h3>
+          <p>二线城市的安全服务公司（等保测评、渗透测试、驻场）门槛最低、招人最多，是最好的第一站。</p>
+        </div>
+        <div class="route">
+          <span class="mono route-rank">第三选择</span>
+          <h3>D 应用安全直接切入</h3>
+          <p>初创特别缺"能写代码又懂安全"的人。一条真实 CI 安全流水线是最强的敲门砖。</p>
+        </div>
+        <div class="route route--warn">
+          <span class="mono route-rank">不建议</span>
+          <h3>本科直接冲 B 安全研究</h3>
+          <p>二线厂几乎没有纯研究岗，初创更不会有。把 B 当"差异化加分"，不要当主路径。</p>
+        </div>
+        <div class="route route--hidden">
+          <span class="mono route-rank">被低估</span>
+          <h3>F 取证（厦门） / E 合规</h3>
+          <p>取证几乎无竞争，厦门需求最集中；等保测评机构在二线常年招人，本科足够。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 求职工程 ================= -->
+  <section class="section section--tight section--bordered">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Job prep</span>
+        <h2>求职工程 · 6 周</h2>
+        <p class="lead">多数学生组织完全不教这一段，但它决定成败。</p>
+      </div>
+
+      <div class="prep">
+        <div class="prep-row"><span class="mono">W1</span><div><strong>简历 v1</strong><p>一页、STAR 结构、每个项目 3 行（做什么 / 我的贡献 / 结果）</p></div></div>
+        <div class="prep-row"><span class="mono">W2</span><div><strong>简历评审</strong><p>3 人互评 + 1 名高年级评审 → v2</p></div></div>
+        <div class="prep-row"><span class="mono">W3</span><div><strong>项目讲述</strong><p>3 分钟版 + 10 分钟版，练到不打结，录像回看</p></div></div>
+        <div class="prep-row"><span class="mono">W4</span><div><strong>技术面</strong><p>按方向准备 20 题——原理类，不是八股</p></div></div>
+        <div class="prep-row"><span class="mono">W5</span><div><strong>模拟面试</strong><p>2 轮 × 40 分钟，全程录像，出反馈表</p></div></div>
+        <div class="prep-row"><span class="mono">W6</span><div><strong>投递</strong><p>20 家目标公司（按城市筛选）+ 校友内推 + 时间表</p></div></div>
+      </div>
+
+      <div class="prep-notes">
+        <div class="prep-note">
+          <span class="mono">渠道优先级</span>
+          <p>校友内推 → BOSS 直聘（直接对话技术负责人）→ 牛客 → 公司官网</p>
+        </div>
+        <div class="prep-note">
+          <span class="mono">时间窗口</span>
+          <p>二线与初创全年滚动。3 月、6 月、9 月各投一轮，不要只等秋招。</p>
+        </div>
+        <div class="prep-note">
+          <span class="mono">简历硬规则</span>
+          <p>一页。没有"精通"，只有"用过/做过/实现过"。每个字要能撑住 20 分钟追问。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .page-head {
+    padding: 60px 0 44px;
+    border-bottom: 1px solid var(--border-muted);
+  }
+
+  .page-head h1 {
+    margin-top: 14px;
+    font-size: clamp(1.9rem, 3.6vw, 2.6rem);
+  }
+
+  .page-head .lead {
+    margin-top: 16px;
+    max-width: 40em;
+    font-weight: 400;
+  }
+
+  .page-head .lead strong {
+    color: var(--text);
+  }
+
+  .head-notes {
+    display: flex;
+    gap: 28px;
+    margin-top: 26px;
+    flex-wrap: wrap;
+  }
+
+  .note {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    font-size: 0.8125rem;
+    color: var(--text-secondary);
+  }
+
+  .note-key {
+    font-size: 0.6875rem;
+    color: var(--text-faint);
+    letter-spacing: 0.04em;
+  }
+
+  .group-head {
+    margin-bottom: 24px;
+  }
+
+  .group-head h2 {
+    font-size: 1.15rem;
+  }
+
+  .group-head .muted {
+    margin-top: 6px;
+    font-size: 0.8125rem;
+    max-width: 46em;
+  }
+
+  /* ---------- 城市 ---------- */
+  .city-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+  }
+
+  .city-card {
+    padding: 18px;
+    border: 1px solid var(--border-muted);
+    border-radius: var(--radius-lg);
+    background: var(--bg);
+  }
+
+  .city-head {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin-bottom: 12px;
+  }
+
+  .city-head h3 {
+    font-size: 1.0625rem;
+  }
+
+  .city-tag {
+    font-size: 0.625rem;
+    color: var(--text-faint);
+    letter-spacing: 0.03em;
+  }
+
+  .city-firms {
+    font-size: 0.75rem;
+    line-height: 1.65;
+    color: var(--text-secondary);
+  }
+
+  .city-best {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border-muted);
+    font-size: 0.75rem;
+    line-height: 1.6;
+    color: var(--text);
+  }
+
+  /* ---------- 方向列表 ---------- */
+  .dir-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    border: 1px solid var(--border-muted);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    background: var(--border-muted);
+  }
+
+  .dir {
+    display: grid;
+    grid-template-columns: 1fr 300px;
+    gap: 30px;
+    padding: 22px 24px;
+    background: var(--bg);
+    transition: background 0.15s var(--ease);
+  }
+
+  .dir:hover {
+    background: var(--bg-layer-01);
+  }
+
+  .dir-top {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 9px;
+  }
+
+  .dir-id {
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--text);
+    letter-spacing: 0.08em;
+  }
+
+  .dir-level {
+    font-size: 0.625rem;
+    color: var(--text-faint);
+    letter-spacing: 0.04em;
+  }
+
+  .dir-title {
+    font-size: 1.0625rem;
+  }
+
+  .dir-oneline {
+    margin-top: 7px;
+    font-size: 0.875rem;
+    line-height: 1.7;
+    color: var(--text-secondary);
+    max-width: 40em;
+  }
+
+  .dir-note {
+    margin-top: 9px;
+    font-size: 0.75rem;
+    line-height: 1.6;
+    color: var(--text-muted);
+    max-width: 44em;
+  }
+
+  .dir-right {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding-left: 24px;
+    border-left: 1px solid var(--border-muted);
+  }
+
+  .dir-key {
+    font-size: 0.625rem;
+    color: var(--text-faint);
+    letter-spacing: 0.04em;
+  }
+
+  .dir-portfolio p {
+    margin-top: 5px;
+    font-size: 0.75rem;
+    line-height: 1.6;
+    color: var(--text-secondary);
+  }
+
+  .city-dots {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6px 14px;
+    margin-top: 7px;
+  }
+
+  .city-dot {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .city-name {
+    font-size: 0.6875rem;
+    color: var(--text-muted);
+    min-width: 2.2em;
+  }
+
+  .city-bar {
+    height: 3px;
+    border-radius: 2px;
+    flex: 1;
+    background: var(--bg-layer-03);
+  }
+
+  .city-dot.lv5 .city-bar { background: #1d7a6d; }
+  .city-dot.lv4 .city-bar { background: #5cc0b0; }
+  .city-dot.lv3 .city-bar { background: #c9d6d3; }
+  .city-dot.lv2 .city-bar { background: #e8e8e8; }
+
+  .city-dot.lv5 .city-name,
+  .city-dot.lv4 .city-name {
+    color: var(--text);
+  }
+
+  /* ---------- 路线 ---------- */
+  .route-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+
+  .route {
+    padding: 18px;
+    border: 1px solid var(--border-muted);
+    border-radius: var(--radius-lg);
+    background: var(--bg);
+  }
+
+  .route--first {
+    border-color: var(--accent-border);
+    background: var(--accent-soft);
+  }
+
+  .route--warn .route-rank {
+    color: #b4553b;
+  }
+
+  .route--hidden .route-rank {
+    color: var(--jade);
+  }
+
+  .route-rank {
+    font-size: 0.625rem;
+    color: var(--text-faint);
+    letter-spacing: 0.05em;
+  }
+
+  .route h3 {
+    margin-top: 9px;
+    font-size: 0.9375rem;
+  }
+
+  .route p {
+    margin-top: 8px;
+    font-size: 0.75rem;
+    line-height: 1.7;
+    color: var(--text-secondary);
+  }
+
+  /* ---------- prep ---------- */
+  .prep {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--border-muted);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+  }
+
+  .prep-row {
+    display: grid;
+    grid-template-columns: 48px 1fr;
+    gap: 16px;
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--border-muted);
+    background: var(--bg);
+  }
+
+  .prep-row:last-child {
+    border-bottom: none;
+  }
+
+  .prep-row .mono {
+    font-size: 0.6875rem;
+    color: var(--text-faint);
+    padding-top: 3px;
+  }
+
+  .prep-row strong {
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
+  .prep-row p {
+    margin-top: 3px;
+    font-size: 0.75rem;
+    line-height: 1.65;
+    color: var(--text-secondary);
+  }
+
+  .prep-notes {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 16px;
+  }
+
+  .prep-note {
+    padding: 15px 17px;
+    border: 1px solid var(--border-muted);
+    border-radius: var(--radius-lg);
+    background: var(--bg-layer-01);
+  }
+
+  .prep-note .mono {
+    font-size: 0.625rem;
+    color: var(--text-faint);
+    letter-spacing: 0.04em;
+  }
+
+  .prep-note p {
+    margin-top: 6px;
+    font-size: 0.75rem;
+    line-height: 1.7;
+    color: var(--text-secondary);
+  }
+
+  @media (max-width: 980px) {
+    .city-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .route-grid {
+      grid-template-columns: 1fr;
+    }
+    .dir {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    .dir-right {
+      padding-left: 0;
+      padding-top: 14px;
+      border-left: none;
+      border-top: 1px solid var(--border-muted);
+    }
+    .city-dots {
+      grid-template-columns: repeat(4, 1fr);
+    }
+    .prep-notes {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .city-grid {
+      grid-template-columns: 1fr;
+    }
+    .city-dots {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .dir {
+      padding: 18px;
+    }
+  }
+</style>

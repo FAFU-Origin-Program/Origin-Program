@@ -1,0 +1,391 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { phases, site, url } from '../data';
+
+const rules = [
+  { k: '入口开放', v: '随时能进群、看资料、开始 P0 的自学部分。没有任何面试或筛选。' },
+  { k: '阶段批量', v: '开班只在 3 月和 9 月各一次。同批人一起卡住、一起解决，是最强的留存机制。' },
+  { k: '预科加速', v: '预科期做完 5 件事（含边界问答）的人，开班时免 P0 直接进 P1。' },
+  { k: '周志驱动', v: '所有管理动作都挂在五行周志上。没有周志，就没有管理。' },
+  { k: '达标线', v: '单周 4 项满足 3 项；阶段 10 周内至少 7 周达标。允许 3 周状态不好。' },
+  { k: '清退', v: '连续 6 周不达标 + 两级干预无回应 → 移出正式群，但拉进旁听群，随时能回来。' },
+];
+
+const abilities = [
+  { k: 'F1 基础力', v: '能解释程序怎么跑、包怎么走、权限怎么生效' },
+  { k: 'F2 工具力', v: 'Linux / Git / 调试器 / 抓包，能独立把环境跑起来' },
+  { k: 'F3 研究力', v: '读得懂论文、能设计对照、能复现、能写清结论' },
+  { k: 'F4 工程力', v: '需求拆解、模块设计、测试、CI、评审、交付' },
+  { k: 'F5 表达力', v: '写得清、讲得清、能把别人教会' },
+  { k: 'G 安全底线', v: '授权意识、数据自律、披露合规、诚实记录（gate，一票否决）' },
+];
+
+const methods = [
+  { w: 'W1–W4', n: 'P0 入门期', d: '环境、Git、跑通第一个程序、安全边界' },
+  { w: 'W5–W14', n: 'P1 筑基期', d: '系统（OS/网络）+ 编程 + 工具链' },
+  { w: 'W15–W16', n: 'P2 分流期', d: '选路径（科研 / 就业）+ 选方向 + 立项' },
+  { w: 'W17–W26', n: 'P3 专项期', d: '科研：读→复现→改进；就业：技能→工具→作品' },
+  { w: 'W27–W30', n: 'P4 实践期', d: '收尾、成文、汇报、对外' },
+];
+---
+
+<Layout
+  title={`培养体系 · ${site.name}`}
+  desc="30 周、六个阶段、两条路径。每周投入 5–7 小时，全程约 150–190 小时。"
+>
+  <!-- 页头 -->
+  <section class="page-head">
+    <div class="container">
+      <span class="eyebrow">Program · 培养体系</span>
+      <h1>30 周，六个阶段</h1>
+      <p class="lead">
+        一个学期只有 16–18 周，所以 30 周必须跨学期。推荐 3 月开、12 月结——
+        暑假正好落在 P3 中段，是"集中做一件大事"的最佳时段。
+      </p>
+    </div>
+  </section>
+
+  <!-- 六阶段 -->
+  <section class="section section--tight">
+    <div class="container">
+      <div class="group-head">
+        <span class="eyebrow">Phases</span>
+        <h2>阶段与交付物</h2>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>周次</th>
+              <th>阶段</th>
+              <th>核心任务</th>
+              <th>交付物</th>
+            </tr>
+          </thead>
+          <tbody>
+            {phases.map((p) => (
+              <tr>
+                <td><strong class="mono">{p.weeks}</strong></td>
+                <td><strong>{p.id} {p.name}</strong><br /><span class="muted mono">{p.len} 周</span></td>
+                <td>{p.task}</td>
+                <td>{p.out}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <p class="table-note">
+        考试周有 2 周降载期，只保留组会，停一切任务。这 2 周<strong>计入 30 周</strong>，不额外延长。
+      </p>
+    </div>
+  </section>
+
+  <!-- 能力模型 -->
+  <section class="section section--bordered">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Abilities</span>
+        <h2>五力 + 一条底线</h2>
+        <p class="lead">
+          不给"安全水平"打分——那会变成排名，而且没人真能评。
+          改成五项能力进 rubric，一条底线进 gate。
+        </p>
+      </div>
+
+      <div class="ab-grid">
+        {abilities.map((a) => (
+          <div class:list={['ab', { 'ab--gate': a.k.startsWith('G') }]}>
+            <div class="ab-k">{a.k}</div>
+            <p>{a.v}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 管理规则 -->
+  <section class="section section--bordered">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Management</span>
+        <h2>六条管理规则</h2>
+        <p class="lead">
+          进门容易，留下要达标。规则先讲清楚，不是暗箱操作。
+        </p>
+      </div>
+
+      <div class="rule-list">
+        {rules.map((r, i) => (
+          <div class="rule-row">
+            <span class="mono rule-no">{String(i + 1).padStart(2, '0')}</span>
+            <div class="rule-body">
+              <h3>{r.k}</h3>
+              <p>{r.v}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <blockquote class="quote">
+        <p><strong>看课不算产出。</strong>"我在学 XX 课程"不是交付物。这条会得罪人，但它是整套体系可信度的基础。</p>
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- 组会 -->
+  <section class="section section--tight section--bordered">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Seminar</span>
+        <h2>组会：攒批开会</h2>
+        <p class="lead">
+          不为了"每周一次"硬凑。攒够 3 张票才开一场，单场按 50 分钟设计。
+        </p>
+      </div>
+
+      <div class="semi-grid">
+        <div class="semi-card">
+          <div class="mono semi-k">什么时候开</div>
+          <p>满 3 张票 → 开；满 5 张 → 分两场；只有 1 张 → 等。</p>
+        </div>
+        <div class="semi-card">
+          <div class="mono semi-k">票从哪来</div>
+          <p>R 票（阶段强制）· V 票（志愿，可抵 1 次 R）· L 票（闪电 8 分钟）· S 票（赛事复盘）</p>
+        </div>
+        <div class="semi-card">
+          <div class="mono semi-k">平台</div>
+          <p>腾讯会议。免费版 40 分钟限制，所以每场按 50 分钟设计。</p>
+        </div>
+        <div class="semi-card">
+          <div class="mono semi-k">线上三条硬规则</div>
+          <p>只共享单个窗口 · 共享前开勿扰 · R1/R3 提前录 60 秒兜底录屏</p>
+        </div>
+      </div>
+
+      <blockquote class="quote">
+        <p><strong>没完成也要讲。</strong>讲"卡在哪"比讲"做成了"更有价值——这样组会才有诊断功能，而不是表演。</p>
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- 管理只看 5 个数 -->
+  <section class="section section--tight section--bordered">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Metrics</span>
+        <h2>管理只看 5 个数</h2>
+        <p class="lead">每周 5 分钟看完。不做数据表演。</p>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>#</th><th>指标</th><th>健康值</th><th>异常怎么办</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="mono">1</td><td><strong>本周周志提交率</strong></td><td>≥ 70%</td><td>&lt;50% 连续 2 周 → 任务可能太重</td></tr>
+            <tr><td class="mono">2</td><td><strong>连续缺交 ≥3 周人数</strong></td><td>≤ 10%</td><td>超标 → 组长会专项讨论</td></tr>
+            <tr><td class="mono">3</td><td><strong>本周有产出的人数</strong></td><td>≥ 50%</td><td>&lt;30% → 任务定义不清</td></tr>
+            <tr><td class="mono">4</td><td><strong>待排汇报票数</strong></td><td>1–5</td><td>≥5 → 该开场；0 → 该推人报名</td></tr>
+            <tr><td class="mono">5</td><td><strong>本周提问数</strong></td><td>≥ 5</td><td>&lt;2 → 氛围出问题了</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="table-note">
+        第 5 个是<strong>唯一能反映氛围</strong>的指标。一个没人提问的群，即使周志交得很齐，也在退化。
+      </p>
+
+      <div class="not-metrics">
+        <span class="mono">明令不作为指标</span>
+        <p>群人数 · 报名人数 · commit 总数 · 在线时长 · 活跃度 · 获奖数量</p>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .page-head {
+    padding: 60px 0 44px;
+    border-bottom: 1px solid var(--border-muted);
+  }
+
+  .page-head h1 {
+    margin-top: 14px;
+    font-size: clamp(1.9rem, 3.6vw, 2.6rem);
+  }
+
+  .page-head .lead {
+    margin-top: 16px;
+    max-width: 40em;
+  }
+
+  .group-head {
+    margin-bottom: 22px;
+  }
+
+  .group-head h2 {
+    margin-top: 10px;
+    font-size: 1.15rem;
+  }
+
+  .section-head {
+    margin-bottom: 32px;
+    max-width: 44em;
+  }
+
+  .section-head h2 {
+    margin-top: 12px;
+  }
+
+  .section-head .lead {
+    margin-top: 14px;
+  }
+
+  .table-note {
+    margin-top: 14px;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    max-width: 52em;
+  }
+
+  .table-note strong {
+    color: var(--text-secondary);
+  }
+
+  /* 能力 */
+  .ab-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+
+  .ab {
+    padding: 16px 18px;
+    border: 1px solid var(--border-muted);
+    border-radius: var(--radius-lg);
+    background: var(--bg);
+  }
+
+  .ab--gate {
+    border-color: var(--jade);
+    background: var(--jade-soft);
+  }
+
+  .ab-k {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--text);
+  }
+
+  .ab--gate .ab-k {
+    color: #1d7a6d;
+  }
+
+  .ab p {
+    margin-top: 8px;
+    font-size: 0.75rem;
+    line-height: 1.7;
+    color: var(--text-secondary);
+  }
+
+  /* 规则 */
+  .rule-list {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--border-muted);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+  }
+
+  .rule-row {
+    display: grid;
+    grid-template-columns: 44px 1fr;
+    gap: 14px;
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border-muted);
+    background: var(--bg);
+  }
+
+  .rule-row:last-child {
+    border-bottom: none;
+  }
+
+  .rule-no {
+    font-size: 0.6875rem;
+    color: var(--text-faint);
+    padding-top: 3px;
+  }
+
+  .rule-body h3 {
+    font-size: 0.9375rem;
+  }
+
+  .rule-body p {
+    margin-top: 5px;
+    font-size: 0.8125rem;
+    line-height: 1.7;
+    color: var(--text-secondary);
+    max-width: 54em;
+  }
+
+  .quote {
+    margin-top: 24px;
+  }
+
+  /* 组会 */
+  .semi-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .semi-card {
+    padding: 16px 18px;
+    border: 1px solid var(--border-muted);
+    border-radius: var(--radius-lg);
+    background: var(--bg-layer-01);
+  }
+
+  .semi-k {
+    font-size: 0.625rem;
+    color: var(--text-faint);
+    letter-spacing: 0.04em;
+  }
+
+  .semi-card p {
+    margin-top: 7px;
+    font-size: 0.8125rem;
+    line-height: 1.7;
+    color: var(--text-secondary);
+  }
+
+  .not-metrics {
+    margin-top: 20px;
+    padding: 14px 18px;
+    border: 1px dashed var(--border);
+    border-radius: var(--radius-lg);
+  }
+
+  .not-metrics .mono {
+    font-size: 0.625rem;
+    color: #b4553b;
+    letter-spacing: 0.04em;
+  }
+
+  .not-metrics p {
+    margin-top: 6px;
+    font-size: 0.8125rem;
+    color: var(--text-muted);
+  }
+
+  @media (max-width: 860px) {
+    .ab-grid,
+    .semi-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,480 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { site, url } from '../data';
+
+const preSteps = [
+  { n: '01', t: '完成 P0 的 W1（环境搭建）', d: '随时可做，有 wiki 教程' },
+  { n: '02', t: '看完《新人必读》', d: '约 20 分钟' },
+  { n: '03', t: '通过 W4 的边界问答', d: '线上答，有标准答案，不要求技术背景' },
+  { n: '04', t: '打完 3 个 PortSwigger Apprentice 实验', d: '有自动判题，免费' },
+  { n: '05', t: '参加 ≥2 次组会', d: '哪怕只是听' },
+];
+
+const notNeed = [
+  '不需要会编程',
+  '不需要打过 CTF',
+  '不需要绩点排名',
+  '不需要任何证书',
+  '不需要先看完某门课',
+  '不需要买设备',
+];
+
+const faq = [
+  {
+    q: '真的没有面试吗？',
+    a: '没有。没有任何形式的面试、笔试、作品筛选。进门就能看全部资料、能参加组会、能开始 P0 的自学部分。留下有门槛——每周交五行周志，每个阶段交出一个能点开的链接。',
+  },
+  {
+    q: '我什么都不会，可以吗？',
+    a: '可以。P0 的 W1 是从"装环境"开始的。真正会掉队的原因不是基础差，是没时间——所以我们要求每周至少 3 小时，做不到的人会被移到旁听群，但随时能回来。',
+  },
+  {
+    q: '我需要什么设备？',
+    a: '一台能装虚拟机或 WSL 的笔记本就够了。GPU 不是必须的——7 个科研专题里有 3 个完全不需要 GPU。真做大规模训练只能自费（Colab Pro 或云 GPU），这一点提前说清。',
+  },
+  {
+    q: '30 周太长了，我先试试可以吗？',
+    a: '可以。预科期最长 6 个月，你可以只做 P0，或者只参加组会。想清楚再报班。不承诺"下期一定收你"，但名额够的时候优先。',
+  },
+  {
+    q: '会不会被强制参加活动？',
+    a: '不会。我们不做签到、不做活跃度考核、不搞积分。唯一的强制是阶段汇报——因为那是验收的一部分。',
+  },
+  {
+    q: '被清退是不是就完了？',
+    a: '不是。清退是移到旁听群，不是踢出组织。旁听群里能看所有资料、能参加组会、能提问，随时可以申请回来（下一期开班重新开始，不保留原阶段，但历史记录还在）。',
+  },
+];
+---
+
+<Layout title={`加入 · ${site.name}`} desc="没有面试。感兴趣就来。">
+  <!-- 页头 -->
+  <section class="page-head">
+    <div class="container">
+      <span class="eyebrow">Join · 加入</span>
+      <h1>没有面试。<br />感兴趣就来。</h1>
+      <p class="lead">
+        进门很容易，留下有门槛。我们不筛选人，只提供一套有明确达标线的自学结构。
+      </p>
+
+      <div class="hero-actions">
+        <a href={site.github} class="btn btn--primary" rel="noopener">
+          查看 GitHub
+        </a>
+        <a href={url('/program/')} class="btn">先看培养体系</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 不需要什么 -->
+  <section class="section section--tight">
+    <div class="container">
+      <div class="group-head">
+        <h2>你不需要准备什么</h2>
+      </div>
+      <div class="noneed">
+        {notNeed.map((n) => (
+          <div class="noneed-item">
+            <span class="cross mono">—</span>
+            <span>{n}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 两步 -->
+  <section class="section section--bordered">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">How it works</span>
+        <h2>入口开放，阶段批量</h2>
+        <p class="lead">
+          "随时能进"和"随时能开始培养"是两件事。我们不矛盾地处理它们。
+        </p>
+      </div>
+
+      <div class="two-step">
+        <div class="step-card">
+          <div class="mono step-k">入口</div>
+          <h3>随时开放</h3>
+          <p>任何时候都能进群、看 wiki、开始 P0 的自学部分。降低犹豫成本。</p>
+        </div>
+        <div class="step-card step-card--accent">
+          <div class="mono step-k">开班</div>
+          <h3>3 月 / 9 月各一次</h3>
+          <p>阶段是批量的。一个人孤零零地走 P1，第 6 周就会消失——同批人一起卡住、一起解决，是最强的留存机制。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 预科期 -->
+  <section class="section section--bordered">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Pre-course</span>
+        <h2>预科期：等开班的时候做什么</h2>
+        <p class="lead">
+          最长 6 个月。做完这 5 件事的人，开班时<strong>免 P0 直接进 P1</strong>。
+        </p>
+      </div>
+
+      <div class="prep-list">
+        {preSteps.map((s) => (
+          <div class="prep-row">
+            <span class="mono prep-n">{s.n}</span>
+            <div class="prep-body">
+              <h3>{s.t}</h3>
+              <p>{s.d}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 底线 -->
+  <section class="section section--tight section--bordered">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Hard rules</span>
+        <h2>加入前必须接受的三条</h2>
+      </div>
+
+      <div class="must">
+        <div class="must-item">
+          <span class="mono must-n">01</span>
+          <div>
+            <h3>只在授权范围内动手</h3>
+            <p>口头不算。老师说"随便打"也要落一句书面确认。这条不通过，不进入任何涉及真实系统的实践。</p>
+          </div>
+        </div>
+        <div class="must-item">
+          <span class="mono must-n">02</span>
+          <div>
+            <h3>不复制、不外传真实数据</h3>
+            <p>验证到"能证明存在"为止，不往下走。练习只用公开数据集或自建环境。</p>
+          </div>
+        </div>
+        <div class="must-item">
+          <span class="mono must-n">03</span>
+          <div>
+            <h3>发现真漏洞先私下报告</h3>
+            <p>不公开、不售卖、不在群里说、不写入公开仓库。走正规披露渠道。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section section--bordered">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">FAQ</span>
+        <h2>常见问题</h2>
+      </div>
+
+      <div class="faq">
+        {faq.map((f) => (
+          <details class="faq-item">
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 联系方式 -->
+  <section class="section section--tight">
+    <div class="container">
+      <div class="contact">
+        <div>
+          <h2>还没有对外报名表</h2>
+          <p class="lead">
+            站点刚上线，报名入口会在下一期开班前 2 周公布。
+            现在可以先看<strong>培养体系</strong>和<strong>专题导论</strong>，判断要不要来。
+          </p>
+        </div>
+        <div class="contact-actions">
+          <a href={url('/research/')} class="btn">科研专题</a>
+          <a href={url('/career/')} class="btn">就业方向</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .page-head {
+    padding: 72px 0 52px;
+    border-bottom: 1px solid var(--border-muted);
+  }
+
+  .page-head h1 {
+    margin-top: 16px;
+    font-size: clamp(2rem, 4vw, 2.9rem);
+    line-height: 1.15;
+  }
+
+  .page-head .lead {
+    margin-top: 20px;
+    max-width: 36em;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 28px;
+    flex-wrap: wrap;
+  }
+
+  .group-head {
+    margin-bottom: 20px;
+  }
+
+  .group-head h2 {
+    font-size: 1.15rem;
+  }
+
+  .section-head {
+    margin-bottom: 30px;
+    max-width: 44em;
+  }
+
+  .section-head h2 {
+    margin-top: 12px;
+  }
+
+  .section-head .lead {
+    margin-top: 14px;
+  }
+
+  .section-head .lead strong {
+    color: var(--text);
+  }
+
+  /* 不需要 */
+  .noneed {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border-muted);
+    border: 1px solid var(--border-muted);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+  }
+
+  .noneed-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 16px;
+    background: var(--bg);
+    font-size: 0.8125rem;
+    color: var(--text-secondary);
+  }
+
+  .cross {
+    color: var(--text-faint);
+    font-size: 0.75rem;
+  }
+
+  /* 两步 */
+  .two-step {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+
+  .step-card {
+    padding: 22px;
+    border: 1px solid var(--border-muted);
+    border-radius: var(--radius-lg);
+    background: var(--bg);
+  }
+
+  .step-card--accent {
+    border-color: var(--accent-border);
+    background: var(--accent-soft);
+  }
+
+  .step-k {
+    font-size: 0.625rem;
+    color: var(--text-faint);
+    letter-spacing: 0.05em;
+  }
+
+  .step-card h3 {
+    margin-top: 9px;
+    font-size: 1.0625rem;
+  }
+
+  .step-card p {
+    margin-top: 9px;
+    font-size: 0.8125rem;
+    line-height: 1.75;
+    color: var(--text-secondary);
+  }
+
+  /* 预科 */
+  .prep-list {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--border-muted);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+  }
+
+  .prep-row {
+    display: grid;
+    grid-template-columns: 40px 1fr;
+    gap: 14px;
+    padding: 15px 18px;
+    border-bottom: 1px solid var(--border-muted);
+    background: var(--bg);
+  }
+
+  .prep-row:last-child {
+    border-bottom: none;
+  }
+
+  .prep-n {
+    font-size: 0.6875rem;
+    color: var(--jade);
+    padding-top: 3px;
+  }
+
+  .prep-body h3 {
+    font-size: 0.9375rem;
+  }
+
+  .prep-body p {
+    margin-top: 4px;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+  }
+
+  /* 必须接受 */
+  .must {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+
+  .must-item {
+    display: flex;
+    gap: 12px;
+    padding: 18px;
+    border: 1px solid var(--border-muted);
+    border-radius: var(--radius-lg);
+  }
+
+  .must-n {
+    font-size: 0.625rem;
+    color: #b4553b;
+    padding-top: 3px;
+  }
+
+  .must-item h3 {
+    font-size: 0.875rem;
+  }
+
+  .must-item p {
+    margin-top: 6px;
+    font-size: 0.75rem;
+    line-height: 1.7;
+    color: var(--text-secondary);
+  }
+
+  /* FAQ */
+  .faq {
+    border-top: 1px solid var(--border-muted);
+  }
+
+  .faq-item {
+    border-bottom: 1px solid var(--border-muted);
+  }
+
+  .faq-item summary {
+    padding: 16px 0;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .faq-item summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq-item summary::after {
+    content: "+";
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    color: var(--text-faint);
+    flex-shrink: 0;
+    transition: transform 0.15s var(--ease);
+  }
+
+  .faq-item[open] summary::after {
+    content: "−";
+  }
+
+  .faq-item p {
+    padding: 0 0 18px;
+    font-size: 0.8125rem;
+    line-height: 1.8;
+    color: var(--text-secondary);
+    max-width: 56em;
+  }
+
+  /* 联系 */
+  .contact {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 30px;
+    padding: 28px 30px;
+    border: 1px solid var(--border-muted);
+    border-radius: var(--radius-xl);
+    background: var(--bg-layer-01);
+    flex-wrap: wrap;
+  }
+
+  .contact h2 {
+    font-size: 1.25rem;
+  }
+
+  .contact .lead {
+    margin-top: 8px;
+    font-size: 0.875rem;
+    max-width: 34em;
+  }
+
+  .contact .lead strong {
+    color: var(--text);
+  }
+
+  .contact-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  @media (max-width: 860px) {
+    .noneed,
+    .must {
+      grid-template-columns: 1fr;
+    }
+    .two-step {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
