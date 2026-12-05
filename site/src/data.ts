@@ -30,7 +30,7 @@ export const nav = [
 // 30 周六个阶段
 export const phases = [
   { id: 'P0', name: '入门期', weeks: 'W1–W4', len: 4, task: '环境、Git、跑通第一个程序、安全边界', out: '环境记录 + 第一个仓库 + 边界清单' },
-  { id: 'P1', name: '筑基期', weeks: 'W5–W14', len: 10, task: '系统（OS/网络）+ 编程 + 工具链', out: '一个小工具 + R1 汇报' },
+  { id: 'P1', name: '固本期', weeks: 'W5–W14', len: 10, task: '系统（OS/网络）+ 编程 + 工具链', out: '一个小工具 + R1 汇报' },
   { id: 'P2', name: '分流期', weeks: 'W15–W16', len: 2, task: '选路径（科研 / 就业）+ 选方向 + 立项', out: '方向选择表 + 立项书' },
   { id: 'P3', name: '专项期', weeks: 'W17–W26', len: 10, task: '科研：读→复现→改进；就业：技能→工具→作品', out: '复现报告 / 可运行工具' },
   { id: 'P4', name: '实践期', weeks: 'W27–W30', len: 4, task: '收尾、成文、汇报、对外', out: '结项报告 + 作品集页 + R3 汇报' },
