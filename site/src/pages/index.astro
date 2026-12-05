@@ -134,6 +134,20 @@ import { site, research, career, phases, url } from '../data';
     </div>
   </section>
 
+  <!-- ================= 知识库 ================= -->
+  <section class="section section--tight">
+    <div class="container">
+      <a href={site.wiki} target="_blank" rel="noopener" class="wiki-bar">
+        <div class="wb-left">
+          <span class="mono wb-k">Knowledge base</span>
+          <h3>原点知识库</h3>
+          <p>109 条课程、靶场、工具与论文资源，按方向整理，可搜索。</p>
+        </div>
+        <span class="wb-go">打开 <span aria-hidden="true">↗</span></span>
+      </a>
+    </div>
+  </section>
+
   <!-- ================= 30 周 ================= -->
   <section class="section section--bordered">
     <div class="container">
@@ -430,6 +444,28 @@ import { site, research, career, phases, url } from '../data';
     color: var(--accent);
     font-weight: 500;
   }
+
+  /* ---------- wiki bar ---------- */
+  .wiki-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    padding: 20px 24px;
+    border: 1px solid var(--border-muted);
+    border-radius: var(--radius-lg);
+    background: var(--bg-layer-01);
+    transition: border-color 0.15s var(--ease), background 0.15s var(--ease);
+    flex-wrap: wrap;
+  }
+  .wiki-bar:hover {
+    border-color: var(--border-strong);
+    background: var(--bg);
+  }
+  .wb-k { font-size: 0.625rem; color: var(--jade); letter-spacing: 0.05em; }
+  .wb-left h3 { margin-top: 7px; font-size: 1rem; }
+  .wb-left p { margin-top: 5px; font-size: 0.8125rem; color: var(--text-secondary); }
+  .wb-go { font-size: 0.8125rem; font-weight: 500; color: var(--accent); white-space: nowrap; }
 
   /* ---------- timeline ---------- */
   .timeline {

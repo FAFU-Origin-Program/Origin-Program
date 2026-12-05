@@ -81,6 +81,18 @@ const isActive = (key) => (key === '/' ? rel === '/' : rel.startsWith(key));
                   ))}
                 </div>
               </details>
+            ) : item.external ? (
+              <a
+                href={item.href}
+                target="_blank"
+                rel="noopener"
+                class="nav-link nav-external"
+              >
+                {item.label}
+                <svg width="7" height="7" viewBox="0 0 7 7" aria-hidden="true">
+                  <path d="M1 6L6 1M6 1H2.5M6 1v3.5" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" />
+                </svg>
+              </a>
             ) : (
               <a
                 href={url(item.href)}
@@ -107,7 +119,11 @@ const isActive = (key) => (key === '/' ? rel === '/' : rel.startsWith(key));
           <p class="footer-tagline">{site.tagline} <span class="mono">{site.taglineEn}</span></p>
         </div>
         <div class="footer-links">
-          {navFlat.map((item) => <a href={url(item.href)}>{item.label}</a>)}
+          {navFlat.map((item) =>
+            item.external
+              ? <a href={item.href} target="_blank" rel="noopener">{item.label} ↗</a>
+              : <a href={url(item.href)}>{item.label}</a>
+          )}
           <a href={site.github} rel="noopener">GitHub</a>
         </div>
       </div>
@@ -214,6 +230,11 @@ const isActive = (key) => (key === '/' ? rel === '/' : rel.startsWith(key));
     margin-left: auto;
   }
 
+
+  .nav-external svg {
+    opacity: 0.45;
+    margin-top: -2px;
+  }
 
   /* ---------- 下拉分组 ---------- */
   .nav-group {

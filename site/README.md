@@ -65,6 +65,15 @@ npx gh-pages -d dist      # 或手动把 dist/ 推到 gh-pages 分支
 
 ---
 
+## 相关站点
+
+| 站点 | 地址 | 说明 |
+|---|---|---|
+| 原点计划官网 | https://fafu-origin-program.github.io/Origin-Program/ | 本仓库 |
+| **原点知识库** | **https://fafu-origin-program.github.io/Origin-wiki/** | 独立仓库 [`Origin-wiki`](https://github.com/FAFU-Origin-Program/Origin-wiki)，109 条资源 + 方向指南 |
+
+知识库不部署在本仓库，导航与首页均为外链。
+
 ## 仓库结构
 
 ```

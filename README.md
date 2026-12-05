@@ -26,6 +26,15 @@
 
 ---
 
+## 相关站点
+
+| 站点 | 地址 | 说明 |
+|---|---|---|
+| 原点计划官网 | https://fafu-origin-program.github.io/Origin-Program/ | 本仓库 |
+| **原点知识库** | **https://fafu-origin-program.github.io/Origin-wiki/** | 独立仓库 [`Origin-wiki`](https://github.com/FAFU-Origin-Program/Origin-wiki)，109 条资源 + 方向指南 |
+
+知识库不部署在本仓库，导航与首页均为外链。
+
 ## 仓库结构
 
 **网站代码全部在 `site/` 一个文件夹里**，可单独拷出去独立成库。
@@ -42,7 +51,6 @@
 │   │   ├── styles/global.css      设计令牌
 │   │   └── pages/                 9 个模板 → 19 个静态页
 │   ├── public/                    静态资源
-│   │   └── wiki/                  知识库（独立静态页，52 条资源）
 │   │   ├── assets/                品牌派生图（favicon / OG / 图标）
 │   │   └── site.webmanifest       PWA manifest
 │   ├── brand-source/              ★ 品牌标识源文件（PI 原图 + 提示词）

@@ -9,6 +9,8 @@ export const site = {
   org: '网络安全协会',
   desc: '面向全校开放、不面试、以 30 周为一轮的计算机安全自学共同体。',
   github: 'https://github.com/FAFU-Origin-Program',
+  wiki: 'https://fafu-origin-program.github.io/Origin-wiki/',
+  wikiRepo: 'https://github.com/FAFU-Origin-Program/Origin-wiki',
 };
 
 /** 把逻辑路径转成带 base 前缀的实际路径 */
@@ -33,7 +35,7 @@ export const nav = [
   },
   { label: '科研', href: '/research/', key: '/research' },
   { label: '就业', href: '/career/', key: '/career' },
-  { label: '知识库', href: '/wiki/', key: '/wiki' },
+  { label: '知识库', href: 'https://fafu-origin-program.github.io/Origin-wiki/', key: 'external', external: true },
 ];
 
 // 页脚保留完整平铺
@@ -44,7 +46,7 @@ export const navFlat = [
   { label: '规则', href: '/rules/' },
   { label: '科研', href: '/research/' },
   { label: '就业', href: '/career/' },
-  { label: '知识库', href: '/wiki/' },
+  { label: '知识库', href: 'https://fafu-origin-program.github.io/Origin-wiki/', external: true },
   { label: '加入', href: '/join/' },
 ];
 
