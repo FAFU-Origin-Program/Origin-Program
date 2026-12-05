@@ -57,7 +57,7 @@ const isActive = (key) => (key === '/' ? rel === '/' : rel.startsWith(key));
         <nav class="nav" aria-label="主导航">
           {nav.map((item) => (
             <a
-              href={url(item.href)}
+              href={item.href === '/wiki/' ? url('/wiki/') : url(item.href)}
               class:list={['nav-link', { 'nav-link--active': isActive(item.key) }]}
             >
               {item.label}

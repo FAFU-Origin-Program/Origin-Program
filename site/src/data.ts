@@ -25,6 +25,7 @@ export const nav = [
   { label: '科研', href: '/research/', key: '/research' },
   { label: '就业', href: '/career/', key: '/career' },
   { label: '培养体系', href: '/program/', key: '/program' },
+  { label: '知识库', href: '/wiki/', key: '/wiki' },
   { label: '规则', href: '/rules/', key: '/rules' },
   { label: '加入', href: '/join/', key: '/join' },
 ];
