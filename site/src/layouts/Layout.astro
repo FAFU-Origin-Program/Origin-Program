@@ -19,20 +19,33 @@ const isActive = (key) => (key === '/' ? rel === '/' : rel.startsWith(key));
     <title>{title}</title>
     <meta name="description" content={desc} />
     <meta name="theme-color" content="#ffffff" />
-    <link rel="icon" type="image/png" href={url('/assets/origin-mark-primary-transparent.png')} />
+    <!-- 品牌标识 favicon（深墨蓝底，保证 16px 可辨） -->
+    <link rel="icon" href={url('/assets/favicon.ico')} sizes="any" />
+    <link rel="icon" type="image/png" sizes="16x16" href={url('/assets/favicon-16.png')} />
+    <link rel="icon" type="image/png" sizes="32x32" href={url('/assets/favicon-32.png')} />
+    <link rel="icon" type="image/png" sizes="48x48" href={url('/assets/favicon-48.png')} />
+    <link rel="apple-touch-icon" sizes="180x180" href={url('/assets/apple-touch-icon.png')} />
+    <link rel="manifest" href={url('/site.webmanifest')} />
+
     <meta property="og:title" content={title} />
     <meta property="og:description" content={desc} />
     <meta property="og:type" content="website" />
+    <meta property="og:image" content={new URL(url('/assets/og-image.png'), Astro.site).href} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={new URL(url('/assets/og-image.png'), Astro.site).href} />
+    <meta name="author" content={site.org} />
   </head>
   <body>
     <header class="site-header">
       <div class="container header-inner">
         <a href={url('/')} class="brand" aria-label={`${site.name} 首页`}>
           <img
-            src={url('/assets/origin-mark-primary-transparent.png')}
-            alt=""
-            width="26"
-            height="26"
+            src={url('/assets/brand-mark.png')}
+            alt={`${site.name} 标识`}
+            width="30"
+            height="30"
             class="brand-mark"
           />
           <span class="brand-text">
@@ -104,8 +117,8 @@ const isActive = (key) => (key === '/' ? rel === '/' : rel.startsWith(key));
   }
 
   .brand-mark {
-    width: 26px;
-    height: 26px;
+    width: 30px;
+    height: 30px;
     object-fit: contain;
     mix-blend-mode: multiply;
   }
@@ -113,7 +126,7 @@ const isActive = (key) => (key === '/' ? rel === '/' : rel.startsWith(key));
   .brand-text {
     display: flex;
     align-items: baseline;
-    gap: 7px;
+    gap: 9px;
   }
 
   .brand-cn {

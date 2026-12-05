@@ -40,15 +40,14 @@ Node 版本要求：**≥ 18**（开发时用 v24 验证）。
 
 ## 部署到 GitHub Pages
 
-### 方式 A：自动部署（推荐，已配好 workflow）
+### 自动部署（已配好）
 
-仓库已包含 `.github/workflows/deploy.yml`。步骤：
+仓库根目录的 `.github/workflows/deploy.yml` 会在推送 `main` 时自动构建，并把产物推到 **`gh-pages`** 分支。
 
-1. 把整个站点目录推送到仓库（结构见下）。
-2. 进入仓库 **Settings → Pages**，把 **Source** 设为 **GitHub Actions**。
-3. 推送 `main` 分支即自动构建部署。
+**首次需一次性操作**（需 admin 权限）：
+进入 **Settings → Pages** → **Source** 选 **`Deploy from a branch`** → Branch 选 **`gh-pages`** / **`/ (root)`** → Save。
 
-访问地址：`https://FAFU-Origin-Program.github.io/Origin-Program/`
+访问地址：`https://fafu-origin-program.github.io/Origin-Program/`
 
 > **必须改 `astro.config.mjs`**：如果部署在 `/<repo>/` 子路径下（上面的地址就是），
 > 需要取消 `base` 的注释并填仓库名：
@@ -56,15 +55,13 @@ Node 版本要求：**≥ 18**（开发时用 v24 验证）。
 > base: '/Origin-Program',
 > ```
 
-### 方式 B：手动构建后推送 `gh-pages`
+### 手动部署（备选）
 
 ```bash
 cd site
 npm run build
-# 把 dist/ 内容推到 gh-pages 分支
+npx gh-pages -d dist      # 或手动把 dist/ 推到 gh-pages 分支
 ```
-
-然后在 Settings → Pages 里选择 `gh-pages` 分支。
 
 ---
 
@@ -162,7 +159,7 @@ npm run build
 | `--text-faint` | `#aeaeae` | 元信息、编号 |
 | `--accent` | `#3b5cf6` | 链接、强调 |
 
-品牌色（来自 `assets/origin/`）：墨蓝 `#122B3B`、青绿 `#32B8A4`、暖白 `#F5F4EF`。
+品牌色（来自 `brand-source/`）：墨蓝 `#122B3B`、青绿 `#32B8A4`、暖白 `#F5F4EF`。
 
 字体：系统字体栈优先（Inter → PingFang SC / Microsoft YaHei），等宽用 OpenMono → ui-monospace。
 
