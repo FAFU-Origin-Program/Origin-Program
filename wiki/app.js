@@ -1,4 +1,4 @@
-const all = [...resources, ...memberArticles];
+const all = [...resources, ...extraResources, ...memberArticles];
 const categories = ['全部资源', ...new Set(all.map(item => item[0])), ...(memberArticles.length ? [] : ['成员文章'])];
 const list = document.querySelector('#categories');
 const cards = document.querySelector('#cards');
