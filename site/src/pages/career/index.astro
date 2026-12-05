@@ -3,12 +3,30 @@ import Layout from '../../layouts/Layout.astro';
 import { career, url } from '../../data';
 
 // level: 5 = 最容易入门, 1 = 最难
+const brief = [
+  ['a-pentest', 'A', '攻防 / 渗透', '「这里有什么问题」——找到、验证、写报告。'],
+  ['b-research', 'B', '安全研究', '「为什么会这样」——挖原因、写分析、出 CVE。'],
+  ['c-soc', 'C', '安全运营', '「这是不是攻击」——判断、处置、写规则。'],
+  ['d-appsec', 'D', '应用安全', '「怎么让它不出问题」——改代码、接流程。'],
+  ['e-grc', 'E', '数据合规', '「怎么符合要求」——定级、整改、写制度。'],
+  ['f-forensics', 'F', '电子取证', '「怎么证明发生过」——提取、还原、留证据链。']
+];
+
+const stacks = [
+  ['A', '攻防 / 渗透', 'Web 漏洞原理 · 手工验证 · HTTP/DNS/TLS', '内网基础 · 云与容器 · 报告写作', '规范测试报告'],
+  ['B', '安全研究 / 二进制', 'C/C++ 与汇编 · GDB/IDA/Ghidra', '内存破坏原理 · 缓解机制绕过 · Python + angr', '独立 CVE 分析'],
+  ['C', '安全运营 / 应急响应', '日志分析 · PCAP · MITRE ATT&CK', 'SIEM（Wazuh/Elastic）· EDR · 应急流程', '检测规则 + 事件报告'],
+  ['D', '应用安全 / 安全开发', '一门后端语言 · Web 漏洞与修复 · Git+CI', 'Semgrep/CodeQL · 威胁建模 · SBOM', 'CI 流水线 + 修复 PR'],
+  ['E', '数据安全 / 合规', '三部法 · 等保 2.0 · 数据分类分级', 'ISO 27001 · DLP 方案 · 制度写作', '自查报告 + 制度文本'],
+  ['F', '电子数据取证 / DFIR', '文件系统 · 操作系统原理 · 证据链规范', '移动端取证 · Autopsy/Volatility', '完整取证报告']
+];
+
 const meters = (n) => '★'.repeat(n);
 ---
 
 <Layout
   title="就业方向 · 原点计划"
-  desc="6 个就业方向：真实岗位要求、技术栈、建议读的资料、最小可投递作品。"
+  desc="6 个就业方向：真实岗位要求、技术栈、相关资料、最小可投递作品。"
 >
   <!-- 页头 -->
   <section class="page-head">
@@ -21,9 +39,8 @@ const meters = (n) => '★'.repeat(n);
         这里给的不是「要学什么」，是「面试时你能拿出什么」。
       </p>
       <div class="head-notes">
-        <div class="note"><span class="mono note-key">不要求</span><span>不卡硕士 · 不要求会打 CTF</span></div>
         <div class="note"><span class="mono note-key">最小作品</span><span>每个方向 1–2 件，能点开验证</span></div>
-        <div class="note"><span class="mono note-key">资料</span><span>每个方向都有建议读的清单</span></div>
+        <div class="note"><span class="mono note-key">资料</span><span>每个方向都有资料清单</span></div>
       </div>
     </div>
   </section>
@@ -36,27 +53,18 @@ const meters = (n) => '★'.repeat(n);
         <h2>先理解「方向」是什么意思</h2>
         <p class="lead">
           方向不是职位名称，是<strong>你每天在解决什么问题</strong>。同一个人可能同时做 C 和 D 的事，
-          关键在于你最擅长哪一种问题。下面按「本科能不能入门」排序，不是按薪资。
+          关键在于你最擅长哪一种问题。
         </p>
       </div>
 
       <div class="compare">
-        <div class="cmp">
-          <span class="mono cmp-k">A / B 攻防与研究</span>
-          <p>问题是「这里有什么问题」。产出是发现 + 报告。要求：手工能力、原理清楚。</p>
-        </div>
-        <div class="cmp">
-          <span class="mono cmp-k">C 安全运营</span>
-          <p>问题是「这是不是攻击」。产出是判断 + 处置。要求：日志、规则、沟通。</p>
-        </div>
-        <div class="cmp">
-          <span class="mono cmp-k">D 应用安全</span>
-          <p>问题是「怎么让它不出问题」。产出是代码 + 流程。要求：能写能修。</p>
-        </div>
-        <div class="cmp">
-          <span class="mono cmp-k">E / F 合规与取证</span>
-          <p>问题是「怎么证明」。产出是制度 + 证据。要求：严谨、写作、规范。</p>
-        </div>
+        {brief.map(([slug, id, title, q]) => (
+          <a href={url(`/career/${slug}/`)} class="cmp">
+            <span class="mono cmp-k">{id} {title}</span>
+            <p>{q}</p>
+            <span class="cmp-go">→</span>
+          </a>
+        ))}
       </div>
     </div>
   </section>
@@ -65,8 +73,8 @@ const meters = (n) => '★'.repeat(n);
   <section class="section section--bordered">
     <div class="container">
       <div class="group-head">
-        <h2>六个方向</h2>
-        <p class="muted">点进去看：真实 JD、技术栈、建议读的书与课程、三阶段、最小可投递作品、坑。</p>
+        <h2>逐个看</h2>
+        <p class="muted">点进去看：真实 JD、技术栈、相关资料、三阶段、最小可投递作品、坑。</p>
       </div>
 
       <div class="dir-list">
@@ -92,82 +100,43 @@ const meters = (n) => '★'.repeat(n);
     </div>
   </section>
 
-  <!-- 路线建议 -->
+    <!-- 技术栈速览 -->
   <section class="section section--bordered">
     <div class="container">
       <div class="section-head">
-        <span class="eyebrow">Route</span>
-        <h2>几条常见路径（不是推荐）</h2>
-        <p class="lead">下面是一些人走过的路，列出来只是让你知道有这些选项——不是「应该这样走」。</p>
+        <span class="eyebrow">Stack</span>
+        <h2>六个方向要碰的东西</h2>
+        <p class="lead">只是把每个方向的核心技术栈并排放一次，方便你看清差异，不做任何取舍暗示。</p>
       </div>
 
-      <div class="route-grid">
-        <div class="route route--first">
-          <span class="mono route-rank">常见路径</span>
-          <h3>C 运营 → D 应用安全</h3>
-          <p>C 岗位最多、最容易拿第一份实习。练出「写检测规则」的能力后转 D，是最稳的路径。</p>
-        </div>
-        <div class="route">
-          <span class="mono route-rank">另一条路</span>
-          <h3>A 攻防 → 安全服务公司 → 甲方</h3>
-          <p>安全服务公司（等保测评、渗透测试、驻场）门槛最低、招人最多，是最好的第一站。</p>
-        </div>
-        <div class="route">
-          <span class="mono route-rank">也有人这么走</span>
-          <h3>D 应用安全直接切入</h3>
-          <p>初创特别缺「能写代码又懂安全」的人。一条真实 CI 安全流水线是最强的敲门砖。</p>
-        </div>
-        <div class="route route--note">
-          <span class="mono route-rank">门槛较高</span>
-          <h3>B 安全研究直接入行</h3>
-          <p>二线厂几乎没有纯研究岗，初创更不会有。多数人先在 A/C/D 立住，再把 B 当差异化加分。</p>
-        </div>
-        <div class="route route--hidden">
-          <span class="mono route-rank">竞争较小</span>
-          <h3>E 合规 / F 取证</h3>
-          <p>等保测评机构常年招人，本科足够；取证几乎没有学校在教，竞争极小。</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 求职工程 -->
-  <section class="section section--tight section--bordered">
-    <div class="container">
-      <div class="section-head">
-        <span class="eyebrow">Job prep</span>
-        <h2>求职工程 · 6 周</h2>
-        <p class="lead">多数学生组织完全不教这一段，但它决定成败。</p>
-      </div>
-
-      <div class="prep">
-        <div class="prep-row"><span class="mono">W1</span><div><strong>简历 v1</strong><p>一页、STAR 结构、每个项目 3 行（做什么 / 我的贡献 / 结果）</p></div></div>
-        <div class="prep-row"><span class="mono">W2</span><div><strong>简历评审</strong><p>3 人互评 + 1 名高年级评审 → v2</p></div></div>
-        <div class="prep-row"><span class="mono">W3</span><div><strong>项目讲述</strong><p>3 分钟版 + 10 分钟版，练到不打结，录像回看</p></div></div>
-        <div class="prep-row"><span class="mono">W4</span><div><strong>技术面</strong><p>按方向准备 20 题——原理类，不是八股</p></div></div>
-        <div class="prep-row"><span class="mono">W5</span><div><strong>模拟面试</strong><p>2 轮 × 40 分钟，全程录像，出反馈表</p></div></div>
-        <div class="prep-row"><span class="mono">W6</span><div><strong>投递</strong><p>20 家目标公司 + 校友内推 + 时间表</p></div></div>
-      </div>
-
-      <div class="prep-notes">
-        <div class="prep-note">
-          <span class="mono">渠道优先级</span>
-          <p>校友内推 → BOSS 直聘（直接对话技术负责人）→ 牛客 → 公司官网</p>
-        </div>
-        <div class="prep-note">
-          <span class="mono">时间窗口</span>
-          <p>二线与初创全年滚动。3 月、6 月、9 月各投一轮，不要只等秋招。</p>
-        </div>
-        <div class="prep-note">
-          <span class="mono">简历硬规则</span>
-          <p>一页。没有「精通」，只有「用过/做过/实现过」。每个字要能撑住 20 分钟追问。</p>
-        </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>方向</th>
+              <th>最先要会的</th>
+              <th>其次</th>
+              <th>典型产出</th>
+            </tr>
+          </thead>
+          <tbody>
+            {stacks.map(([id, title, first, next, out]) => (
+              <tr>
+                <td><span class="mono sk-id">{id}</span> <strong>{title}</strong></td>
+                <td>{first}</td>
+                <td>{next}</td>
+                <td>{out}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
       </div>
     </div>
   </section>
 </Layout>
 
 <style>
+  .section { padding: 56px 0; }
   .page-head { padding: 52px 0 42px; border-bottom: 1px solid var(--border-muted); }
   .crumb { display: flex; gap: 8px; font-size: 0.6875rem; color: var(--text-faint); margin-bottom: 20px; }
   .crumb a { color: var(--text-muted); }
@@ -189,15 +158,20 @@ const meters = (n) => '★'.repeat(n);
   .group-head h2 { font-size: 1.15rem; }
   .group-head .muted { margin-top: 6px; font-size: 0.8125rem; }
 
+  .sk-id { font-size: 0.6875rem; color: var(--text-faint); margin-right: 6px; }
+
   /* compare */
-  .compare { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--border-muted); border: 1px solid var(--border-muted); border-radius: var(--radius-lg); overflow: hidden; }
-  .cmp { padding: 16px 18px; background: var(--bg); }
+  .compare { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--border-muted); border: 1px solid var(--border-muted); border-radius: var(--radius-lg); overflow: hidden; }
+  .cmp { position: relative; display: block; padding: 16px 18px 18px; background: var(--bg); transition: background 0.15s var(--ease); }
+  .cmp:hover { background: var(--bg-layer-01); }
+  .cmp-go { position: absolute; right: 16px; bottom: 14px; font-size: 0.75rem; color: var(--accent); opacity: 0; transition: opacity 0.15s var(--ease); }
+  .cmp:hover .cmp-go { opacity: 1; }
   .cmp-k { font-size: 0.625rem; color: var(--jade); letter-spacing: 0.04em; }
   .cmp p { margin-top: 7px; font-size: 0.8125rem; line-height: 1.75; color: var(--text-secondary); }
 
   /* dir list */
   .dir-list { display: flex; flex-direction: column; gap: 1px; border: 1px solid var(--border-muted); border-radius: var(--radius-lg); overflow: hidden; background: var(--border-muted); }
-  .dir { display: grid; grid-template-columns: 1fr 280px; gap: 26px; padding: 22px 24px; background: var(--bg); transition: background 0.15s var(--ease); }
+  .dir { display: grid; grid-template-columns: 1fr 250px; gap: 20px; padding: 22px 24px; background: var(--bg); transition: background 0.15s var(--ease); }
   .dir:hover { background: var(--bg-layer-01); }
   .dir-top { display: flex; align-items: center; gap: 12px; margin-bottom: 9px; }
   .dir-id { font-size: 0.75rem; font-weight: 500; color: var(--text); letter-spacing: 0.08em; }
@@ -211,31 +185,8 @@ const meters = (n) => '★'.repeat(n);
   .dir-portfolio { margin-top: 5px; font-size: 0.75rem; line-height: 1.6; color: var(--text-secondary); }
   .dir-open { margin-top: 12px; font-size: 0.75rem; color: var(--accent); }
 
-  /* route */
-  .route-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-  .route { padding: 18px; border: 1px solid var(--border-muted); border-radius: var(--radius-lg); background: var(--bg); }
-  .route--first { border-color: var(--accent-border); background: var(--accent-soft); }
-  .route--note .route-rank { color: #b4553b; }
-  .route--hidden .route-rank { color: var(--jade); }
-  .route-rank { font-size: 0.625rem; color: var(--text-faint); letter-spacing: 0.05em; }
-  .route h3 { margin-top: 9px; font-size: 0.9375rem; }
-  .route p { margin-top: 8px; font-size: 0.75rem; line-height: 1.7; color: var(--text-secondary); }
-
-  /* prep */
-  .prep { display: flex; flex-direction: column; border: 1px solid var(--border-muted); border-radius: var(--radius-lg); overflow: hidden; }
-  .prep-row { display: grid; grid-template-columns: 48px 1fr; gap: 16px; padding: 14px 18px; border-bottom: 1px solid var(--border-muted); background: var(--bg); }
-  .prep-row:last-child { border-bottom: none; }
-  .prep-row .mono { font-size: 0.6875rem; color: var(--text-faint); padding-top: 3px; }
-  .prep-row strong { font-size: 0.875rem; font-weight: 600; }
-  .prep-row p { margin-top: 3px; font-size: 0.75rem; line-height: 1.65; color: var(--text-secondary); }
-
-  .prep-notes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 16px; }
-  .prep-note { padding: 15px 17px; border: 1px solid var(--border-muted); border-radius: var(--radius-lg); background: var(--bg-layer-01); }
-  .prep-note .mono { font-size: 0.625rem; color: var(--text-faint); letter-spacing: 0.04em; }
-  .prep-note p { margin-top: 6px; font-size: 0.75rem; line-height: 1.7; color: var(--text-secondary); }
-
   @media (max-width: 980px) {
-    .compare, .route-grid, .prep-notes { grid-template-columns: 1fr; }
+    .compare { grid-template-columns: 1fr; }
     .dir { grid-template-columns: 1fr; gap: 16px; }
     .dir-right { padding-left: 0; padding-top: 14px; border-left: none; border-top: 1px solid var(--border-muted); }
   }
