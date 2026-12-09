@@ -62,7 +62,9 @@
           "**The Fuzzing Book**（fuzzingbook.org，全本免费，20,000+ 行可运行代码）：读第 1–3 部分。理解「自动发现 bug」的全貌，LLM 只是众多输入生成器中的一种。",
           "**Lessons from Building Static Analysis Tools at Google**（CACM 2018）：这是「为什么准确率高的工具没人用」的经典分析。LLM 工具会踩完全一样的坑。",
           "**CodeQL 官方教程**：AI 辅助发现通常需要接静态分析做过滤或补充。",
-          "前置补课：**UCB CS161**（textbook.cs161.org）第 1–3 章，补内存安全与漏洞分类的基础术语。"
+          "前置补课：**UCB CS161**（textbook.cs161.org）第 1–3 章，补内存安全与漏洞分类的基础术语。",
+          "**CS224N**（Stanford）：讲 Transformer 与注意力，理解 LLM 在做什么。B 站有中字。",
+          "**CS336**（Stanford）：从零构建语言模型。想深入理解「模型能读多少代码」就学这门。"
         ],
         "intro": [
           [
@@ -273,7 +275,9 @@
           "**The Fuzzing Book**（fuzzingbook.org，全本免费，MIT 代码许可）：这本书不分 Part，是约 37 章平铺。推荐先读第 1–14 章（输入生成、变异、覆盖率、搜索式测试），后面的语法与符号执行部分按需读。",
           "**AFL 技术白皮书**（Zalewski）：20 页讲清了 AFL 的每一个设计取舍（fork server、覆盖率位图、能量调度）。读懂它，你才知道后来的改进都在改什么。",
           "**LibAFL 官方文档与 book**：你要动手就从这开始——它把 fuzzer 拆成可组合的模块，改一个组件比改 AFL 容易十倍。",
-          "前置补课：**pwn.college** 的 program 相关模块，建立「程序在内存里怎么跑」的直觉。"
+          "前置补课：**pwn.college** 的 program 相关模块，建立「程序在内存里怎么跑」的直觉。",
+          "**CSAPP 15-213**（CMU）第 3 章：机器级编程，理解程序在内存里怎么跑。",
+          "**CS161**（Berkeley）内存安全章节：缓冲区溢出为什么危险。"
         ],
         "intro": [
           [
@@ -498,7 +502,9 @@
           "**Practical Binary Analysis**（Dennis Andriesse, 2018，全书 13 章）：读第 1–6 章建立 ELF 格式、反汇编与基本分析；插桩在第 9 章、符号执行在第 12–13 章，按需再读。这是唯一一本「从格式讲到插桩」的实操手册。注意：需购买或借阅。",
           "**OSTEP**（免费）：读第 15–24 章（内存）、第 36–40 章（I/O 与文件）。理解二进制在内存里的布局，才理解为什么某些漏洞模式在不同优化级别下表现不同。",
           "**angr 官方文档与示例**：符号执行是「理解二进制语义」的另一条路，与 ML 路线互补。",
-          "前置补课：**CSAPP (15-213)** 第 3 章（机器级编程），配套视频免费（每学期约 27–28 讲）；**pwn.college** 建立程序/内存直觉。"
+          "前置补课：**CSAPP (15-213)** 第 3 章（机器级编程），配套视频免费（每学期约 27–28 讲）；**pwn.college** 建立程序/内存直觉。",
+          "**CSAPP 15-213**（CMU）第 3 章：机器级编程，二进制分析的前提。",
+          "**CS143**（Stanford）：编译原理。理解源码怎么变成机器码，才知道为什么难比对。"
         ],
         "intro": [
           [
@@ -720,7 +726,9 @@
           "**MITRE ATT&CK 框架**：必读，但不是从头读到尾。挑 10 个常见技术理解「攻击者的行为如何被观测到」。这是威胁检测的通用语言。",
           "**Security Engineering**（Ross Anderson, 3rd ed., 全本免费）：这本不分「系统安全/网络安全」，而是按领域分章。入门先读第 1–3 章（安全工程是什么 / 对手是谁 / 心理学），这是理解一切安全问题的起点。",
           "**EMBER 的官方文档与 baseline 代码**：你的实验从它开始。它的特征定义（2381 维）本身就是一份「文件里什么信息有用」的清单。",
-          "前置补课：**Wazuh 或 Elastic 官方文档**（搭一个本地 SIEM），理解真实检测流水线长什么样。"
+          "前置补课：**Wazuh 或 Elastic 官方文档**（搭一个本地 SIEM），理解真实检测流水线长什么样。",
+          "**CS161**（Berkeley）：安全基础全景，先建立术语。",
+          "**CS229**（Stanford）或 **CS231n**：想读懂 ML 部分的理论，这两门够用。"
         ],
         "intro": [
           [
@@ -941,7 +949,9 @@
           "**OWASP Top 10 for LLM Applications**（以最新版为准，2025 与 2026 版条目有变动）：必读，全部 10 条。这是行业共识的风险地图，你后面所有的选题都能挂在上面。**注意查一下你读到的是哪一版**。",
           "**AgentDojo 官方文档与 benchmark 脚本**：这是你实际要动手的地方。它的设计（动态攻击 + 安全/效用双指标）是现代评测的范本。",
           "**Security Engineering**（Ross Anderson, 3rd ed., 全本免费）：这本不分「系统安全/网络安全」，而是按领域分章。入门先读第 1–3 章（安全工程是什么 / 对手是谁 / 心理学），这是理解一切安全问题的起点。",
-          "前置补课：**MIT 6.1600** 的公开 slides（补认证、访问控制、隔离的基本概念）。"
+          "前置补课：**MIT 6.1600** 的公开 slides（补认证、访问控制、隔离的基本概念）。",
+          "**CS224N**（Stanford）：Transformer 与语言模型基础。",
+          "**Anthropic《Building Effective Agents》**：3 小时，讲清 workflow 与 agent 的区别。做实验前必读。"
         ],
         "intro": [
           [
@@ -1161,7 +1171,10 @@
           "**A Graduate Course in Applied Cryptography**（Boneh & Shoup, v0.6, 免费 draft）：读第 1–9 章（对称加密、消息完整性、认证加密）。隐私研究必须建立在严格的密码学定义上，否则会把「加密了」当成「安全了」。",
           "**Dan Boneh 在线密码学课**（免费）：如果时间紧，看这个比读 900 页书快。",
           "**PyTorch 官方教程**：能跑通训练循环即可，不需要精通。",
-          "**Building Secure and Reliable Systems**（Google，全本免费）：重点读第 5 章（Design for Least Privilege）、第 6 章（Design for Understandability）、第 14 章（Deploying Code）、第 15 章（Investigating Systems）、第 16 章（Disaster Planning）、第 17 章（Crisis Management）。"
+          "**Building Secure and Reliable Systems**（Google，全本免费）：重点读第 5 章（Design for Least Privilege）、第 6 章（Design for Understandability）、第 14 章（Deploying Code）、第 15 章（Investigating Systems）、第 16 章（Disaster Planning）、第 17 章（Crisis Management）。",
+          "**CS229**（Stanford）：机器学习理论，对抗样本需要理解模型内部。",
+          "**CS231n**（Stanford）：视觉模型的攻防大多在这类模型上做。",
+          "**MIT 6.1600**：密码学与安全理论基础，隐私部分需要。"
         ],
         "intro": [
           [
@@ -1382,7 +1395,9 @@
           "**SLSA 规范** 与 **in-toto 证明框架**：必读。这是工业界正在执行的标准。理解「provenance 到底证明什么、不证明什么」，是本方向的认知地基。",
           "**CycloneDX ML-BOM 权威指南**：必读。它定义了「一个模型的 BOM 应该包含哪些字段」——这就是你测量的字段表。",
           "**OWASP AIBOM Generator**：现成的工具，能对 HuggingFace 模型生成 AIBOM 并给出完整性评分。你的实验可以基于它。",
-          "**Building Secure and Reliable Systems**（Google，全本免费）：重点读第 5 章（Design for Least Privilege）、第 6 章（Design for Understandability）、第 14 章（Deploying Code）、第 15 章（Investigating Systems）、第 16 章（Disaster Planning）、第 17 章（Crisis Management）。"
+          "**Building Secure and Reliable Systems**（Google，全本免费）：重点读第 5 章（Design for Least Privilege）、第 6 章（Design for Understandability）、第 14 章（Deploying Code）、第 15 章（Investigating Systems）、第 16 章（Disaster Planning）、第 17 章（Crisis Management）。",
+          "**CS336**（Stanford）数据部分：理解训练数据从哪来。",
+          "**MIT 6.858**（MIT）：供应链与隔离，选相关讲次。"
         ],
         "intro": [
           [
