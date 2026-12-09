@@ -236,6 +236,20 @@ const lv = (t) => {
     </div>
   </section>
 
+  <!-- ========== 课程导航入口 ========== -->
+  <section class="section section--tight">
+    <div class="container">
+      <a href={url('/courses/')} class="course-entry">
+        <div>
+          <span class="mono ce-k">Courses</span>
+          <h3>28 门名校公开课，按方向整理好了</h3>
+          <p>CS50 / CS61B / CSAPP / 6.S081 / 6.858 / CS336 / CS224N…每门标了建议学时、难度和「只学哪部分」。</p>
+        </div>
+        <span class="ce-go">看课程清单 →</span>
+      </a>
+    </div>
+  </section>
+
   <!-- ========== 节奏 ========== -->
   <section class="section section--bordered">
     <div class="container">
@@ -400,6 +414,20 @@ const lv = (t) => {
   .must-how ul { margin: 8px 0 0; padding-left: 1.15em; }
   .must-how li { font-size: 0.8125rem; line-height: 1.8; color: var(--text-secondary); margin: 0.25em 0; }
   .must-note { margin-top: 12px; font-size: 0.75rem; line-height: 1.7; color: var(--text-muted); }
+
+  /* course entry */
+  .course-entry {
+    display: flex; justify-content: space-between; align-items: center; gap: 24px;
+    padding: 20px 24px; border: 1px solid var(--border-muted);
+    border-radius: var(--radius-lg); background: var(--bg-layer-01);
+    transition: border-color 0.15s var(--ease), background 0.15s var(--ease);
+    flex-wrap: wrap;
+  }
+  .course-entry:hover { border-color: var(--border-strong); background: var(--bg); }
+  .ce-k { font-size: 0.625rem; color: var(--jade); letter-spacing: 0.05em; }
+  .course-entry h3 { margin-top: 7px; font-size: 1rem; }
+  .course-entry p { margin-top: 5px; font-size: 0.8125rem; line-height: 1.7; color: var(--text-secondary); max-width: 46em; }
+  .ce-go { font-size: 0.8125rem; font-weight: 500; color: var(--accent); white-space: nowrap; }
 
   /* openness */
   .openness { padding: 22px 24px; border: 1px solid var(--border-muted); border-left: 2px solid var(--jade); border-radius: 0 var(--radius-lg) var(--radius-lg) 0; background: var(--bg-layer-01); max-width: 62em; }

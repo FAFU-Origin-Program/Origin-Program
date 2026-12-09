@@ -1,0 +1,31 @@
+{
+  "id": "be9fe5a19",
+  "name": "EMBER2024 小分片下载",
+  "command": "cd /liziqing/huangsikai/origin_intro/ember/raw && mkdir -p e24 && cd e24 && wget -c --tries=0 --timeout=30 --no-verbose \"https://hf-mirror.com/datasets/joyce8/EMBER2024/resolve/main/ELF_test.zip\" -O ELF_test.zip && wget -c --tries=0 --timeout=30 --no-verbose \"https://hf-mirror.com/datasets/joyce8/EMBER2024/resolve/main/PDF_test.zip\" -O PDF_test.zip && wget -c --tries=0 --timeout=30 --no-verbose \"https://hf-mirror.com/datasets/joyce8/EMBER2024/resolve/main/challenge.zip\" -O challenge.zip && ls -lh",
+  "description": "下载 EMBER2024 小分片（ELF/PDF test + challenge）",
+  "status": "failed",
+  "outputPath": ".pi\\tasks\\01a24202-a081-756d-8169-5e758b02bdfd-20924\\be9fe5a19.output",
+  "cwd": "E:\\original",
+  "startTime": 1796632580051,
+  "endTime": 1796632580203,
+  "exitCode": 1,
+  "signal": null,
+  "pid": 35316,
+  "bytesWritten": 24,
+  "isAgent": false,
+  "surviveReload": false,
+  "error": "Exited with code 1",
+  "notified": true,
+  "notifyOnCompletion": true,
+  "triggerOnCompletion": true,
+  "shellPolicy": {
+    "policy": "cmd",
+    "executable": "C:\\WINDOWS\\system32\\cmd.exe",
+    "argvPrefix": [
+      "/d",
+      "/s",
+      "/c"
+    ],
+    "dialect": "cmd"
+  }
+}

@@ -1,0 +1,362 @@
+{
+  "version": "v1.0",
+  "intro": "这份清单按「先打地基，再选方向」组织。不必全学——挑你这个阶段用得上的。每门课都标了**建议学哪部分**，不用从头啃完。",
+  "watchGuide": {
+    "title": "在哪看",
+    "note": "同一门课通常有三种看法，各有取舍。下面的顺序是我推荐的。",
+    "items": [
+      {
+        "name": "B 站带字幕版",
+        "level": "首选",
+        "desc": "绝大多数名校公开课在 B 站都有带中文字幕的搬运。搜索「课程名 + 中字」或「课程名 + 中文」，通常能找到完整版。画质和字幕质量参差，但免去了翻墙和听力成本，性价比最高。",
+        "how": "搜「CS336 中字」「6.824 中文」这类关键词"
+      },
+      {
+        "name": "GitHub 笔记与作业讲解",
+        "level": "强烈推荐",
+        "desc": "搜「课程名 + assignment」或「课程名 + solutions」，能找到大量前人整理的笔记、作业答案、实验讲解。看不懂课的时候看别人怎么做的，比自己硬啃快得多。",
+        "how": "先自己卡一轮，再去看答案——否则学不到东西"
+      },
+      {
+        "name": "官方原站",
+        "level": "备选",
+        "desc": "edX / Coursera / OCW 可以免费旁听（audit），只是拿不到证书。视频可调速、可调字幕，适合需要精确控制进度时用。",
+        "how": "搜「课程名 + ocw」或直接去官网"
+      },
+      {
+        "name": "课程论坛存档",
+        "level": "遇到问题时",
+        "desc": "MIT、Berkeley 的课大多有公开的论坛或 Slack 存档，里面是历届学生的真实提问。把报错信息贴进去搜，常常能直接命中。",
+        "how": "用你的报错原文搜索，而不是描述"
+      }
+    ]
+  },
+  "groups": [
+    {
+      "id": "basics",
+      "title": "计算机基础",
+      "desc": "不管走哪条路，这几门是地基。",
+      "items": [
+        {
+          "name": "CS50x",
+          "sub": "哈佛 · David Malan",
+          "desc": "计算机科学导论",
+          "url": "https://cs50.harvard.edu/x/",
+          "diff": 3,
+          "hours": "60–80h",
+          "why": "唯一一门把「计算机怎么工作」讲完整、又逼你动手写的入门课。三分之二的学生此前没写过代码。",
+          "which": "至少完成 Week 0–6：C、数组、算法、内存、数据结构、Python"
+        },
+        {
+          "name": "MIT 6.006",
+          "sub": "MIT · Introduction to Algorithms",
+          "desc": "算法导论",
+          "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/",
+          "diff": 4,
+          "hours": "50h",
+          "why": "算法课的标杆。复杂度、图算法、动态规划，配套 OCW 作业与考试。",
+          "which": "前 15 讲 + problem sets"
+        },
+        {
+          "name": "CS61A",
+          "sub": "UC Berkeley · Structure and Interpretation of Programs",
+          "desc": "程序设计入门",
+          "url": "https://cs61a.org/",
+          "diff": 4,
+          "hours": "70h",
+          "why": "SICP 风格，比 CS50 更抽象。适合想真正理解「抽象」这件事的人。",
+          "which": "Projects 前 3 个（Hog / Cats / Ants）"
+        },
+        {
+          "name": "CS61B",
+          "sub": "UC Berkeley · Data Structures",
+          "desc": "数据结构",
+          "url": "https://sp24.datastructur.es/",
+          "diff": 4,
+          "hours": "80h",
+          "why": "数据结构课里项目最硬的一门。做完 Project 2（Gitlet）你会真正懂 Git 内部在做什么。",
+          "which": "Projects 1–3"
+        },
+        {
+          "name": "CSAPP / 15-213",
+          "sub": "CMU · Introduction to Computer Systems",
+          "desc": "深入理解计算机系统",
+          "url": "https://csapp.cs.cmu.edu/",
+          "diff": 5,
+          "hours": "100h",
+          "why": "配套教材《深入理解计算机系统》。从位运算讲到虚拟内存，是系统方向的必经之路。",
+          "which": "第 3 章（机器级编程）、第 6 章（存储层次）、第 9 章（虚拟内存）+ Labs: Bomb / Attack / Malloc"
+        },
+        {
+          "name": "The Missing Semester",
+          "sub": "MIT · 你的 CS 教育缺失的一学期",
+          "desc": "shell / Git / 调试 / 性能",
+          "url": "https://missing.csail.mit.edu/",
+          "diff": 2,
+          "hours": "10h",
+          "why": "学校不教但每天都用：shell、编辑器、版本控制、调试、性能分析。强烈建议第一周就看。",
+          "which": "全部 11 讲"
+        }
+      ]
+    },
+    {
+      "id": "systems",
+      "title": "系统与底层",
+      "desc": "理解程序在机器上到底怎么跑。安全、性能、二进制都建立在这上面。",
+      "items": [
+        {
+          "name": "MIT 6.S081 / 6.1810",
+          "sub": "MIT · Operating System Engineering",
+          "desc": "操作系统（xv6）",
+          "url": "https://pdos.csail.mit.edu/6.S081/",
+          "diff": 5,
+          "hours": "120h",
+          "why": "在 xv6 上实现页表、线程、文件系统。做完你会有「我写过内核」的底气。",
+          "which": "Labs 全部，尤其 page table / thread / fs"
+        },
+        {
+          "name": "OSTEP",
+          "sub": "Operating Systems: Three Easy Pieces",
+          "desc": "操作系统教材",
+          "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/",
+          "diff": 3,
+          "hours": "40h",
+          "why": "免费全本，含 Peter Reiher 写的 5 章安全内容。比大多数教材好读。",
+          "which": "第 13–24 章（内存）、第 36–40 章（I/O）、安全章节"
+        },
+        {
+          "name": "CS144",
+          "sub": "Stanford · Introduction to Computer Networking",
+          "desc": "计算机网络",
+          "url": "https://cs144.github.io/",
+          "diff": 4,
+          "hours": "60h",
+          "why": "亲手实现一个 TCP。做完 Lab 4 你会对「可靠传输」有肌肉记忆。",
+          "which": "Labs 0–6"
+        },
+        {
+          "name": "MIT 6.5840（原 6.824）",
+          "sub": "MIT · Distributed Systems",
+          "desc": "分布式系统",
+          "url": "https://pdos.csail.mit.edu/6.824/",
+          "diff": 5,
+          "hours": "100h",
+          "why": "Raft、KV 存储、分片。分布式方向的门槛课，也是最有含金量的一门。",
+          "which": "Lab 2（Raft）必做，Lab 3–4 选做"
+        },
+        {
+          "name": "CS143",
+          "sub": "Stanford · Compilers",
+          "desc": "编译原理",
+          "url": "https://web.stanford.edu/class/cs143/",
+          "diff": 4,
+          "hours": "90h",
+          "why": "写一个完整的编译器。理解代码如何变成机器码，对静态分析和逆向是根本性帮助。",
+          "which": "Cool 语言编译器的词法、语法、语义分析部分"
+        }
+      ]
+    },
+    {
+      "id": "security",
+      "title": "安全",
+      "desc": "从边界认知到具体技术。所有实验只在自己的环境或明确授权的目标上做。",
+      "items": [
+        {
+          "name": "CS161",
+          "sub": "UC Berkeley · Computer Security",
+          "desc": "计算机安全导论",
+          "url": "https://textbook.cs161.org/",
+          "diff": 3,
+          "hours": "150h",
+          "why": "系统安全的全景课，教材免费在线。内存安全、密码学、Web 安全、网络安全都覆盖。",
+          "which": "内存安全 + Web 安全两章 + Projects 1–3"
+        },
+        {
+          "name": "MIT 6.858",
+          "sub": "MIT · Computer Systems Security",
+          "desc": "计算机系统安全",
+          "url": "https://css.csail.mit.edu/6.858/",
+          "diff": 4,
+          "hours": "80h",
+          "why": "按论文讲：威胁模型、隔离、能力、信息流。是理解安全设计的底层框架。注意公开版是 2014 年的，但框架没过时。",
+          "which": "前 15 讲论文 + Labs 1–5"
+        },
+        {
+          "name": "MIT 6.1600",
+          "sub": "MIT · Foundations of Computer Security",
+          "desc": "安全理论基础",
+          "url": "https://61600.csail.mit.edu/",
+          "diff": 4,
+          "hours": "60h",
+          "why": "偏理论：伪随机性、认证码、签名、认证加密、访问控制。补齐密码学直觉。",
+          "which": "slides 全部 + 前 6 个 problem set"
+        },
+        {
+          "name": "pwn.college",
+          "sub": "ASU · Dojo",
+          "desc": "二进制与系统安全实训",
+          "url": "https://pwn.college/",
+          "diff": 4,
+          "hours": "100h+",
+          "why": "模块化 + 自动判题，从 white belt 到 blue belt。官方腰带榜累计只有 274 人拿到蓝带——别急，这本来就慢。",
+          "which": "program-security → memory-safety → 选一个方向深入"
+        },
+        {
+          "name": "PortSwigger Web Security Academy",
+          "sub": "PortSwigger 官方",
+          "desc": "Web 安全实训",
+          "url": "https://portswigger.net/web-security",
+          "diff": 2,
+          "hours": "60h",
+          "why": "免费 + 自动判题 + 覆盖全部 OWASP Top 10。最好的 Web 安全入门。",
+          "which": "Apprentice 全部 → Practitioner 前 20 个"
+        }
+      ]
+    },
+    {
+      "id": "ai",
+      "title": "AI 与大模型",
+      "desc": "从「会用」到「懂原理」再到「能训练」。CS336 是把这三步走完的那门课。",
+      "items": [
+        {
+          "name": "CS336",
+          "sub": "Stanford · Language Modeling from Scratch",
+          "desc": "从零构建语言模型",
+          "url": "https://stanford-cs336.github.io/",
+          "diff": 5,
+          "hours": "120h",
+          "why": "2024 年新开，Percy Liang 主讲。从 tokenizer、Transformer、训练、到 scaling law、数据清洗、评测，全部自己实现一遍。这是目前最硬核的 LLM 系统课，比只看论文扎实得多。",
+          "which": "Assignment 1（BPE + Transformer）必做；Assignment 2（训练/分布式）选做"
+        },
+        {
+          "name": "CS224N",
+          "sub": "Stanford · NLP with Deep Learning",
+          "desc": "自然语言处理",
+          "url": "https://web.stanford.edu/class/cs224n/",
+          "diff": 4,
+          "hours": "70h",
+          "why": "NLP 经典课，讲词向量到 Transformer。作业质量高，有完整 PyTorch 实现。",
+          "which": "A1–A3 + 期末项目"
+        },
+        {
+          "name": "CS231n",
+          "sub": "Stanford · Deep Learning for Computer Vision",
+          "desc": "计算机视觉",
+          "url": "https://cs231n.stanford.edu/",
+          "diff": 4,
+          "hours": "70h",
+          "why": "视觉方向的标准课。反向传播、CNN、检测、分割，讲得最清楚。",
+          "which": "A1–A3"
+        },
+        {
+          "name": "CS229",
+          "sub": "Stanford · Machine Learning",
+          "desc": "机器学习（理论）",
+          "url": "https://cs229.stanford.edu/",
+          "diff": 5,
+          "hours": "80h",
+          "why": "数学要求高：线性代数、概率、凸优化。想真正理解 ML 而不是调包，就学这门。",
+          "which": "Problem Sets 1–4"
+        },
+        {
+          "name": "Neural Networks: Zero to Hero",
+          "sub": "Andrej Karpathy",
+          "desc": "从零实现神经网络",
+          "url": "https://karpathy.ai/zero-to-hero.html",
+          "diff": 3,
+          "hours": "30h",
+          "why": "从反向传播手写起，一路做到 GPT。视频形式，跟着敲一遍收获极大。",
+          "which": "全部 8 讲，尤其「Let's build GPT」"
+        },
+        {
+          "name": "ChatGPT Prompt Engineering for Developers",
+          "sub": "DeepLearning.AI & OpenAI · 吴恩达",
+          "desc": "提示词工程",
+          "url": "https://www.deeplearning.ai/courses/chatgpt-prompt-eng/",
+          "diff": 1,
+          "hours": "2h",
+          "why": "两小时讲清工程方法：给明确指令、给样例、拆步骤、让它自查。改的是你后面所有用 AI 的方式。",
+          "which": "全部看完 + 跟写代码"
+        },
+        {
+          "name": "Hugging Face LLM Course",
+          "sub": "Hugging Face",
+          "desc": "LLM 实战",
+          "url": "https://huggingface.co/learn/llm-course",
+          "diff": 2,
+          "hours": "30h",
+          "why": "从 tokenizer 到微调，全部用 HF 生态。动手性最强的一门。",
+          "which": "Chapter 1–6"
+        },
+        {
+          "name": "Building Effective Agents",
+          "sub": "Anthropic 官方",
+          "desc": "Agent 设计",
+          "url": "https://www.anthropic.com/research/building-effective-agents",
+          "diff": 2,
+          "hours": "3h",
+          "why": "讲清 workflow 与 agent 的区别、五种常见模式。动手做 agent 之前必读。",
+          "which": "全文"
+        }
+      ]
+    },
+    {
+      "id": "engineering",
+      "title": "工程与可靠性",
+      "desc": "把东西做成能维护、能交付、能上线的样子。",
+      "items": [
+        {
+          "name": "MIT 6.031",
+          "sub": "MIT · Software Construction",
+          "desc": "软件构造",
+          "url": "https://web.mit.edu/6.031/",
+          "diff": 4,
+          "hours": "60h",
+          "why": "讲抽象、规格、测试、并发、不可变性。是「写出可维护代码」的底层训练。",
+          "which": "Readings 全部 + Problem Sets"
+        },
+        {
+          "name": "Google SRE Book",
+          "sub": "Google",
+          "desc": "站点可靠性工程",
+          "url": "https://sre.google/books/",
+          "diff": 3,
+          "hours": "30h",
+          "why": "免费全本。理解生产系统怎么被运维、SLO 怎么定、事故怎么复盘。",
+          "which": "第 1–6 章 + Postmortem 文化"
+        },
+        {
+          "name": "Building Secure and Reliable Systems",
+          "sub": "Google",
+          "desc": "安全与可靠性",
+          "url": "https://google.github.io/building-secure-and-reliable-systems/",
+          "diff": 4,
+          "hours": "25h",
+          "why": "免费全本。安全左移、最小权限、部署、应急响应。工程视角的系统安全。",
+          "which": "第 5、6、10、14、15、16、17 章"
+        },
+        {
+          "name": "Security Engineering",
+          "sub": "Ross Anderson · 3rd ed.",
+          "desc": "安全工程",
+          "url": "https://www.cl.cam.ac.uk/archive/rja14/book.html",
+          "diff": 4,
+          "hours": "按需",
+          "why": "全本免费。不是按技术分章，而是按领域（银行、医疗、军事、隐私法）。读完你对「安全是什么」的理解会不一样。",
+          "which": "第 1–3 章起，之后按兴趣跳读"
+        }
+      ]
+    }
+  ],
+  "howToUse": {
+    "title": "怎么用这份清单",
+    "rules": [
+      "**不要按顺序全学**。先看你现在卡在哪，直接跳到对应那一门。",
+      "**每门课只学标注的部分**。「which」那一栏是我筛过的，不用从头啃。",
+      "**先跑通再读**。看视频前先试着把作业环境跑起来，带着具体问题看课效率高十倍。",
+      "**卡住就去看别人的作业讲解**。GitHub 上有大量前人整理的 solutions 和笔记，但先自己卡一轮。",
+      "**一门课看 60% 就够**。剩下的用到再回来补，追求「全看完」是最大的时间陷阱。",
+      "**学完要有一个产出**。哪怕是一个能跑的小项目，也比「看完了」有价值。"
+    ]
+  }
+}
