@@ -21,12 +21,12 @@ const stacks = [
   ['F', '电子数据取证 / DFIR', '文件系统 · 操作系统原理 · 证据链规范', '移动端取证 · Autopsy/Volatility', '完整取证报告']
 ];
 
-const meters = (n) => '★'.repeat(n);
+const meters = (n) => '★'.repeat(n) + '☆'.repeat(5 - n);
 ---
 
 <Layout
   title="就业方向 · 原点计划"
-  desc="6 个就业方向：真实岗位要求、技术栈、相关资料、最小可投递作品。"
+  desc="6 个就业方向：真实的岗位要求、技术栈、相关资料，以及最小可投递作品。"
 >
   <!-- 页头 -->
   <section class="page-head">
@@ -35,10 +35,10 @@ const meters = (n) => '★'.repeat(n);
       <span class="eyebrow">Engineering · 就业路径</span>
       <h1>六个方向</h1>
       <p class="lead">
-        练技能 → 做工具 → 攒作品。每个方向都写清了要会什么、看什么、拿出什么。
+        练技能 → 做工具 → 攒作品。每个方向都写清了要会什么、该看什么、最后拿出什么。
       </p>
       <div class="head-notes">
-        <div class="note"><span class="mono note-key">最小作品</span><span>每个方向 1–2 件，能点开验证</span></div>
+        <div class="note"><span class="mono note-key">最小作品</span><span>每个方向 1–2 件，打开就能验证</span></div>
         <div class="note"><span class="mono note-key">资料</span><span>每个方向都有资料清单</span></div>
       </div>
     </div>
@@ -51,8 +51,7 @@ const meters = (n) => '★'.repeat(n);
         <span class="eyebrow">How to read</span>
         <h2>先理解「方向」是什么意思</h2>
         <p class="lead">
-          方向不是职位名称，是<strong>你每天在解决什么问题</strong>。同一个人可能同时做 C 和 D 的事，
-          关键在于你最擅长哪一种问题。
+          方向不是职位名称，而是<strong>你每天在解决什么问题</strong>。同一个人可能同时做 C 和 D 的事，关键在于你最擅长解决哪一类问题。
         </p>
       </div>
 
@@ -72,8 +71,8 @@ const meters = (n) => '★'.repeat(n);
   <section class="section section--bordered">
     <div class="container">
       <div class="group-head">
-        <h2>逐个看</h2>
-        <p class="muted">点进去看：真实 JD、技术栈、相关资料、三阶段、最小可投递作品、坑。</p>
+        <h2>逐个了解</h2>
+        <p class="muted">点进去可以看到：真实岗位要求、技术栈、相关资料、三个阶段、最小可投递作品，以及常见的坑。</p>
       </div>
 
       <div class="dir-list">
@@ -82,7 +81,7 @@ const meters = (n) => '★'.repeat(n);
             <div class="dir-left">
               <div class="dir-top">
                 <span class="mono dir-id">{c.id}</span>
-                <span class="dir-level mono">{meters(c.level)} 可入门度</span>
+                <span class="dir-level mono">{meters(6 - c.level)} 上手难度</span>
               </div>
               <h3 class="dir-title">{c.title}</h3>
               <p class="dir-oneline">{c.oneLine}</p>
@@ -105,7 +104,7 @@ const meters = (n) => '★'.repeat(n);
       <div class="section-head">
         <span class="eyebrow">Stack</span>
         <h2>六个方向要碰的东西</h2>
-        <p class="lead">只是把每个方向的核心技术栈并排放一次，方便你看清差异，不做任何取舍暗示。</p>
+        <p class="lead">把各方向的核心技术栈并排列出，方便你看清差异，不代表任何倾向。</p>
       </div>
 
       <div class="table-wrap">

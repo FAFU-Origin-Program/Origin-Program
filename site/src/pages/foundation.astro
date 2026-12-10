@@ -1,7 +1,8 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import f from '../data/foundation.json';
-import { url, site } from '../data';
+import { url, site, weeklyDeadline } from '../data';
+const cn = ['零', '一', '两', '三', '四', '五', '六', '七', '八', '九', '十'];
 
 const { goal, goalItems, mustDo, recommend, environment, rhythm, toolkit, aiUsage, deliverables, exitNote } = f;
 // 难度语义：level 越高越推荐
@@ -16,17 +17,16 @@ const lv = (t) => {
 
 <Layout
   title={`入门期 · ${site.name}`}
-  desc="入门期：必做三项，其余是一张可选项地图。10 周，最长 14 周，累计 10 次有效打卡即可申请答辩。"
+  desc={`入门期一般 10 周，最长 14 周：${cn[mustDo.length]}项必做，其余是一张可选项地图。累计 10 次有效打卡即可申请答辩。`}
 >
   <!-- ========== 页头 ========== -->
   <section class="page-head">
     <div class="container">
       <nav class="crumb mono"><a href={url('/')}>首页</a><span>/</span><span>入门期</span></nav>
       <span class="eyebrow">入门期 · 10 周（最长 14 周）</span>
-      <h1>10 周，<br />从能开机到能交付。</h1>
+      <h1>10 周，<br />从零基础到能交付。</h1>
       <p class="lead">
-        这是原点计划唯一一段「有人告诉你该做什么」的时期。之后就是你自己选方向、自己找路。
-        所以这里把该打的地基写清楚——但只给到清单，具体怎么走由你定。
+        入门期是原点计划里唯一会告诉你「该做什么」的阶段，之后的方向和节奏都由你自己定。这一页把该打的地基列清楚，具体怎么安排由你决定。
       </p>
       <div class="philosophy">
         <span class="mono ph-k">我们怎么想的</span>
@@ -58,9 +58,9 @@ const lv = (t) => {
     <div class="container">
       <div class="section-head">
         <span class="eyebrow">Must do</span>
-        <h2>三项必做</h2>
+        <h2>{cn[mustDo.length]}项必做</h2>
         <p class="lead">
-          只有这三项我们会认真验收。其余都是建议——你可以自己判断哪些对你有用。
+          我们只认真验收这几项，其余都是建议，哪些对你有用由你自己判断。
         </p>
       </div>
 
@@ -96,6 +96,32 @@ const lv = (t) => {
           </article>
         ))}
       </div>
+    </div>
+  </section>
+
+  <!-- ========== 什么算产出 ========== -->
+  <section class="section section--bordered">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Proof of work</span>
+        <h2>{f.evidence.title}</h2>
+        <p class="lead">{f.evidence.intro}</p>
+      </div>
+      <div class="table-wrap">
+        <table class="ev-table">
+          <thead><tr><th>你做了</th><th>周志里交</th><th>例子</th></tr></thead>
+          <tbody>
+            {f.evidence.items.map(([did, give, eg]) => (
+              <tr>
+                <td><strong>{did}</strong></td>
+                <td>{give}</td>
+                <td class="ev-eg">{eg}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="ev-note">{f.evidence.note}</p>
     </div>
   </section>
 
@@ -158,7 +184,7 @@ const lv = (t) => {
         <span class="eyebrow">Recommended</span>
         <h2>建议读的</h2>
         <p class="lead">
-          不是必须，但读了会明显不一样。每项都标了「读哪部分」——不要通读，按需打断。
+          不是必读，但读了会很不一样。每项都标了「读哪部分」，不用通读，按需取用。
         </p>
       </div>
 
@@ -187,9 +213,9 @@ const lv = (t) => {
         <p class="lead">{f.optional.intro}</p>
       </div>
 
-      <!-- 先碰这个：8 条精简清单 -->
+      <!-- 精简清单 -->
       <div class="starter">
-        <div class="mono st-k">先碰这个（8 条，其余按兴趣翻）</div>
+        <div class="mono st-k">先从这 {f.optional.starter.length} 条开始，其余按兴趣翻看</div>
         <div class="st-list">
           {f.optional.starter.map(([name, desc, time], i) => (
             <div class="st">
@@ -254,8 +280,8 @@ const lv = (t) => {
         </div>
         <div class="deadline">
           <span class="mono dl-k">周志截止</span>
-          <strong>每周六 20:00</strong>
-          <span class="dl-note">过点不催；连续两周不交会有人来找你聊一次</span>
+          <strong>{weeklyDeadline}</strong>
+          <span class="dl-note">过了截止时间没人催；连续两周没交，会有人来找你聊聊</span>
         </div>
       </div>
 
@@ -268,7 +294,7 @@ const lv = (t) => {
             </div>
             <ul class="cp-must">{cp.must.map((m) => <li>{m}</li>)}</ul>
             <div class="cp-pass">
-              <span class="mono pass-k">算过线的标准</span>
+              <span class="mono pass-k">过线标准</span>
               <p>{cp.pass}</p>
             </div>
           </div>
@@ -282,7 +308,7 @@ const lv = (t) => {
     <div class="container">
       <div class="section-head">
         <span class="eyebrow">Toolkit</span>
-        <h2>要练熟的八个动作</h2>
+        <h2>要练熟的{cn[toolkit.items.length]}个动作</h2>
         <p class="lead">{toolkit.note}</p>
       </div>
 
@@ -309,7 +335,7 @@ const lv = (t) => {
       <div class="section-head">
         <span class="eyebrow">AI</span>
         <h2>{aiUsage.title}</h2>
-        <p class="lead">完整边界见 <a href={url('/rules/')}>规则</a>。这里只列入门期最常用的四条。</p>
+        <p class="lead">完整边界见<a href={url('/rules/')}>规则</a>页，这里只列入门期最常用的{cn[aiUsage.rules.length]}条。</p>
       </div>
 
       <div class="ai-rules">
@@ -328,7 +354,7 @@ const lv = (t) => {
     <div class="container">
       <div class="section-head">
         <span class="eyebrow">Deliverables</span>
-        <h2>结束时交这五样</h2>
+        <h2>结束时交这{cn[deliverables.length]}样</h2>
       </div>
 
       <div class="deliverables">
@@ -518,5 +544,14 @@ const lv = (t) => {
   }
   @media (max-width: 600px) {
     .wr-row { grid-template-columns: 84px 1fr; gap: 8px; }
+  }
+  /* 什么算产出 */
+  .ev-table td:first-child { white-space: nowrap; }
+  .ev-table .ev-eg { color: var(--text-muted); }
+  .ev-note {
+    max-width: 72ch;
+    margin: 14px 0 0;
+    font-size: 14px;
+    color: var(--text-secondary);
   }
 </style>

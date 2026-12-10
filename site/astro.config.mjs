@@ -8,5 +8,7 @@ export default defineConfig({
   base: '/Origin-Program',
   output: 'static',
   build: { inlineStylesheets: 'auto' },
+  // 鼠标悬停在站内链接上时预取页面，点击后几乎瞬开
+  prefetch: { prefetchAll: true, defaultStrategy: 'hover' },
   compressHTML: true,
 });

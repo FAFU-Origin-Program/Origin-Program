@@ -17,12 +17,12 @@ import { site, research, career, phases, url } from '../data';
 
       <p class="hero-sub reveal reveal-3">
         原点计划是一个不面试、不筛选的计算机安全自学共同体。<br />
-        30 周，五个阶段，两条路径——从"能跑起来"走到"能交给别人看"。
+        一轮 30 周，四个阶段，两条路径——从“能跑起来”走到“拿得出手”。
       </p>
 
       <div class="hero-actions reveal reveal-3">
-        <a href={url('/join/')} class="btn btn--primary">感兴趣就来</a>
-        <a href={url('/foundation/')} class="btn">看入门期做什么</a>
+        <a href={url('/join/')} class="btn btn--primary">了解加入方式</a>
+        <a href={url('/foundation/')} class="btn">入门期做什么</a>
       </div>
 
       <div class="hero-meta reveal reveal-3">
@@ -42,15 +42,13 @@ import { site, research, career, phases, url } from '../data';
         </div>
         <div class="intro-body prose">
           <p class="intro-lead">
-            我们只看一件事：<strong>你能不能做出别人能验证的东西。</strong>
-            奖项和过去的经历都不作数。
+            我们只看一件事：<strong>你做出来的东西，别人能不能验证。</strong>奖项和履历都不作数。
           </p>
           <p>
-            进门不需要面试、笔试，也不需要会编程。留下有门槛：每周交一份周志，
-            每个阶段交出一个能点开的链接，或你自己的思考。
+            加入不需要面试和笔试，也不要求会编程；留下来则有门槛：每周交一份周志，每个阶段交出一个能打开的链接，或一份你自己的思考。
           </p>
           <p>
-            没有积分，没有排行榜，没有签到。
+            这里没有积分和排行榜，也不用签到。
           </p>
         </div>
       </div>
@@ -61,7 +59,7 @@ import { site, research, career, phases, url } from '../data';
           <div class="fact-label">周 / 一轮</div>
         </div>
         <div class="fact">
-          <div class="fact-value mono">5</div>
+          <div class="fact-value mono">{phases.length}</div>
           <div class="fact-label">个阶段</div>
         </div>
         <div class="fact">
@@ -83,8 +81,7 @@ import { site, research, career, phases, url } from '../data';
         <span class="eyebrow">Two paths</span>
         <h2>两条路径，一个方向</h2>
         <p class="lead">
-          科研回答"为什么会这样"，就业回答"怎么把它做成能用的东西"。
-          两条路径都面向安全，靠交付形态区分——结论归科研，制品归就业。
+          科研回答“为什么会这样”，就业回答“怎样把它做成能用的东西”。两条路都通向安全，区别在于交付什么：科研交结论，就业交制品。
         </p>
       </div>
 
@@ -92,12 +89,11 @@ import { site, research, career, phases, url } from '../data';
         <a href={url('/research/')} class="path-card path-card--research">
           <div class="path-head">
             <span class="tag tag--jade">科研路径</span>
-            <span class="mono path-count">7 个专题</span>
+            <span class="mono path-count">{research.length} 个专题</span>
           </div>
           <h3 class="path-title">Research</h3>
           <p class="path-desc">
-            读论文 → 复现 → 改进。产出是一个<strong>结论</strong>：
-            主张 + 证据 + 可复现。
+            读论文 → 复现 → 改进。最终交付一个<strong>结论</strong>：有主张，有证据，能复现。
           </p>
           <ul class="path-list list-clean">
             {research.slice(0, 4).map((r) => (
@@ -107,18 +103,17 @@ import { site, research, career, phases, url } from '../data';
               </li>
             ))}
           </ul>
-          <span class="path-more">查看全部 7 个专题 →</span>
+          <span class="path-more">查看全部 {research.length} 个专题 →</span>
         </a>
 
         <a href={url('/career/')} class="path-card">
           <div class="path-head">
             <span class="tag tag--accent">就业路径</span>
-            <span class="mono path-count">6 个方向</span>
+            <span class="mono path-count">{career.length} 个方向</span>
           </div>
           <h3 class="path-title">Engineering</h3>
           <p class="path-desc">
-            练技能 → 做工具 → 攒作品。产出是一个<strong>制品</strong>：
-            代码 + 测试 + 文档 + 部署。
+            练技能 → 做工具 → 攒作品。最终交付一个<strong>制品</strong>：有代码、测试和文档，能部署上线。
           </p>
           <ul class="path-list list-clean">
             {career.slice(0, 4).map((c) => (
@@ -128,7 +123,7 @@ import { site, research, career, phases, url } from '../data';
               </li>
             ))}
           </ul>
-          <span class="path-more">查看全部 6 个方向 →</span>
+          <span class="path-more">查看全部 {career.length} 个方向 →</span>
         </a>
       </div>
     </div>
@@ -137,11 +132,11 @@ import { site, research, career, phases, url } from '../data';
   <!-- ================= 知识库 ================= -->
   <section class="section section--tight">
     <div class="container">
-      <a href={site.wiki} target="_blank" rel="noopener" class="wiki-bar">
+      <a href={site.wiki} target="_blank" rel="noopener noreferrer" class="wiki-bar">
         <div class="wb-left">
           <span class="mono wb-k">Knowledge base</span>
           <h3>原点知识库</h3>
-          <p>109 条课程、靶场、工具与论文资源，按方向整理，可搜索。</p>
+          <p>课程、靶场、工具与论文，按方向整理，支持全站搜索。</p>
         </div>
         <span class="wb-go">打开 <span aria-hidden="true">↗</span></span>
       </a>
@@ -153,10 +148,9 @@ import { site, research, career, phases, url } from '../data';
     <div class="container">
       <div class="section-head">
         <span class="eyebrow">30 weeks</span>
-        <h2>一轮 30 周，五个阶段</h2>
+        <h2>一轮 30 周，四个阶段</h2>
         <p class="lead">
-          一个学期只有 16–18 周，所以 30 周必须跨学期。
-          考试周有 2 周降载期，只保留组会，停一切任务。
+          一个学期只有 16–18 周，所以一轮注定要跨学期。考试周安排 2 周降载期：只保留组会，其余任务全部暂停。
         </p>
       </div>
 
@@ -192,7 +186,7 @@ import { site, research, career, phases, url } from '../data';
         <span class="eyebrow">Hard rules</span>
         <h2>三条一票否决</h2>
         <p class="lead">
-          风险等级最高的一类。技术再强，触线即止。
+          这三条风险最高。技术再强，碰了就出局。
         </p>
       </div>
 
@@ -200,17 +194,17 @@ import { site, research, career, phases, url } from '../data';
         <div class="rule">
           <span class="rule-num mono">01</span>
           <h3>未授权测试</h3>
-          <p>只对明确书面授权的目标做测试。口头不算。老师说"随便打"也要落一句书面确认。</p>
+          <p>只测试有明确书面授权的目标，口头许可不算。就算老师说“随便打”，也要留一句书面确认。</p>
         </div>
         <div class="rule">
           <span class="rule-num mono">02</span>
           <h3>留存或外传真实数据</h3>
-          <p>验证到"能证明存在"为止。不复制、不留存、不外传、不用于演示。</p>
+          <p>验证到“能证明问题存在”就停手。不复制、不留存、不外传，也不拿来演示。</p>
         </div>
         <div class="rule">
           <span class="rule-num mono">03</span>
           <h3>公开未披露漏洞</h3>
-          <p>发现真实漏洞先私下报告。不公开、不售卖、不在群里说、不写入公开仓库。</p>
+          <p>发现真实漏洞，先私下报告给责任方。不公开、不售卖、不在群里讨论，也不写进公开仓库。</p>
         </div>
       </div>
     </div>
@@ -223,8 +217,7 @@ import { site, research, career, phases, url } from '../data';
         <div class="cta-text">
           <h2>没有面试。感兴趣就来。</h2>
           <p class="lead">
-            进群就能看全部资料，能参加组会，能随时开始入门期。
-            随时能进，按自己的节奏走，走完四个检查点就进分流期。
+            进群就能看到全部资料、参加组会，随时可以开始入门期。按自己的节奏走，完成四个检查点后进入分流期。
           </p>
         </div>
         <div class="cta-actions">
@@ -245,15 +238,35 @@ import { site, research, career, phases, url } from '../data';
     overflow: hidden;
   }
 
+  /* 极淡的坐标网格，向四周渐隐，呼应“原点” */
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(18, 43, 59, 0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(18, 43, 59, 0.045) 1px, transparent 1px);
+    background-size: 48px 48px;
+    background-position: center top;
+    -webkit-mask-image: radial-gradient(ellipse 70% 80% at 78% 30%, #000 10%, transparent 70%);
+    mask-image: radial-gradient(ellipse 70% 80% at 78% 30%, #000 10%, transparent 70%);
+    pointer-events: none;
+  }
+
   .hero::after {
     content: "";
     position: absolute;
-    right: -180px;
-    top: -140px;
-    width: 620px;
-    height: 620px;
-    background: radial-gradient(circle at center, rgba(50, 184, 164, 0.07), transparent 62%);
+    right: -160px;
+    top: -180px;
+    width: 680px;
+    height: 680px;
+    background: radial-gradient(circle at center, rgba(50, 184, 164, 0.1), transparent 60%);
     pointer-events: none;
+  }
+
+  .hero .container {
+    position: relative;
+    z-index: 1;
   }
 
   .hero-eyebrow {
@@ -395,10 +408,9 @@ import { site, research, career, phases, url } from '../data';
 
   .path-title {
     margin-top: 18px;
-    font-family: var(--font-mono);
     font-size: 1.5rem;
-    font-weight: 400;
-    letter-spacing: -0.02em;
+    font-weight: 600;
+    letter-spacing: -0.01em;
     color: var(--text);
   }
 

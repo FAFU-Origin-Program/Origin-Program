@@ -1,19 +1,20 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import { site, url } from '../data';
+import { site, url, research, weeklyDeadline } from '../data';
+const gpuTopics = research.filter((r) => r.compute.includes('Colab')).length;
 
 const preSteps = [
-  { n: '01', t: '把终端跑起来', d: 'Windows 装 WSL2，或虚拟机装 Ubuntu。会 10 个命令就够' },
-  { n: '02', t: '开始 CS50x 第 0–2 周', d: 'edX 免费旁听。不需要看完，开始就行' },
-  { n: '03', t: '看完吴恩达提示词工程', d: '1.5 小时，免费。需要一点点 Python' },
-  { n: '04', t: '建一个 GitHub 账号，配好 SSH', d: '后面所有作业、项目、作品集都在这里' },
-  { n: '05', t: '参加 ≥2 次组会', d: '哪怕只是听。腾讯会议，攒够票才开' },
+  { n: '01', t: '把终端跑起来', d: 'Windows 装 WSL2，或用虚拟机装 Ubuntu。会用 10 个常用命令就够了。' },
+  { n: '02', t: '开始 CS50x 第 0–2 周', d: '在 edX 上免费旁听。不用看完，先开始就好。' },
+  { n: '03', t: '看完吴恩达的提示词工程课', d: '约 1.5 小时，免费，只需要一点点 Python 基础。' },
+  { n: '04', t: '建一个 GitHub 账号，配好 SSH', d: '之后的作业、项目和作品集都放在这里。' },
+  { n: '05', t: '参加至少 2 次组会', d: '只旁听也可以。组会在腾讯会议上开，攒够票才开一场。' },
 ];
 
 const notNeed = [
   '不需要会编程',
   '不需要打过 CTF',
-  '不需要绩点排名',
+  '不看绩点排名',
   '不需要任何证书',
   '不需要先看完某门课',
   '不需要买设备',
@@ -22,47 +23,47 @@ const notNeed = [
 const faq = [
   {
     q: '真的没有面试吗？',
-    a: '没有。没有任何形式的面试、笔试、作品筛选。进门就能看全部资料、能参加组会、能开始入门期的自学部分。留下有门槛——每周六 20:00 前交一份周志（不要求字数），每个阶段交出一个能点开的链接或你自己的思考。',
+    a: `没有。没有任何形式的面试、笔试或作品筛选。进群就能看到全部资料、参加组会，开始入门期的自学。留下来则有门槛：${weeklyDeadline} 前交一份周志（不限字数），附上这周自己做的东西，比如笔记、作业、代码或博客，或者写出你自己的思考。只贴课程链接不算。`,
   },
   {
     q: '我什么都不会，可以吗？',
-    a: '可以。入门期第一周从装环境开始。掉队的主要原因是时间不够，不是基础差。我们要求每周至少 3 小时；连续不达标会被清退，间隔一个学期可以重新申请。',
+    a: '可以。入门期第一周从装环境开始。掉队通常是因为时间不够，而不是基础差。我们要求每周至少投入 3 小时；长期不达标会被清退，满一个学期后可以重新申请。',
   },
   {
     q: '我需要什么设备？',
-    a: '一台能装虚拟机或 WSL 的笔记本就够了。GPU 不是必须的——7 个科研专题里有 3 个完全不需要 GPU。真做大规模训练只能自费（Colab Pro 或云 GPU），这一点提前说清。',
+    a: `一台能装虚拟机或 WSL 的笔记本就够了，不需要独立显卡：${research.length} 个科研专题里只有 ${gpuTopics} 个要用 GPU，Colab / Kaggle 的免费额度就能满足。如果要做大规模训练，费用需要自理（Colab Pro 或云 GPU），这点先说清楚。`,
   },
   {
     q: '30 周太长了，我先试试可以吗？',
-    a: '可以，而且不需要"报名"。你随时进群就能开始入门期，也可以只参加组会、只读资料。没有人会催你，也没有名额上限。想进分流期，要先把四个检查点走完。',
+    a: '可以，而且不用“报名”。随时进群就能开始入门期，也可以只参加组会、只看资料。没人会催你，也没有名额限制。想进入分流期，需要先走完四个检查点。',
   },
   {
     q: '周志什么时候交？',
-    a: '每周六 20:00 前。写什么：这周做了什么、卡在哪、下周打算、需要什么帮助。不要求字数，也不规定格式。过点不催。连续两周不交，会有人找你聊一次，看看任务是不是太重。',
+    a: `${weeklyDeadline} 前。内容包括：这周做了什么、卡在哪里、下周打算做什么、需要什么帮助，并附上这周的笔记、作业或博客。不限字数，也不限格式。过了截止时间不会有人催；但如果连续两周没交，会有人来找你聊聊，看看是不是任务太重了。`,
   },
   {
     q: '会不会被强制参加活动？',
-    a: '不会。没有签到、没有活跃度考核、没有积分。强制参加的只有阶段答辩。',
+    a: '不会。没有签到，没有活跃度考核，也没有积分。唯一必须参加的是阶段答辩。',
   },
   {
     q: '被清退是不是就完了？',
-    a: '不是否定你。清退后间隔一个学期可以重新申请，从入门期重新开始（不保留原阶段，但历史记录还在）。这一个学期是给你调整状态的时间，不是惩罚。',
+    a: '不是。清退不是对你的否定。满一个学期后可以重新申请，从入门期重新开始（原来的阶段不保留，但历史记录还在）。这一个学期是留给你调整状态的，不是惩罚。',
   },
 ];
 ---
 
-<Layout title={`加入 · ${site.name}`} desc="没有面试。感兴趣就来。">
+<Layout title={`加入 · ${site.name}`} desc="原点计划没有面试，感兴趣就来。进门容易，留下来有门槛。">
   <!-- 页头 -->
   <section class="page-head">
     <div class="container">
       <span class="eyebrow">Join · 加入</span>
       <h1>没有面试。<br />感兴趣就来。</h1>
       <p class="lead">
-        进门很容易，留下有门槛。我们不筛选人，只提供一套有明确达标线的自学结构。
+        进门很容易，留下来有门槛。我们不筛选人，只提供一套达标线清晰的自学框架。
       </p>
 
       <div class="hero-actions">
-        <a href={site.github} class="btn btn--primary" rel="noopener">
+        <a href={site.github} class="btn btn--primary" target="_blank" rel="noopener noreferrer">
           查看 GitHub
         </a>
         <a href={url('/program/')} class="btn">先看培养体系</a>
@@ -94,8 +95,7 @@ const faq = [
         <span class="eyebrow">How it works</span>
         <h2>随时能进，按自己的节奏走</h2>
         <p class="lead">
-          没有统一的「开始时间」。你什么时候来，什么时候开始入门期。
-          但有四个检查点——走完了才进分流期，不是靠时间到点。
+          没有统一的开始时间，你什么时候来，就什么时候开始入门期。但有四个检查点：走完才能进入分流期，而不是时间到了就自动进入。
         </p>
       </div>
 
@@ -103,12 +103,12 @@ const faq = [
         <div class="step-card">
           <div class="mono step-k">入口</div>
           <h3>随时开始</h3>
-          <p>进群就能看全部资料、开始入门期。没有排队，没有等待，也没有「下一期」。</p>
+          <p>进群就能看到全部资料、开始入门期。不用排队，不用等待，也没有「下一期」。</p>
         </div>
         <div class="step-card step-card--accent">
           <div class="mono step-k">节奏</div>
           <h3>四个检查点</h3>
-          <p>W3 环境跑通 · W6 能写能跑 · W10 小工具出 MVP · W14 交付验收。走得快可以提前，走得慢也没人催。</p>
+          <p>W3 跑通环境 · W6 能写能跑 · W10 小工具做出 MVP · W14 交付验收。走得快可以提前，走得慢也没人催。</p>
         </div>
       </div>
     </div>
@@ -119,9 +119,9 @@ const faq = [
     <div class="container">
       <div class="section-head">
         <span class="eyebrow">Pre-course</span>
-        <h2>开始之前，可以先做这五件</h2>
+        <h2>开始之前，可以先做这五件事</h2>
         <p class="lead">
-          不是必须，但做了会轻松很多。全做完的人可以从 <strong>W6 的检查点</strong>开始，省下前六周。
+          不是必须的，但做了会轻松很多。全部做完的话，可以直接从 <strong>W6 检查点</strong>开始，省下前六周。
         </p>
       </div>
 
@@ -152,21 +152,21 @@ const faq = [
           <span class="mono must-n">01</span>
           <div>
             <h3>只在授权范围内动手</h3>
-            <p>口头不算。老师说"随便打"也要落一句书面确认。这条不通过，不进入任何涉及真实系统的实践。</p>
+            <p>口头许可不算，就算老师说“随便打”，也要留一句书面确认。这一条没有确认，就不能参与任何涉及真实系统的实践。</p>
           </div>
         </div>
         <div class="must-item">
           <span class="mono must-n">02</span>
           <div>
             <h3>不复制、不外传真实数据</h3>
-            <p>验证到"能证明存在"为止，不往下走。练习只用公开数据集或自建环境。</p>
+            <p>验证到“能证明问题存在”就停手，不再深入。练习只用公开数据集或自己搭的环境。</p>
           </div>
         </div>
         <div class="must-item">
           <span class="mono must-n">03</span>
           <div>
             <h3>发现真漏洞先私下报告</h3>
-            <p>不公开、不售卖、不在群里说、不写入公开仓库。走正规披露渠道。</p>
+            <p>不公开、不售卖、不在群里讨论，也不写进公开仓库，一律走正规披露渠道。</p>
           </div>
         </div>
       </div>
@@ -197,10 +197,9 @@ const faq = [
     <div class="container">
       <div class="contact">
         <div>
-          <h2>还没有对外报名表</h2>
+          <h2>报名入口还在准备中</h2>
           <p class="lead">
-            站点刚上线，报名入口会在下一期开班前 2 周公布。
-            现在可以先看<strong>培养体系</strong>和<strong>专题导论</strong>，判断要不要来。
+            线上报名表公布后会第一时间更新在这里。现在可以先看看<strong>培养体系</strong>和<strong>专题导论</strong>，判断这里适不适合你。
           </p>
         </div>
         <div class="contact-actions">
@@ -425,11 +424,12 @@ const faq = [
     font-size: 0.875rem;
     color: var(--text-faint);
     flex-shrink: 0;
-    transition: transform 0.15s var(--ease);
+    transition: transform 0.2s var(--ease), color 0.2s var(--ease);
   }
 
   .faq-item[open] summary::after {
-    content: "−";
+    transform: rotate(45deg);
+    color: var(--accent);
   }
 
   .faq-item p {

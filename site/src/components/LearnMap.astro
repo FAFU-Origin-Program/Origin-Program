@@ -1,0 +1,155 @@
+---
+// 学习地图：按学习顺序排列的模块（科研专题与就业方向共用）
+interface Module {
+  name: string;
+  why: string;
+  points: string[];
+  res: string[];
+  check: string;
+}
+interface Props {
+  modules: Module[];
+  intro?: string;
+}
+const { modules, intro } = Astro.props;
+const inline = (s: string) =>
+  s.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/`(.+?)`/g, '<code>$1</code>');
+const pad = (i: number) => String(i + 1).padStart(2, '0');
+---
+
+{intro && <p class="lm-intro">{intro}</p>}
+<ol class="lm">
+  {modules.map((m, i) => (
+    <li class="lm-item">
+      <div class="lm-head">
+        <span class="lm-n mono">{pad(i)}</span>
+        <div class="lm-title">
+          <h4 class="lm-name">{m.name}</h4>
+          <p class="lm-why">{m.why}</p>
+        </div>
+      </div>
+      <div class="lm-body">
+        <div class="lm-col">
+          <div class="lm-k mono">知识点</div>
+          <ul class="lm-points">{m.points.map((p) => <li set:html={inline(p)} />)}</ul>
+        </div>
+        <div class="lm-col">
+          <div class="lm-k mono">学习资料</div>
+          <ul class="lm-res">{m.res.map((p) => <li set:html={inline(p)} />)}</ul>
+        </div>
+      </div>
+      <p class="lm-check">
+        <span class="lm-k mono">学完能做到</span>
+        <span>{m.check}</span>
+      </p>
+    </li>
+  ))}
+</ol>
+
+<style>
+  .lm-intro {
+    margin: 0 0 20px;
+    color: var(--text-secondary);
+  }
+  .lm {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 14px;
+  }
+  .lm-item {
+    margin: 0;
+    padding: 22px 24px 18px;
+    border: 1px solid var(--border-muted);
+    border-radius: var(--radius-lg);
+    background: var(--bg);
+  }
+  .lm-head {
+    display: grid;
+    grid-template-columns: 34px minmax(0, 1fr);
+    gap: 12px;
+    align-items: baseline;
+  }
+  .lm-n {
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+    color: var(--jade);
+  }
+  .lm-name {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.45;
+  }
+  .lm-why {
+    margin: 6px 0 0;
+    font-size: 0.8125rem;
+    line-height: 1.75;
+    color: var(--text-secondary);
+  }
+  .lm-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: 24px;
+    margin: 16px 0 0 46px;
+  }
+  .lm-k {
+    font-size: 0.625rem;
+    letter-spacing: 0.06em;
+    color: var(--text-faint);
+  }
+  .lm-points,
+  .lm-res {
+    list-style: none;
+    margin: 8px 0 0;
+    padding: 0;
+  }
+  .lm-points li,
+  .lm-res li {
+    position: relative;
+    margin: 0;
+    padding: 3px 0 3px 14px;
+    font-size: 0.8125rem;
+    line-height: 1.7;
+  }
+  .lm-points li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.95em;
+    width: 5px;
+    height: 1px;
+    background: var(--text-faint);
+  }
+  .lm-res li {
+    color: var(--text-secondary);
+  }
+  .lm-res li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    top: 3px;
+    font-size: 0.6875rem;
+    color: var(--text-faint);
+  }
+  .lm-check {
+    display: flex;
+    gap: 12px;
+    align-items: baseline;
+    margin: 16px 0 0 46px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--border-muted);
+    font-size: 0.8125rem;
+    line-height: 1.7;
+  }
+  .lm-check .lm-k {
+    flex: none;
+    color: var(--jade);
+  }
+  @media (max-width: 760px) {
+    .lm-item { padding: 18px 16px 14px; }
+    .lm-body { grid-template-columns: 1fr; gap: 14px; margin-left: 0; }
+    .lm-check { margin-left: 0; flex-direction: column; gap: 4px; }
+  }
+</style>

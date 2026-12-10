@@ -1,17 +1,17 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import rules from '../data/rules.json';
-import { url, site } from '../data';
+import { url, site, weeklyDeadline } from '../data';
 
 const sec = Object.fromEntries(rules.sections.map((s) => [s.id, s]));
 ---
 
-<Layout title={`规则 · ${site.name}`} desc="周志与达标、清退与重新加入、阶段答辩、转方向、用 AI 的边界。">
+<Layout title={`规则 · ${site.name}`} desc="周志与达标、清退与重新加入、阶段答辩、转方向，以及使用 AI 的边界。">
   <section class="page-head">
     <div class="container">
       <nav class="crumb mono"><a href={url('/')}>首页</a><span>/</span><span>规则</span></nav>
       <span class="eyebrow">Rules · 规则</span>
-      <h1>规则很少，但都是真的。</h1>
+      <h1>规则不多，但条条算数。</h1>
       <p class="lead">{rules.intro}</p>
     </div>
   </section>
@@ -33,7 +33,7 @@ const sec = Object.fromEntries(rules.sections.map((s) => [s.id, s]));
       </div>
       <div class="deadline-box">
         <span class="mono db-k">周志截止</span>
-        <strong>每周六 20:00</strong>
+        <strong>{weeklyDeadline}</strong>
       </div>
     </div>
   </section>
@@ -57,11 +57,11 @@ const sec = Object.fromEntries(rules.sections.map((s) => [s.id, s]));
       <div class="flow">
         <div class="fl"><span class="mono">连续 2 周不交</span><p>进入观察</p></div>
         <div class="fl-arrow">→</div>
-        <div class="fl"><span class="mono">连续 4 周 + 无回应</span><p>清退评估</p></div>
+        <div class="fl"><span class="mono">连续 4 周且联系不上</span><p>清退评估</p></div>
         <div class="fl-arrow">→</div>
         <div class="fl fl--out"><span class="mono">清退</span><p>移出正式群</p></div>
         <div class="fl-arrow">→</div>
-        <div class="fl"><span class="mono">间隔一个学期</span><p>可重新申请</p></div>
+        <div class="fl"><span class="mono">满一个学期</span><p>可重新申请</p></div>
       </div>
     </div>
   </section>

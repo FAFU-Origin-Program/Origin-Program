@@ -31,7 +31,7 @@
 | 站点 | 地址 | 说明 |
 |---|---|---|
 | 原点计划官网 | https://fafu-origin-program.github.io/Origin-Program/ | 本仓库 |
-| **原点知识库** | **https://fafu-origin-program.github.io/Origin-wiki/** | 独立仓库 [`Origin-wiki`](https://github.com/FAFU-Origin-Program/Origin-wiki)，109 条资源 + 方向指南 |
+| **原点知识库** | **https://fafu-origin-program.github.io/Origin-wiki/** | 独立仓库 [`Origin-wiki`](https://github.com/FAFU-Origin-Program/Origin-wiki)，近 400 条资源 + 方向指南 |
 
 知识库不部署在本仓库，导航与首页均为外链。
 
@@ -124,7 +124,7 @@ npm run preview
 |---|---|
 | `site/src/data/research.json` | 7 个科研专题：背景 / 张力 / 5 条挑战 / 分层文献 / 工具数据集 / 10 周路径 / 复现目标 / 改进切口 / 坑 / 结语 |
 | `site/src/data/career.json` | 6 个就业方向：日常 / 真实 JD / 技术栈 / 建议读的资料 / 三阶段 / 最小可投递作品 / 自行探索 |
-| `site/src/data/foundation.json` | 入门期：必做三项 / 环境工具 / 建议阅读 / 节奏与检查点 / 八个动作 |
+| `site/src/data/foundation.json` | 入门期：必做项 / 产出说明 / 环境工具 / 建议阅读 / 节奏与检查点 / 基本功 |
 | `site/src/data/rules.json` | 规则：周志与达标 / 清退与重新加入 / 阶段答辩 / 转方向 / AI 边界 |
 | `site/src/data.ts` | 导航、五阶段、卡片摘要、周志截止、`url()` 辅助函数 |
 
@@ -146,14 +146,14 @@ npm run preview
 
 ## 就业方向（6 个）· 四城市
 
-| | 方向 | 本科可入门 | 最小可投递作品 |
+| | 方向 | 上手难度 | 最小可投递作品 |
 |---|---|---|---|
-| A | 攻防 / 渗透测试 | ★★★★★ | 1 份完整测试报告 + 1 个自写工具 |
-| B | 安全研究 / 二进制 | ★★★ | 1 份独立 CVE 分析 + pwn.college 进度 |
-| C | 安全运营 / 应急响应 | ★★★★★ | 1 套检测规则 + 1 份事件报告 |
-| D | 应用安全 / 安全开发 | ★★★★ | 1 条 CI 流水线 + 1 个已合并的安全修复 PR |
-| E | 数据安全 / 合规 | ★★★ | 1 份自查报告 + 1 套制度文本 |
-| F | 电子数据取证 / DFIR | ★★★★ | 1 份完整取证报告（含证据链） |
+| A | 攻防 / 渗透测试 | ★☆☆☆☆ | 1 份完整测试报告 + 1 个自写工具 |
+| B | 安全研究 / 二进制 | ★★★☆☆ | 1 份独立 CVE 分析 + pwn.college 进度 |
+| C | 安全运营 / 应急响应 | ★☆☆☆☆ | 1 套检测规则 + 1 份事件报告 |
+| D | 应用安全 / 安全开发 | ★★☆☆☆ | 1 条 CI 流水线 + 1 个已合并的安全修复 PR |
+| E | 数据安全 / 合规 | ★★★☆☆ | 1 份自查报告 + 1 套制度文本 |
+| F | 电子数据取证 / DFIR | ★★☆☆☆ | 1 份完整取证报告（含证据链） |
 
 ---
 

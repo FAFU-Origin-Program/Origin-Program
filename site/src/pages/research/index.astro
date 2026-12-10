@@ -2,23 +2,14 @@
 import Layout from '../../layouts/Layout.astro';
 import { research, url } from '../../data';
 
-// 按算力分组：zero = 零算力（笔记本/API 即可），其余需要 GPU 或额外资源
-const zeroCompute = research.filter((r) => r.computeLevel === 'zero');
-const needResource = research.filter((r) => r.computeLevel !== 'zero');
-
-const kindNote = {
-  AI4Sec: 'AI 是手段 —— 用 AI 去做安全',
-  sec4AI: 'AI 是对象 —— 研究 AI 本身的安全',
-};
-
 // difficulty: 1 = 最容易入门, 5 = 最难
 const meters = (n) => '★'.repeat(n) + '☆'.repeat(5 - n);
-const easeText = (n) => (n <= 1 ? '最容易入门' : n === 2 ? '较易入门' : n === 3 ? '需要基础' : n === 4 ? '较难' : '很难');
+const easeText = (n) => (n <= 1 ? '最容易上手' : n === 2 ? '较易上手' : n === 3 ? '需要一些基础' : n === 4 ? '较难' : '很难');
 ---
 
 <Layout
   title={`科研专题 · 原点计划`}
-  desc="7 个科研专题：4 个 AI4Sec + 3 个 sec4AI。每个专题含研究背景、主要挑战、分层文献、10 周落地路径。"
+  desc="七个科研专题。每个专题都写了研究背景、主要挑战、分层的学习资料和文献，以及 10 周的落地路径。"
 >
   <!-- ================= 页头 ================= -->
   <section class="page-head">
@@ -26,151 +17,65 @@ const easeText = (n) => (n <= 1 ? '最容易入门' : n === 2 ? '较易入门' :
       <span class="eyebrow">Research · 科研路径</span>
       <h1>七个专题</h1>
       <p class="lead">
-        读论文 → 复现 → 改进。P3 的 10 周里，前 3 周读、中间 5 周复现、最后 2 周改进。
-        <strong>改进是加分项，复现是及格线。</strong>
+        读论文 → 复现 → 改进。专项期（P2）的 10 周里，前 3 周读论文，中间 5 周复现，最后 2 周改进。<strong>复现是及格线，改进是加分项。</strong>
       </p>
-
-      <div class="head-notes">
-        <div class="note">
-          <span class="mono note-key">A 类 4 个</span>
-          <span>AI 是手段（AI4Sec）</span>
-        </div>
-        <div class="note">
-          <span class="mono note-key">B 类 3 个</span>
-          <span>AI 是对象（sec4AI）</span>
-        </div>
-        <div class="note">
-          <span class="mono note-key">零算力 3 个</span>
-          <span>O4 / O5 / O7，笔记本或 API 即可</span>
-        </div>
-      </div>
     </div>
   </section>
 
-  <!-- ================= 能直接开 ================= -->
+  <!-- ================= 专题列表 ================= -->
   <section class="section section--tight">
     <div class="container">
-      <div class="group-head">
-        <h2>零算力</h2>
-        <p class="muted">
-          {zeroCompute.length} 个专题，笔记本或 API 额度即可完成。都靠"数据与评测"的能力，方向负责人的知识可以互相支援。
-        </p>
-      </div>
-
-      <div class="cards">
-        {zeroCompute.map((r) => (
-          <a href={url(`/research/${r.slug}/`)} class="r-card">
-            <div class="r-card-top">
+      <ol class="r-list">
+        {research.map((r) => (
+          <li>
+            <a href={url(`/research/${r.slug}/`)} class="r-row">
               <span class="mono r-id">{r.id}</span>
-              <span class:list={['tag', r.kind === 'AI4Sec' ? 'tag--jade' : 'tag--accent']}>
-                {r.kind}
+              <span class="r-main">
+                <span class="r-title">{r.title}</span>
+                <span class="r-oneline">{r.oneLine}</span>
               </span>
-            </div>
-
-            <h3 class="r-title">{r.title}</h3>
-            <p class="r-oneline">{r.oneLine}</p>
-
-            <div class="r-meta">
-              <span class="r-meta-item">
-                <span class="mono">算力</span>
-                <span class:list={['r-compute', `r-compute--${r.computeLevel}`]}>{r.compute}</span>
+              <span class="r-meta">
+                <span class="r-meta-item">
+                  <span class="mono">算力</span>
+                  <span class:list={['r-compute', `r-compute--${r.computeLevel}`]}>{r.compute}</span>
+                </span>
+                <span class="r-meta-item">
+                  <span class="mono">难度</span>
+                  <span class="r-diff" title={`${r.difficulty}/5 · ${easeText(r.difficulty)}`}>{meters(r.difficulty)}</span>
+                </span>
               </span>
-              <span class="r-meta-item">
-                <span class="mono">难度</span>
-                <span class="r-diff" title={`${r.difficulty}/5`}>{meters(r.difficulty)} {easeText(r.difficulty)}</span>
-              </span>
-            </div>
-
-            <span class="r-open">读导论 →</span>
-          </a>
+              <span class="r-open" aria-hidden="true">→</span>
+            </a>
+          </li>
         ))}
-      </div>
+      </ol>
     </div>
   </section>
 
-  <!-- ================= 需要基础 ================= -->
+  <!-- ================= 共同要求 ================= -->
   <section class="section section--tight section--bordered">
     <div class="container">
-      <div class="group-head">
-        <h2>需要一些资源 · {needResource.length} 个</h2>
-        <p class="muted">需要 GPU 额度（Colab / Kaggle）、API 成本，或二进制基础。</p>
-      </div>
-
-      <div class="cards cards--two">
-        {needResource.map((r) => (
-          <a href={url(`/research/${r.slug}/`)} class="r-card">
-            <div class="r-card-top">
-              <span class="mono r-id">{r.id}</span>
-              <span class:list={['tag', r.kind === 'AI4Sec' ? 'tag--jade' : 'tag--accent']}>
-                {r.kind}
-              </span>
-            </div>
-
-            <h3 class="r-title">{r.title}</h3>
-            <p class="r-oneline">{r.oneLine}</p>
-
-            <div class="r-meta">
-              <span class="r-meta-item">
-                <span class="mono">算力</span>
-                <span class:list={['r-compute', `r-compute--${r.computeLevel}`]}>{r.compute}</span>
-              </span>
-              <span class="r-meta-item">
-                <span class="mono">难度</span>
-                <span class="r-diff" title={`${r.difficulty}/5`}>{meters(r.difficulty)} {easeText(r.difficulty)}</span>
-              </span>
-            </div>
-
-            <span class="r-open">读导论 →</span>
-          </a>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= 怎么选 ================= -->
-  <section class="section section--bordered">
-    <div class="container">
       <div class="section-head">
-        <span class="eyebrow">How to choose</span>
-        <h2>怎么挑？先问自己三个问题</h2>
+        <span class="eyebrow">Ground rules</span>
+        <h2>无论做哪个专题</h2>
       </div>
-
-      <div class="pick">
-        <div class="pk">
-          <span class="mono pk-n">Q1</span>
-          <h3>你更想「搞清楚为什么」，还是「做出一个能用的东西」？</h3>
-          <p>前者偏 O1–O4（科研味重），后者偏 O5–O7（工程味重）。但其实七个都能两边走，只是比重不同。</p>
-        </div>
-        <div class="pk">
-          <span class="mono pk-n">Q2</span>
-          <h3>你手上有多少算力？</h3>
-          <p>只有笔记本 → 看「零算力」那三个。能用 Colab/Kaggle → 都可以。真要做大规模训练 → 只能自费，先想清楚。</p>
-        </div>
-        <div class="pk">
-          <span class="mono pk-n">Q3</span>
-          <h3>你愿意花多少时间在「读」上？</h3>
-          <p>七个专题都得读，但 O1/O6 读论文的比例更高，O2/O4/O7 动手的比例更高。诚实评估自己。</p>
-        </div>
-      </div>
-      <p class="pick-note">
-        没有「哪个更适合你」的标准答案。上面三个问题只是帮你想清楚，选哪个仍然是你自己的判断——
-        而且允许转一次，所以不用怕选错。
-      </p>
-
       <div class="rules-note">
         <div class="rule-item">
-          <span class="mono rule-key">A 类硬要求</span>
-          <p>必须有"不用 AI 的 baseline" —— 否则会做成调 API 的 demo。你得先证明传统方法做不到或太贵。</p>
+          <span class="mono rule-key">先有对照组</span>
+          <p>用 AI 做安全的题目（O1–O4），要有一个不用 AI 的 baseline。先说明传统方法做不到或代价太高，AI 的提升才有意义，不然很容易做成调 API 的 demo。</p>
         </div>
         <div class="rule-item">
-          <span class="mono rule-key">B 类硬要求</span>
-          <p>必须有防御侧评估 —— 否则会做成"复现别人的攻击然后说确实能打"。</p>
+          <span class="mono rule-key">攻防都要测</span>
+          <p>研究 AI 本身安全的题目（O5–O7），要评估防御侧。只复现别人的攻击、再证明“确实能打”，算不上研究。</p>
         </div>
         <div class="rule-item">
-          <span class="mono rule-key">共同的</span>
-          <p>必须报代价：误报率 / 效用损失 / 误拒率 / 算力成本。只报成功率的结论没有可信度。</p>
+          <span class="mono rule-key">报告代价</span>
+          <p>误报率、效用损失、误拒率、算力成本都要写出来。只报成功率的结论不可信。</p>
         </div>
       </div>
+      <p class="explore-note">
+        专题给的是方向和起点，不是一张题目清单。读论文时冒出来的疑问、复现时撞见的反常结果，都值得追下去。能把问题讲清楚、拿出证据，它就是一个好题目。
+      </p>
     </div>
   </section>
 
@@ -180,19 +85,19 @@ const easeText = (n) => (n <= 1 ? '最容易入门' : n === 2 ? '较易入门' :
       <div class="section-head">
         <span class="eyebrow">Compute</span>
         <h2>算力现实</h2>
-        <p class="lead">老师不提供 GPU。只能用免费额度，大规模训练需自费。</p>
+        <p class="lead">我们不提供 GPU，只能使用免费额度；大规模训练需要自费。</p>
       </div>
 
       <div class="compute-grid">
         <div class="compute-card compute-card--best">
           <div class="compute-name">Kaggle Notebooks</div>
           <div class="compute-quota mono">30 h / 周</div>
-          <p>额度可预期，不被随机回收。<strong>周期性实验首选。</strong></p>
+          <p>额度稳定可预期，不会被随机回收，<strong>是周期性实验的首选。</strong></p>
         </div>
         <div class="compute-card">
           <div class="compute-name">Google Colab</div>
           <div class="compute-quota mono">T4 · 12 h 会话</div>
-          <p>实例可能被回收，适合"临时试一下"。</p>
+          <p>实例可能被随时回收，适合“临时试一下”。</p>
         </div>
         <div class="compute-card">
           <div class="compute-name">本地 CPU</div>
@@ -202,10 +107,10 @@ const easeText = (n) => (n <= 1 ? '最容易入门' : n === 2 ? '较易入门' :
       </div>
 
       <div class="compute-rules">
-        <p><span class="mono">01</span> 实验拆成 ≤12 小时单次，checkpoint 存 Google Drive / Kaggle Dataset，断了能续。</p>
-        <p><span class="mono">02</span> Kaggle 优先于 Colab（额度可预期）。</p>
-        <p><span class="mono">03</span> 不选"训练大模型"的题目。选 O6 就做 MNIST / CIFAR 级。</p>
-        <p><span class="mono">04</span> 真需要更大算力时，明确告知：只能自费。</p>
+        <p><span class="mono">01</span> 把实验拆成单次不超过 12 小时，checkpoint 存到 Google Drive 或 Kaggle Dataset，中断后可以接着跑。</p>
+        <p><span class="mono">02</span> 优先用 Kaggle，其次是 Colab（前者额度更可预期）。</p>
+        <p><span class="mono">03</span> 不选“训练大模型”类的题目。选 O6 的话，就做 MNIST / CIFAR 规模的实验。</p>
+        <p><span class="mono">04</span> 确实需要更大算力时，提前说清楚：只能自费。</p>
       </div>
     </div>
   </section>
@@ -253,88 +158,69 @@ const easeText = (n) => (n <= 1 ? '最容易入门' : n === 2 ? '较易入门' :
     letter-spacing: 0.04em;
   }
 
-  .group-head {
-    margin-bottom: 24px;
+  /* ---------- 专题列表 ---------- */
+  .r-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--border-muted);
   }
 
-  .group-head h2 {
-    font-size: 1.15rem;
+  .r-list li {
+    border-bottom: 1px solid var(--border-muted);
   }
 
-  .group-head .muted {
-    margin-top: 6px;
-    font-size: 0.8125rem;
-  }
-
-  /* ---------- cards ---------- */
-  .cards {
+  .r-row {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 14px;
-  }
-
-  /* 第二组 4 张 → 2 列，避免 3+1 的孤行 */
-  .cards--two {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .r-card {
-    display: flex;
-    flex-direction: column;
-    padding: 20px;
-    border: 1px solid var(--border-muted);
-    border-radius: var(--radius-lg);
-    background: var(--bg);
-    transition: border-color 0.16s var(--ease), background 0.16s var(--ease),
-      transform 0.16s var(--ease);
-  }
-
-  .r-card:hover {
-    border-color: var(--border-strong);
-    background: var(--bg-layer-01);
-    transform: translateY(-2px);
-  }
-
-  .r-card-top {
-    display: flex;
-    justify-content: space-between;
+    grid-template-columns: 56px minmax(0, 1fr) 230px 24px;
     align-items: center;
-    margin-bottom: 16px;
+    gap: 24px;
+    padding: 24px 12px;
+    color: inherit;
+    text-decoration: none;
+    transition: background 0.16s var(--ease);
+  }
+
+  .r-row:hover {
+    background: var(--bg-layer-01);
   }
 
   .r-id {
-    font-size: 0.6875rem;
+    font-size: 0.75rem;
     letter-spacing: 0.08em;
     color: var(--text-faint);
   }
 
+  .r-main {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+  }
+
   .r-title {
-    font-size: 1rem;
-    line-height: 1.4;
+    font-size: 1.0625rem;
+    font-weight: 600;
+    line-height: 1.45;
   }
 
   .r-oneline {
-    margin-top: 8px;
     font-size: 0.8125rem;
     line-height: 1.7;
     color: var(--text-secondary);
-    flex: 1;
   }
 
   .r-meta {
     display: flex;
     flex-direction: column;
-    gap: 5px;
-    margin-top: 18px;
-    padding-top: 14px;
-    border-top: 1px solid var(--border-muted);
+    gap: 6px;
   }
 
   .r-meta-item {
     display: flex;
     justify-content: space-between;
     align-items: baseline;
-    gap: 8px;
+    gap: 10px;
   }
 
   .r-meta-item .mono {
@@ -360,19 +246,27 @@ const easeText = (n) => (n <= 1 ? '最容易入门' : n === 2 ? '较易入门' :
   }
 
   .r-open {
-    margin-top: 14px;
-    font-size: 0.75rem;
+    font-size: 0.9375rem;
+    color: var(--text-faint);
+    transition: transform 0.16s var(--ease), color 0.16s var(--ease);
+  }
+
+  .r-row:hover .r-open {
     color: var(--accent);
+    transform: translateX(3px);
+  }
+
+  .explore-note {
+    margin-top: 22px;
+    max-width: 46em;
+    padding-left: 14px;
+    border-left: 2px solid var(--jade);
+    font-size: 0.875rem;
+    line-height: 1.85;
+    color: var(--text-secondary);
   }
 
   /* ---------- rules note ---------- */
-  .pick { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-  .pk { padding: 17px 19px; border: 1px solid var(--border-muted); border-radius: var(--radius-lg); background: var(--bg); }
-  .pk-n { font-size: 0.625rem; color: var(--jade); letter-spacing: 0.05em; }
-  .pk h3 { margin-top: 8px; font-size: 0.875rem; line-height: 1.5; font-weight: 600; }
-  .pk p { margin-top: 8px; font-size: 0.75rem; line-height: 1.75; color: var(--text-secondary); }
-  .pick-note { margin-top: 16px; font-size: 0.75rem; line-height: 1.8; color: var(--text-muted); max-width: 52em; }
-
   .rules-note {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -462,9 +356,16 @@ const easeText = (n) => (n <= 1 ? '最容易入门' : n === 2 ? '较易入门' :
   }
 
   @media (max-width: 900px) {
-    .cards,
-    .cards--two,
-    .pick,
+    .r-row {
+      grid-template-columns: 36px minmax(0, 1fr) 16px;
+      gap: 10px 14px;
+      padding: 20px 4px;
+      align-items: start;
+    }
+    .r-id { padding-top: 3px; }
+    .r-meta { grid-column: 2; grid-row: 2; flex-direction: row; flex-wrap: wrap; gap: 4px 18px; }
+    .r-meta-item { justify-content: flex-start; }
+    .r-open { grid-column: 3; grid-row: 1; }
     .rules-note,
     .compute-grid {
       grid-template-columns: 1fr;

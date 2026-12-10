@@ -2,6 +2,7 @@
 import Layout from '../../layouts/Layout.astro';
 import researchData from '../../data/research.json';
 import { url } from '../../data';
+import LearnMap from '../../components/LearnMap.astro';
 
 export function getStaticPaths() {
   return researchData.topics.map((t) => ({
@@ -25,7 +26,7 @@ const renderSrc = (s) => {
   return s.replace(/@@L@@(.*?)@@(.*?)@@\/L@@/g, '<a href="$1" target="_blank" rel="noopener">$2</a>');
 };
 
-const easeText = (n) => (n <= 1 ? '最容易入门' : n === 2 ? '较易入门' : n === 3 ? '需要基础' : n === 4 ? '较难' : '很难');
+const easeText = (n) => (n <= 1 ? '最容易上手' : n === 2 ? '较易上手' : n === 3 ? '需要一些基础' : n === 4 ? '较难' : '很难');
 
 // 极简 md 内联：**bold** 与 `code`
 const inline = (s) =>
@@ -62,9 +63,11 @@ const inline = (s) =>
     <div class="container toc-inner">
       <a href="#background">背景</a>
       <a href="#challenges">挑战</a>
+      <a href="#learn">要学什么</a>
       <a href="#materials">文献</a>
       <a href="#plan">10 周</a>
       <a href="#gaps">切口</a>
+      <a href="#explore">探索</a>
       <a href="#pitfalls">坑</a>
     </div>
   </nav>
@@ -111,8 +114,18 @@ const inline = (s) =>
         </div>
       </section>
 
-      <!-- ========== 二、学习资料 ========== -->
-      <h2 class="sec-title">二 · 学习资料与参考文献</h2>
+      <!-- ========== 二、要学什么 ========== -->
+      <h2 class="sec-title">二 · 要学什么</h2>
+
+      <section id="learn" class="block">
+        <LearnMap
+          modules={r.learn}
+          intro="做这个专题需要掌握的内容，按学习顺序排列。不用等全部学完再动手，可以边做边补。每个模块列出的资料只是起点，找到更好的就换，学到哪里觉得有意思，就继续往深处挖。"
+        />
+      </section>
+
+      <!-- ========== 三、学习资料 ========== -->
+      <h2 class="sec-title">三 · 学习资料与参考文献</h2>
 
       <section id="materials" class="block">
         <h3>基础教材</h3>
@@ -167,7 +180,7 @@ const inline = (s) =>
       </section>
 
       <!-- ========== 三、从阅读到产出 ========== -->
-      <h2 class="sec-title">三 · 从阅读到产出</h2>
+      <h2 class="sec-title">四 · 从阅读到产出</h2>
 
       <section id="plan" class="block">
         <h3>10 周三阶段</h3>
@@ -221,6 +234,14 @@ const inline = (s) =>
         </div>
       </section>
 
+      <section id="explore" class="block">
+        <h3>自己往下挖</h3>
+        <p class="explore-lead">不计入考核，只是一些值得试试的方向。做着做着冒出来的问题，往往比这里列的更好。</p>
+        <ol class="explore">
+          {r.explore.map((x) => <li set:html={inline(x)} />)}
+        </ol>
+      </section>
+
       <section id="pitfalls" class="block">
         <h3>坑</h3>
         <ul class="pitfalls">
@@ -229,7 +250,7 @@ const inline = (s) =>
       </section>
 
       <!-- ========== 四、结语 ========== -->
-      <h2 class="sec-title">四 · 结语与期望</h2>
+      <h2 class="sec-title">五 · 结语与期望</h2>
       <p class="closing" set:html={inline(r.closing)} />
     </article>
 
@@ -698,6 +719,43 @@ const inline = (s) =>
   }
 
   /* 坑 */
+  .explore-lead {
+    margin-top: 4px;
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+  }
+
+  .explore {
+    list-style: none;
+    counter-reset: ex;
+    margin: 14px 0 0;
+    padding: 0;
+    display: grid;
+    gap: 8px;
+  }
+
+  .explore li {
+    counter-increment: ex;
+    position: relative;
+    margin: 0;
+    padding: 12px 16px 12px 46px;
+    border: 1px solid var(--border-muted);
+    border-radius: var(--radius-lg);
+    background: var(--bg-layer-01);
+    font-size: 0.875rem;
+    line-height: 1.75;
+  }
+
+  .explore li::before {
+    content: counter(ex, decimal-leading-zero);
+    position: absolute;
+    left: 16px;
+    top: 13px;
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    color: var(--jade);
+  }
+
   .pitfalls {
     margin: 0;
     padding: 0;
